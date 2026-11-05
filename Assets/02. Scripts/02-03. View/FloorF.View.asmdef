@@ -1,0 +1,12 @@
+{
+    "name": "FloorF.View",
+    "references": [
+        "FloorF.Core",
+        "FloorF.Common",
+        "UniTask",
+        "DOTween.Modules",
+        "Unity.InputSystem",
+        "Unity.TextMeshPro"
+    ],
+    "autoReferenced": true
+}

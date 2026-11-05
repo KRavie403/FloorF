@@ -1,0 +1,8 @@
+# 크레딧 목록
+
+제출 페이지와 게임 크레딧의 근거다. 외부 에셋, 폰트, 패키지를 추가할 때마다 적는다.
+
+| 이름 | 제작자 | 용도 | 출처 |
+| --- | --- | --- | --- |
+| DOTween | Demigiant | 트윈 연출 | Unity Asset Store |
+| UniTask | Cysharp | 비동기 처리 | https://github.com/Cysharp/UniTask |
