@@ -31,7 +31,7 @@ Nov 6, 2026 · @jump
 | --- | --- | --- |
 | 테마 (10점 만점) | 원점수 5 | 숫자를 빼면 판정, 퍼즐, 결말이 모두 사라짐 |
 | 디자인 (5점) | 5 | 첫 밤이 튜토리얼이고, 놓기 전에 결과가 미리 보임 |
-| 아트·오디오 (5점) | 4\~5 | 미니어처 호텔 한 가지 스타일, 숫자와 소리를 연결 |
+| 아트·오디오 (5점) | 4\~5 | 카툰 호텔 한 가지 스타일, 숫자와 소리를 연결 |
 | 콘셉트 (5점) | 5 | 메커닉 하나, 결말 하나, 불필요한 경영 요소 없음 |
 
 ### 확정 사항과 가정
@@ -49,12 +49,26 @@ Nov 6, 2026 · @jump
 
 플레이어는 할머니의 오래된 호텔을 물려받습니다. 엘리베이터에는 4 대신 F가 적혀 있고, 그 층은 아무도 들어가지 않습니다. 할머니의 쪽지에는 "No number is unlucky. Only unloved."라고 적혀 있습니다.
 
-게임은 한 줄로 배경을 설명합니다. "In parts of Asia, 4 sounds like the word for death. So this building has no fourth floor. Only F." 이 문장 덕분에 미신을 모르는 심사위원도 설정을 바로 이해합니다.
+오프닝의 쪽지가 한 줄로 배경을 설명합니다. "In parts of Asia, 4 sounds like the word for death. So this building has no fourth floor. Only F." 이 문장 덕분에 미신을 모르는 심사위원도 설정을 바로 이해합니다.
+
+### 오프닝: 4가 없는 카운트다운
+
+**오프닝은 약 30초이며, 첫 5초에 빠진 숫자로 테마를 전달합니다.** 언제든 건너뛸 수 있고, 말이 달라도 숫자 하나가 없다는 것은 누구나 알아챕니다.
+
+| 시간 | 장면 | 플레이어 |
+| --- | --- | --- |
+| 0\~6초 | 검은 화면에 옛날 영화 카운트다운 `5, 3, 2, 1`. 4의 자리는 빈 화면과 끊긴 소리 | 지켜봄 |
+| 6\~12초 | 엘리베이터 버튼판만 보임. "Which floor?" | 1, 2, 3, F 중 선택 |
+| 12\~22초 | 1, 2, 3은 평범한 층이 열림. F는 조명이 깜빡이고 문이 열리지 않음 | 직접 눌러봄 |
+| 22\~30초 | 할머니의 쪽지와 열쇠가 떨어지고 배경 문장이 나옴 | 쪽지 클릭 |
+| 이후 | 카메라가 뒤로 빠지며 호텔 전체가 나타나고 1일차 시작 | 바로 플레이 |
+
+엔딩은 같은 카운트다운을 `5, 4, 3, 2, 1`로 다시 보여줍니다. 이번에는 4가 온전한 화음으로 울리고, 그 뒤 F 버튼이 4로 바뀝니다. 표현은 "세상에서 4가 사라졌다"가 아니라 "이 호텔이 4를 피한다"로 유지합니다. 104호처럼 4가 든 방은 그대로 있기 때문입니다.
 
 ### 한 밤의 흐름
 
 1. **아침 신문:** 오늘의 숫자가 나오고 손님 카드가 줄을 섭니다.
-2. **배정:** 손님 말을 방으로 드래그합니다. 놓기 전에 별 개수가 미리 보입니다.
+2. **배정:** 손님 카드를 방으로 드래그합니다. 놓기 전에 별 개수가 미리 보입니다.
 3. **번호판 교체:** 번호판의 자릿수를 클릭해 드라이버로 바꿉니다. 한 자리당 드라이버 1회를 씁니다.
 4. **소등:** 모든 손님을 배정하면 Lights Out 버튼이 활성화됩니다.
 5. **밤:** 방마다 불이 켜지며 행운 결과가 한 방씩 공개됩니다.
@@ -68,7 +82,7 @@ Nov 6, 2026 · @jump
 
 ### 전체 서사
 
-일주일의 전반부는 F층을 빼고 쉬운 손님으로 규칙을 가르칩니다. 4일차에 손님이 늘어 F층을 열어야 하고, 플레이어는 숙박 후기로 4의 소문을 바꿉니다. 7일차에는 F판을 떼고 마침내 401\~404호를 달고 만실을 맞습니다. 마지막 장면은 엘리베이터 F 버튼이 4로 바뀌는 것입니다.
+일주일의 전반부는 F층을 빼고 쉬운 손님으로 규칙을 가르칩니다. 4일차에 손님이 늘어 F층을 열어야 하고, 플레이어는 숙박 후기로 4의 소문을 바꿉니다. 7일차에는 F판을 떼고 마침내 401\~404호를 달고 만실을 맞습니다. 마지막 장면은 온전한 카운트다운 뒤에 엘리베이터 F 버튼이 4로 바뀌는 것입니다.
 
 F층 복도에는 처음부터 작은 네잎클로버가 놓여 있습니다. 잎이 네 장이라서 행운이 되는 물건이므로, 4가 원래 행운일 수 있다는 복선입니다. 엔딩에서 카메라가 이 클로버를 비추며 설명 없이 주제를 전달합니다.
 
@@ -76,7 +90,7 @@ F층 복도에는 처음부터 작은 네잎클로버가 놓여 있습니다. �
 
 | 시간 | 플레이어 경험 | 목적 |
 | --- | --- | --- |
-| 0\~10초 | 한 줄 배경과 F 버튼을 봄 | 설정 전달 |
+| 0\~10초 | 오프닝 뒤 호텔 전체와 첫 손님을 봄 | 화면 파악 |
 | 10\~25초 | 3을 좋아하는 손님을 103호로 넣고 금빛 숫자를 봄 | 자릿수 판정 학습 |
 | 25\~35초 | 4를 싫어하는 손님을 104호에 대보고 빨간 경고를 봄 | 공포 숫자 학습 |
 | 35\~55초 | 7을 좋아하는 손님이 맞는 방이 없어 104를 107로 고침 | 핵심 메커닉 체험 |
@@ -103,7 +117,7 @@ F층 복도에는 처음부터 작은 네잎클로버가 놓여 있습니다. �
 | 행운 숫자 한 칸마다 | +2 | 777호에 7을 믿는 손님이면 +6 |
 | 공포 숫자 한 칸마다 | -3 | 404호에 4를 피하는 손님이면 -6 |
 | 오늘의 숫자가 번호판에 있음 | +1 | 칸 수와 관계없이 1회 |
-| 연인이 옆방이 아님 | -2 | 두 사람 모두 적용 |
+| 수집가: 같은 숫자 2칸 | +4 | 3칸이면 +6. 101호처럼 원래 번호도 해당 |
 
 F는 숫자가 아니므로 행운이나 공포로 세지 않고, 자릿수 합에서는 0으로 계산합니다.
 
@@ -156,7 +170,7 @@ F는 숫자가 아니므로 행운이나 공포로 세지 않고, 자릿수 합�
 ### 결과 판정 순서
 
 1. 모든 손님이 배정되었는지 확인합니다.
-2. 손님별 점수를 계산하고 연인 벌점을 적용합니다.
+2. 손님별 점수를 계산합니다.
 3. 점수를 별로 바꾸고 합산합니다.
 4. 실제 4층의 Lucky와 Jackpot 손님 수를 셉니다.
 5. 의심을 계산합니다.
@@ -171,7 +185,7 @@ F는 숫자가 아니므로 행운이나 공포로 세지 않고, 자릿수 합�
 | 유형 | 최초 등장 | 규칙 | 플레이어의 고민 |
 | --- | --- | --- | --- |
 | 믿는 손님 (Believer) | 1일차 | 행운 숫자와 공포 숫자를 하나씩 가짐 | 어느 방의 어느 칸을 고칠까 |
-| 연인 (Couple) | 3일차 | 같은 층의 바로 옆방에 넣어야 함. 행운 숫자를 공유 | 방 두 개를 한꺼번에 맞추기 |
+| 수집가 (Collector) | 3일차 | 어떤 숫자든 2칸이 같으면 +4, 3칸이 같으면 +6 | 같은 숫자가 겹치는 방을 어느 손님에게 줄까 |
 | 수비학자 (Numerologist) | 4일차 | 번호판 자릿수 합이 목표와 같으면 +4, 아니면 0 | 숫자 합 계산. F는 0으로 계산 |
 | 감사관 (Auditor) | 5일차 | 항상 +1. 묵는 층의 의심을 2배로 만듦 | 고친 번호판이 없는 층에 넣기 |
 | 회의론자 (Skeptic) | 5일차 | 항상 +1. 번호판에 4가 있으면 +2. 오늘의 숫자는 무시 | 4가 보이는 방에서 행운을 증명 |
@@ -200,7 +214,7 @@ F는 숫자가 아니므로 행운이나 공포로 세지 않고, 자릿수 합�
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 1층 | 3 | 1 | 0 | 6 | - | 없음 | 배정, 번호판 |
 | 2 | 1\~2층 | 5 | 2 | 0 | 9 | - | 3, 5, 8 | 오늘의 숫자 |
-| 3 | 1\~3층 | 7 | 3 | 1 | 10 | - | 1, 6, 7 | 의심, 연인 |
+| 3 | 1\~3층 | 7 | 3 | 1 | 10 | - | 1, 6, 7 | 의심, 수집가 |
 | 4 | 전체 | 10 | 3 | 1 | 15 | 2 | 2, 7, 8 | F층, 수비학자 |
 | 5 | 전체 | 12 | 4 | 2 | 17 | 3 | 3, 6, 9 | 감사관, 회의론자 |
 | 6 | 전체 | 14 | 5 | 2 | 21 | 4 | 1, 5, 7 | 4를 믿는 손님 |
@@ -208,17 +222,17 @@ F는 숫자가 아니므로 행운이나 공포로 세지 않고, 자릿수 합�
 
 ### 밤별 손님 데이터
 
-표기는 행운/공포입니다. 8/4는 8을 믿고 4를 피하는 손님입니다. N은 수비학자의 목표 합, C는 연인의 공유 행운 숫자입니다.
+화면의 밤 표시는 Night 1, 2, 3, F, 5, 6, 7입니다. 4일차를 F로 표시하고, 엔딩에서 4로 바뀝니다. 표기는 행운/공포입니다. 8/4는 8을 믿고 4를 피하는 손님입니다. N은 수비학자의 목표 합, C는 같은 숫자가 겹치는 번호판을 모으는 수집가입니다.
 
 | 밤 | 손님 목록 |
 | --- | --- |
 | 1 | 3/4, 2/4, 7/4 |
 | 2 | 8/4, 7/4, 2/9, 3/4, 1/3 |
-| 3 | 8/4, 7/4, 9/4, 5/4, 2/9, C6 한 쌍 |
-| 4 | 8/4, 7/4, 7/9, 9/4, 5/4, 6/4, 3/4, N9, C2 한 쌍 |
-| 5 | 8/4, 8/9, 7/4, 7/3, 9/4, 5/4, 6/4, N10, 감사관, 회의론자, C3 한 쌍 |
-| 6 | 8/9, 8/3, 7/9, 7/4, 9/3, 5/9, 6/4, 4/9, N11, N8, 감사관, 회의론자, C1 한 쌍 |
-| 7 | 4/9, 4/3, 4/9, 4/0, 8/9, 8/3, 7/9, 7/3, 9/3, 5/9, 6/3, N10, N12, 감사관, C2 한 쌍 |
+| 3 | 8/4, 7/4, 9/4, 5/4, 2/9, C, 6/4 |
+| 4 | 8/4, 7/4, 7/9, 9/4, 5/4, 6/4, 3/4, N9, C, 2/9 |
+| 5 | 8/4, 8/9, 7/4, 7/3, 9/4, 5/4, 6/4, N10, 감사관, 회의론자, C, 3/9 |
+| 6 | 8/9, 8/3, 7/9, 7/4, 9/3, 5/9, 6/4, 4/9, N11, N8, 감사관, 회의론자, C, 1/9 |
+| 7 | 4/9, 4/3, 4/9, 4/0, 8/9, 8/3, 7/9, 7/3, 9/3, 5/9, 6/3, N10, N12, 감사관, C, 2/3 |
 
 ### 밤별 밸런스 검증 결과
 
@@ -228,11 +242,11 @@ F는 숫자가 아니므로 행운이나 공포로 세지 않고, 자릿수 합�
 | --- | --- | --- | --- |
 | 1 | 6 | 6 | 5 |
 | 2 | 9 | 10 | 8 |
-| 3 | 10 | 11 | 8 |
-| 4 | 15 | 16 | 12\~13 |
-| 5 | 17 | 18\~19 | 조건 충족 해 없음 |
+| 3 | 10 | 12 | 9 |
+| 4 | 15 | 16 | 13 |
+| 5 | 17 | 19 | 조건 충족 해 없음 |
 | 6 | 21 | 22 | 조건 충족 해 없음 |
-| 7 | 26 | 27 | 22 |
+| 7 | 26 | 27 | 20\~22 |
 
 ### 대사
 
@@ -278,7 +292,7 @@ F는 숫자가 아니므로 행운이나 공포로 세지 않고, 자릿수 합�
 
 ### 번호판 가독성
 
-숫자는 게임의 전부이므로 3D 위에 작게 두지 않습니다. 번호판은 각 방 앞쪽에 크게 붙이고, 글자는 TextMeshPro로 그립니다. 1280×720에서 숫자 높이 최소 22픽셀을 유지합니다.
+숫자는 게임의 전부이므로 3D 위에 작게 두지 않습니다. 번호판은 각 방 앞쪽에 크게 붙이고, 글자는 TextMeshPro로 그립니다. 1280×720에서 숫자 높이 최소 22픽셀을 유지합니다. 손님 머리 위에는 \`7!\`처럼 믿는 숫자의 말풍선을 띄워, 작은 화면에서도 바로 읽히게 합니다.
 
 ### 피드백
 
@@ -286,11 +300,11 @@ F는 숫자가 아니므로 행운이나 공포로 세지 않고, 자릿수 합�
 | --- | --- | --- |
 | 행운 숫자 일치 | 해당 칸 금빛 강조 | 밝은 틱 |
 | 공포 숫자 일치 | 해당 칸 빨간 강조 | 낮은 둑 소리 |
-| 배정 완료 | 말이 방 안에 톡 놓임 | 나무 말 소리 |
+| 배정 완료 | 손님이 방 안에서 Idle 동작 | 톡 놓이는 소리 |
 | 번호판 교체 | 번호판이 한 바퀴 돌고 드라이버가 빠짐 | 나사 소리 |
 | 의심 증가 | 위반 번호판에 노란 느낌표 | 작은 헛기침 |
 | 한도 초과 | 의심 수치가 빨간색, Lights Out에 경고 | 경고 벨 |
-| 밤 결과 | 방마다 차례로 불이 켜짐 | 결과별 음계 상승 |
+| 밤 결과 | 방마다 차례로 불이 켜지고 손님이 동작 | 결과별 음계 상승 |
 
 ### 카메라
 
@@ -305,13 +319,13 @@ F는 숫자가 아니므로 행운이나 공포로 세지 않고, 자릿수 합�
 
 ## 6. 아트 디렉션과 VARCO 3D 에셋
 
-**스타일은 책상 위 미니어처 호텔 하나로 고정합니다.** 손으로 칠한 나무 장난감 질감은 생성 모델의 작은 결점을 가리고, 손님을 나무 말로 만들면 리깅과 애니메이션이 필요 없습니다.
+**스타일은 과장된 카툰 호텔 하나로 고정합니다.** 둥글고 과장된 형태와 단색 위주의 재질은 미신과 소문 이야기에 어울리고, 손님의 감정은 3D 몸짓으로 보여줍니다.
 
 ### 생성 원칙
 
 - **글자는 생성하지 않습니다.** 숫자와 로고 문자는 모두 Unity 텍스트로 그립니다. AI가 만든 글자는 깨지기 쉽습니다.
 - **방 구조는 생성하지 않습니다.** 벽과 바닥은 Unity에서 단순한 상자로 만들고, 생성 에셋은 소품에만 씁니다.
-- **사람은 생성하지 않습니다.** 손님은 모두 나무 말이고 모자 모양으로 유형을 구분합니다.
+- **손님은 유형마다 따로 만듭니다.** 실루엣이 다른 T자세 캐릭터 5종을 각각 리깅합니다. 한 밤에 많이 나오는 믿는 손님은 색 변형 3종을 더합니다.
 - **같은 스타일 문구를 모든 프롬프트 앞에 붙입니다.** 에셋 간 통일감이 아트 채점의 핵심입니다.
 - **한 종류당 3회 이내로 생성합니다.** 그 뒤에도 안 나오면 Unity 기본 도형으로 대체합니다.
 - **모든 생성물을 기록합니다.** 파일명, 도구, 프롬프트를 남겨야 AI 공개문을 정확히 쓸 수 있습니다.
@@ -320,7 +334,7 @@ F는 숫자가 아니므로 행운이나 공포로 세지 않고, 자릿수 합�
 
 | 용도 | 색 | HEX |
 | --- | --- | --- |
-| 호텔 벽 | 크림 나무 | #E8D9B8 |
+| 호텔 벽 | 크림색 | #E8D9B8 |
 | 바닥과 가구 | 호두 갈색 | #6B4A32 |
 | 번호판 | 낙은 놓쉬 | #B98A3E |
 | 행운 | 따뜻한 금색 | #FFC94D |
@@ -335,70 +349,95 @@ F는 숫자가 아니므로 행운이나 공포로 세지 않고, 자릿수 합�
 모든 3D 프롬프트 앞에 아래 문장을 붙입니다.
 
 ```text
-Handmade miniature dollhouse prop, painted wood toy, soft rounded edges, simple chunky shapes, warm cream and walnut brown colors, matte finish, single isolated object, no text, no numbers, no logo
+Stylized cartoon 3D prop, chunky exaggerated shapes, soft rounded edges, flat bold colors, simple clean surfaces, playful luxurious grand hotel style, polished brass and velvet accents, matte finish, single isolated object, no text, no numbers, no logo
 ```
 
 ### 3D 에셋 목록
 
-| ID | 에셋 | 프롬프트 본문 | 우선순위 |
-| --- | --- | --- | --- |
-| M01 | 손님 나무 말 | wooden peg doll game pawn, round head, no face | P0 |
-| M02 | 믿는 손님 모자 | small wooden flat cap, toy accessory | P1 |
-| M03 | 수비학자 모자 | small wooden pointed wizard hat, toy accessory | P1 |
-| M04 | 감사관 모자 | small wooden bowler hat, toy accessory | P1 |
-| M05 | 회의론자 모자 | small wooden beret, toy accessory | P1 |
-| M06 | 연인 하트 | small wooden heart token | P2 |
-| M07 | 침대 | small hotel bed with blanket and pillow | P0 |
-| M08 | 협탁 | small bedside table with drawer | P1 |
-| M09 | 스탠드 램프 | small table lamp with fabric shade | P0 |
-| M10 | 안락의자 | small cushioned armchair | P2 |
-| M11 | 문 | small wooden hotel room door, closed, brass handle | P0 |
-| M12 | 빈 번호판 | blank brass rectangular door plate with screws, empty surface | P0 |
-| M13 | 엘리베이터 문 | small vintage elevator doors with brass frame | P1 |
-| M14 | 엘리베이터 버튼판 | vintage elevator button panel, blank round buttons | P0 |
-| M15 | 프런트 데스크 | small hotel reception desk with bell | P1 |
-| M16 | 호출 벨 | small brass reception bell | P2 |
-| M17 | 드라이버 | small toy screwdriver, wooden handle | P0 |
-| M18 | 열쇠 | old brass hotel key with round tag, blank tag | P2 |
-| M19 | 화분 | small flower vase with simple flowers | P1 |
-| M20 | 지붕 | small hotel rooftop section with chimney | P1 |
-| M21 | 거미줄 파트 | cobweb made of thin white thread, toy prop | P2 |
-| M22 | 책상 표면 | dark wood desk surface slab | P2 |
+| ID | 에셋 | 파일명 | 프롬프트 본문 | 우선순위 |
+| --- | --- | --- | --- | --- |
+| M01 | 믿는 손님 | Model\_M01\_Guest.fbx | 완료. 올리브 트위드 스리피스 정장을 입은 통통한 카툰 신사. 다른 손님 생성 때 스타일 참조로 사용 | P0 |
+| M02 | 수집가 | Model\_M02\_Collector.fbx | cute chubby cartoon woman collector, bright patterned coat, short hair, small round glasses, full body, T-pose, arms straight out, legs apart | P0 |
+| M03 | 수비학자 | Model\_M03\_Numerologist.fbx | chubby cartoon old scholar, long plain robe, round glasses, white beard, full body, T-pose, arms straight out | P0 |
+| M04 | 감사관 | Model\_M04\_Auditor.fbx | tall thin cartoon auditor, gray suit, square glasses, full body, T-pose, arms straight out, legs apart | P0 |
+| M05 | 회의론자 | Model\_M05\_Skeptic.fbx | cartoon young skeptic, plain hoodie, sneakers, messy hair, full body, T-pose, arms straight out, legs apart | P0 |
+| M06 | 믿는 손님 색 변형 | Texture\_M06\_Guest\_Navy.png, Texture\_M06\_Guest\_Black.png, Texture\_M06\_Guest\_Brown.png | 모델 생성 없음. M01 텍스처의 옷과 머리 색 변형 3종 | P1 |
+| M07 | 침대 | Model\_M07\_Bed.fbx | small luxury hotel bed with velvet headboard and silk pillows | P0 |
+| M08 | 협탁 | Model\_M08\_Nightstand.fbx | small polished bedside table with brass drawer handle | P1 |
+| M09 | 스탠드 램프 | Model\_M09\_Lamp.fbx | small brass table lamp with silk shade | P0 |
+| M10 | 안락의자 | Model\_M10\_Armchair.fbx | small velvet armchair with gold legs | P2 |
+| M11 | 문 | Model\_M11\_Door.fbx | small polished wooden hotel room door, closed, ornate brass handle | P0 |
+| M12 | 빈 번호판 | Model\_M12\_Plate.fbx | blank polished brass rectangular door plate with screws, empty surface | P0 |
+| M13 | 엘리베이터 문 | Model\_M13\_ElevatorDoor.fbx | elegant art deco elevator doors with gold frame | P1 |
+| M14 | 엘리베이터 버튼판 | Model\_M14\_ElevatorPanel.fbx | art deco elevator button panel with gold trim, blank round buttons | P0 |
+| M15 | 프런트 데스크 | Model\_M15\_FrontDesk.fbx | grand marble hotel reception desk with gold trim | P1 |
+| M16 | 호출 벨 | Model\_M16\_Bell.fbx | small polished brass reception bell | P2 |
+| M17 | 드라이버 | Model\_M17\_Screwdriver.fbx | small cartoon screwdriver, wooden handle | P0 |
+| M18 | 열쇠 | Model\_M18\_Key.fbx | ornate brass hotel key with round tag, blank tag | P2 |
+| M19 | 화분 | Model\_M19\_FlowerVase.fbx | elegant porcelain vase with fresh flowers | P1 |
+| M20 | 지붕 | Model\_M20\_Roof.fbx | grand hotel pitched roof with gold trim | P1 |
+| M22 | 책상 표면 | Model\_M22\_DeskSurface.fbx | dark wood desk surface slab | P2 |
 
 P0는 없으면 게임을 출시할 수 없는 에셋입니다. P2는 일정이 밀리면 빼는 에셋입니다.
+
+### 손님 리깅과 애니메이션
+
+손님은 화면에 작게 보이므로 표정보다 몸짓으로 감정을 전달합니다. 손님 5종을 Mixamo에서 자동 리깅하고, Unity에서 Humanoid로 설정해 아래 동작을 공유합니다.
+
+| 상황 | 동작 |
+| --- | --- |
+| 기본 | Idle |
+| Lucky | Cheer |
+| Jackpot | Victory |
+| Scared | Terrified |
+
+| 동작 | 파일명 |
+| --- | --- |
+| Idle | Anim\_Guest\_Idle.fbx |
+| Cheer | Anim\_Guest\_Cheer.fbx |
+| Victory | Anim\_Guest\_Victory.fbx |
+| Terrified | Anim\_Guest\_Terrified.fbx |
+
+동작 파일은 Mixamo에서 Without Skin으로 받아 `Assets/04. Art/04-01. Models/`에 넣습니다.
+
+M01의 리깅과 Humanoid 설정은 성공했습니다. 다른 모델의 자동 리깅이 실패하면 2D 카툰 손님으로 대체하고, 표정 이미지 3종과 DOTween 동작을 씁니다. Mixamo를 쓰면 이용 조건을 확인하고 크레딧에 넣습니다.
+
+### 렌더링
+
+카툰 느낌은 단순한 툰 셰이딩과 외곽선으로 만듭니다. URP 기본 기능과 Shader Graph만 사용하고, 새 패키지는 추가하지 않습니다. WebGL 성능이 부족하면 외곽선부터 뺍니다.
 
 ### 테마와 변화를 보여주는 추가 에셋
 
 아래 12종은 방의 반복을 줄이고, 믿음의 변화와 행운 소재를 화면에 보여줍니다. 모두 P0가 게임에 들어간 뒤에 작업합니다.
 
-| ID | 에셋 | 프롬프트 본문 | 배치와 역할 | 우선순위 |
-| --- | --- | --- | --- | --- |
-| M23 | 두 번째 침대 | small twin hotel bed with striped blanket | 층마다 다른 침대로 반복 감소 | P1 |
-| M24 | 작은 책상 | small writing desk with one drawer | 일부 방에 배치 | P2 |
-| M25 | 원형 러그 | small round woven rug | 층별로 색을 달리해 구분 | P1 |
-| M26 | 빈 액자 | small wooden picture frame, blank canvas | 복도와 방 벽 장식 | P2 |
-| M27 | 판자 댄 문 | small wooden door covered with nailed planks | 믿음 0\~2의 F층 | P1 |
-| M28 | 먼지 덮개 | old white dust sheet draped over a small bed | 믿음 0\~2의 F층 | P1 |
-| M29 | 새 카펫 | small clean red hallway carpet runner | 믿음 6 이상의 F층 복도 | P1 |
-| M30 | 네잎클로버 | small four-leaf clover in a tiny pot | F층 복도, 엔딩 클로즈업 | P1 |
-| M31 | 말굽 | small brass horseshoe wall decoration | 로비 벽의 행운 소재 | P2 |
-| M32 | 행운의 고양이 | small wooden lucky cat figurine with raised paw | 프런트 데스크의 행운 소재 | P2 |
-| M33 | 호텔 간판 틀 | blank vintage hotel sign board with brass frame, empty surface | 지붕 위, 글자는 Unity 텍스트 | P1 |
-| M34 | 리본과 꽃 장식 | small ribbon and flower garland | 엔딩의 4층 복도 | P1 |
+| ID | 에셋 | 파일명 | 프롬프트 본문 | 배치와 역할 | 우선순위 |
+| --- | --- | --- | --- | --- | --- |
+| M23 | 두 번째 침대 | Model\_M23\_Bed2.fbx | small luxury twin bed with satin blanket | 층마다 다른 침대로 반복 감소 | P1 |
+| M24 | 작은 책상 | Model\_M24\_Desk.fbx | small polished writing desk with brass trim | 일부 방에 배치 | P2 |
+| M25 | 원형 러그 | Model\_M25\_Rug.fbx | small round ornate rug | 층별로 색을 달리해 구분 | P1 |
+| M26 | 빈 액자 | Model\_M26\_Frame.fbx | small gold picture frame, blank canvas | 복도와 방 벽 장식 | P2 |
+| M27 | 판자 댄 문 | Model\_M27\_BoardedDoor.fbx | small wooden door covered with nailed planks | 믿음 0\~2의 F층 | P1 |
+| M28 | 먼지 덮개 | Model\_M28\_DustSheet.fbx | old white dust sheet draped over a small bed | 믿음 0\~2의 F층 | P1 |
+| M29 | 새 카펫 | Model\_M29\_Carpet.fbx | small plush red hallway carpet runner with gold border | 믿음 6 이상의 F층 복도 | P1 |
+| M30 | 네잎클로버 | Model\_M30\_Clover.fbx | small four-leaf clover in a tiny pot | F층 복도, 엔딩 클로즈업 | P1 |
+| M31 | 말굽 | Model\_M31\_Horseshoe.fbx | small brass horseshoe wall decoration | 로비 벽의 행운 소재 | P2 |
+| M32 | 복주머니 | Model\_M32\_LuckyPouch.fbx | small Korean silk lucky pouch with gold embroidery and knotted drawstring | 프런트 데스크의 행운 소재 | P2 |
+| M33 | 호텔 간판 틀 | Model\_M33\_HotelSign.fbx | blank grand hotel sign board with gold frame, empty surface | 지붕 위, 글자는 Unity 텍스트 | P1 |
+| M34 | 리본과 꽃 장식 | Model\_M34\_Garland.fbx | small ribbon and flower garland | 엔딩의 4층 복도 | P1 |
 
 F층은 믿음에 따라 소품을 바꿉니다. 0\~2는 M27과 M28, 3\~5는 M27 제거와 복도 조명, 6 이상은 M29와 M19, 엔딩은 M34를 표시합니다.
 
 ### 2D 이미지 목록
 
-| ID | 이미지 | 크기 | 프롬프트 본문 | 우선순위 |
-| --- | --- | --- | --- | --- |
-| I01 | itch.io 커버 | 630×500 | miniature wooden toy hotel cross section at night, one warmly glowing room, dark blue background, no text | P0 |
-| I02 | 신문 배경 | 512×512 | blank vintage newspaper paper texture, no text | P1 |
-| I03 | 손님 카드 배경 | 256×384 | blank cream paper card with thin brass border, no text | P0 |
-| I04 | 유형 아이콘 5종 | 128×128 | flat wooden token icon of hat, heart, magnifying glass, star, question mark, no text | P1 |
-| I05 | 별 아이콘 | 128×128 | small golden wooden star token, transparent background | P0 |
-| I06 | 할머니의 쪽지 배경 | 512×256 | old folded paper note texture, no writing | P2 |
-| I07 | 타이틀 배경 | 1280×720 | toy hotel on a dark wooden desk, soft warm light, no text | P1 |
+| ID | 이미지 | 파일명 | 크기 | 프롬프트 본문 | 우선순위 |
+| --- | --- | --- | --- | --- | --- |
+| I01 | itch.io 커버 | Sprite\_I01\_Cover.png | 630×500 | stylized cartoon hotel cross section at night, one warmly glowing room, dark blue background, no text | P0 |
+| I02 | 신문 배경 | Sprite\_I02\_Newspaper.png | 512×512 | blank vintage newspaper paper texture, no text | P1 |
+| I03 | 손님 카드 배경 | Sprite\_I03\_GuestCard.png | 256×384 | blank cream paper card with thin brass border, no text | P0 |
+| I04 | 유형 아이콘 5종 | Sprite\_I04\_Believer.png, Sprite\_I04\_Collector.png, Sprite\_I04\_Numerologist.png, Sprite\_I04\_Auditor.png, Sprite\_I04\_Skeptic.png | 128×128 | flat cartoon icon of heart, gem, open book, magnifying glass, question mark, no text | P1 |
+| I05 | 별 아이콘 | Sprite\_I05\_Star.png | 128×128 | small golden cartoon star, transparent background | P0 |
+| I06 | 할머니의 쪽지 배경 | Sprite\_I06\_Note.png | 512×256 | old folded paper note texture, no writing | P2 |
+| I07 | 타이틀 배경 | Sprite\_I07\_Title.png | 1280×720 | cartoon grand hotel at dusk, soft warm light, no text | P1 |
 
 ### 제작 규격
 
@@ -408,8 +447,8 @@ F층은 믿음에 따라 소품을 바꿉니다. 0\~2는 M27과 M28, 3\~5는 M27
 | 에셋당 삼각형 | 소품 5,000개 이하 목표 |
 | 화면 전체 삼각형 | 15만 개 이하 목표 |
 | 텍스처 | 512 또는 1024, 압축 사용 |
-| 폴더 | Assets/04. Art/04-01. Models/Model\_M01\_Pawn 형식 |
-| 파일명 | Model\_M01\_Pawn.fbx 형식, 위 ID 사용 |
+| 폴더 | Assets/04. Art/04-01. Models/Model\_M01\_Guest.fbx 형식 |
+| 파일명 | Model\_M01\_Guest.fbx 형식, 위 ID 사용 |
 | 폰트 | 상업 사용이 허용된 오픈 폰트, 크레딧에 표기 |
 
 ### 확인이 필요한 사항
@@ -436,39 +475,42 @@ F층은 믿음에 따라 소품을 바꿉니다. 0\~2는 M27과 M28, 3\~5는 M27
 
 ### 효과음 목록
 
-| ID | 효과음 | 프롬프트 | 길이 | 우선순위 |
-| --- | --- | --- | --- | --- |
-| S01 | 숫자 종소리 | single clear soft brass hotel bell tone, short decay, one note | 1초 | P0 |
-| S02 | 나무 말 놓기 | small wooden game piece placed on a wooden board, one soft tap | 0.3초 | P0 |
-| S03 | 나무 말 집기 | small wooden game piece lifted, light scrape | 0.3초 | P1 |
-| S04 | 나사 돌리기 | tiny metal screw being turned with a screwdriver, two short clicks | 0.5초 | P0 |
-| S05 | 번호판 뒤집기 | small brass plate flipping over, metallic flick | 0.4초 | P1 |
-| S06 | 행운 일치 | short bright wooden marimba tick | 0.3초 | P0 |
-| S07 | 공포 일치 | low soft wooden thud, slightly hollow | 0.4초 | P0 |
-| S08 | 의심 증가 | small polite human throat clearing, no words | 0.5초 | P1 |
-| S09 | 경고 | small front desk bell rung twice quickly | 0.6초 | P1 |
-| S10 | Lights Out | old light switch click, then room tone drops | 0.8초 | P0 |
-| S11 | Calm 결과 | soft light bulb turning on, gentle hum | 0.5초 | P1 |
-| S12 | Lucky 결과 | warm glowing chime, two rising notes | 0.8초 | P0 |
-| S13 | Jackpot 결과 | sparkling music box flourish, joyful, no coins | 1.2초 | P1 |
-| S14 | Scared 결과 | light bulb flickering with a nervous buzz | 0.8초 | P0 |
-| S15 | 밤 성공 | small music box phrase, hopeful, resolved ending | 2초 | P0 |
-| S16 | 밤 실패 | music box winding down and stopping | 2초 | P1 |
-| S17 | 엘리베이터 도착 | vintage elevator arrival ding, single clear tone | 1초 | P1 |
-| S18 | F판 떼기 | old metal plate unscrewed and dropped on wood | 1.5초 | P1 |
-| S19 | UI 클릭 | soft paper click | 0.2초 | P2 |
+| ID | 효과음 | 파일명 | 프롬프트 | 길이 | 우선순위 |
+| --- | --- | --- | --- | --- | --- |
+| S01 | 숫자 종소리 | AudioClip\_S01\_BellTone.wav | single clear soft brass hotel bell tone, short decay, one note | 1초 | P0 |
+| S02 | 손님 놓기 | AudioClip\_S02\_GuestPlace.wav | small cartoon character set down, one soft tap | 0.3초 | P0 |
+| S03 | 손님 집기 | AudioClip\_S03\_GuestPick.wav | soft cartoon pop when picking up a small character | 0.3초 | P1 |
+| S04 | 나사 돌리기 | AudioClip\_S04\_Screw.wav | tiny metal screw being turned with a screwdriver, two short clicks | 0.5초 | P0 |
+| S05 | 번호판 뒤집기 | AudioClip\_S05\_PlateFlip.wav | small brass plate flipping over, metallic flick | 0.4초 | P1 |
+| S06 | 행운 일치 | AudioClip\_S06\_LuckyMatch.wav | short bright wooden marimba tick | 0.3초 | P0 |
+| S07 | 공포 일치 | AudioClip\_S07\_FearMatch.wav | low soft wooden thud, slightly hollow | 0.4초 | P0 |
+| S08 | 의심 증가 | AudioClip\_S08\_Suspicion.wav | small polite human throat clearing, no words | 0.5초 | P1 |
+| S09 | 경고 | AudioClip\_S09\_Warning.wav | small front desk bell rung twice quickly | 0.6초 | P1 |
+| S10 | Lights Out | AudioClip\_S10\_LightsOut.wav | old light switch click, then room tone drops | 0.8초 | P0 |
+| S11 | Calm 결과 | AudioClip\_S11\_Calm.wav | soft light bulb turning on, gentle hum | 0.5초 | P1 |
+| S12 | Lucky 결과 | AudioClip\_S12\_Lucky.wav | warm glowing chime, two rising notes | 0.8초 | P0 |
+| S13 | Jackpot 결과 | AudioClip\_S13\_Jackpot.wav | sparkling music box flourish, joyful, no coins | 1.2초 | P1 |
+| S14 | Scared 결과 | AudioClip\_S14\_Scared.wav | light bulb flickering with a nervous buzz | 0.8초 | P0 |
+| S15 | 밤 성공 | AudioClip\_S15\_NightSuccess.wav | small music box phrase, hopeful, resolved ending | 2초 | P0 |
+| S16 | 밤 실패 | AudioClip\_S16\_NightFail.wav | music box winding down and stopping | 2초 | P1 |
+| S17 | 엘리베이터 도착 | AudioClip\_S17\_ElevatorDing.wav | vintage elevator arrival ding, single clear tone | 1초 | P1 |
+| S18 | F판 떼기 | AudioClip\_S18\_PlateRemove.wav | old metal plate unscrewed and dropped on wood | 1.5초 | P1 |
+| S19 | UI 클릭 | AudioClip\_S19\_UIClick.wav | soft paper click | 0.2초 | P2 |
+| S20 | 영사기 잡음 | AudioClip\_S20\_Projector.wav | old film projector rattle, short loop | 2초 | P1 |
 
 S13에는 동전 소리를 넣지 않습니다. 도박처럼 들리는 표현을 피하기 위해서입니다.
 
+오프닝 카운트다운은 S01 종소리의 숫자 음계를 그대로 씁니다. 4의 자리는 소리를 끊고, 엔딩에서는 4의 음을 넣어 화음으로 마무리합니다. 영사기 잡음은 S20으로 추가했습니다.
+
 ### 음악과 환경음
 
-| ID | 용도 | 프롬프트 | 길이 | 우선순위 |
-| --- | --- | --- | --- | --- |
-| B01 | 낮 배정 BGM | gentle music box and soft upright piano, cozy old hotel lobby, slow waltz, seamless loop, instrumental | 60\~90초 | P0 |
-| B02 | 밤 결과 BGM | quiet music box with soft strings, sleepy, mysterious, slow, instrumental | 30\~45초 | P1 |
-| B03 | 엔딩 BGM | same music box melody, warm full harmony, hopeful, instrumental | 45\~60초 | P1 |
-| A01 | 낮 환경음 | quiet old hotel lobby room tone, distant clock ticking, no voices | 30초 루프 | P2 |
-| A02 | 밤 환경음 | soft night crickets outside a window, quiet building creaks | 30초 루프 | P2 |
+| ID | 용도 | 파일명 | 프롬프트 | 길이 | 우선순위 |
+| --- | --- | --- | --- | --- | --- |
+| B01 | 낮 배정 BGM | AudioClip\_B01\_Day.wav | gentle music box and soft upright piano, elegant grand hotel lobby, slow waltz, seamless loop, instrumental | 60\~90초 | P0 |
+| B02 | 밤 결과 BGM | AudioClip\_B02\_Night.wav | quiet music box with soft strings, sleepy, mysterious, slow, instrumental | 30\~45초 | P1 |
+| B03 | 엔딩 BGM | AudioClip\_B03\_Ending.wav | same music box melody, warm full harmony, hopeful, instrumental | 45\~60초 | P1 |
+| A01 | 낮 환경음 | AudioClip\_A01\_DayAmbience.wav | quiet grand hotel lobby room tone, distant clock ticking, no voices | 30초 루프 | P2 |
+| A02 | 밤 환경음 | AudioClip\_A02\_NightAmbience.wav | soft night crickets outside a window, quiet building creaks | 30초 루프 | P2 |
 
 B03은 B01과 같은 선율로 들려야 엔딩이 살아납니다. 생성 시 B01을 참조 입력으로 쓸 수 있는지 확인하고, 안 되면 B01에 저음과 리버브를 더해 대체합니다.
 
@@ -520,7 +562,7 @@ Assets/
     02-03. View/          FloorF.View.asmdef, Guest/ Hotel/ Night/ Audio/
   03. Data/               nights.json, strings.json
   04. Art/
-    04-01. Models/        Model_M01_Pawn/ ...
+    04-01. Models/        Model_M01_Guest.fbx ...
     04-02. Images/        Sprite_I01_Cover.png ...
   05. Audio/              AudioClip_S01_BellTone.wav ...
   06. Tests/
@@ -542,26 +584,28 @@ docs/
 
 ```json
 {
-  "nights": [
+  "Nights": [
     {
-      "id": 4,
-      "floors": [1, 2, 3, 4],
-      "screws": 3,
-      "suspicionLimit": 1,
-      "starGoal": 15,
-      "floorGoal": 2,
-      "fortuneCandidates": [2, 7, 8],
-      "lockFloor4": false,
-      "guests": [
-        { "type": "believer", "lucky": 8, "fear": 4 },
-        { "type": "numerologist", "targetSum": 9 },
-        { "type": "couple", "lucky": 2, "pairId": 1 },
-        { "type": "couple", "lucky": 2, "pairId": 1 }
+      "Id": 4,
+      "Floors": [1, 2, 3, 4],
+      "Screws": 3,
+      "SuspicionLimit": 1,
+      "StarGoal": 15,
+      "FloorGoal": 2,
+      "FortuneCandidates": [2, 7, 8],
+      "IsFloor4Locked": false,
+      "Guests": [
+        { "Type": "believer", "Lucky": 8, "Fear": 4 },
+        { "Type": "numerologist", "TargetSum": 9 },
+        { "Type": "collector" },
+        { "Type": "believer", "Lucky": 2, "Fear": 9 }
       ]
     }
   ]
 }
 ```
+
+JSON 키는 Convention의 public 필드 규칙에 맞춰 PascalCase로 씁니다.
 
 ### 핵심 클래스
 
@@ -631,10 +675,10 @@ Title, Opening, Planning, NightReveal, NightResult, Ending, Credits의 7개 상�
 | T08 | 드래그 배정, 별 미리보기 | 마우스로 1일차를 끝낼 수 있음 |
 | T09 | 숫자 선택판, 의심 표시 | 104를 107로 바꾸면 모든 수치 갱신 |
 | T10 | Lights Out, 결과, 재도전, 다음 밤 | 1일차부터 7일차까지 이어서 플레이 가능 |
-| T11 | 대사, 신문, 튜토리얼 강조 | 처음 보는 사람이 안내 없이 1일차 통과 |
-| T12 | VARCO 모델과 이미지 교체 | P0 에셋이 들어가고 60fps 유지 |
+| T11 | 오프닝 카운트다운, 엘리베이터 버튼, 대사, 신문, 튜토리얼 강조 | 처음 보는 사람이 안내 없이 1일차 통과 |
+| T12 | VARCO 모델과 이미지 교체, 손님 리깅과 동작, 툰 셰이딩 | P0 에셋이 들어가고 60fps 유지 |
 | T13 | AudioDirector, 숫자 음계, 믹서 | 믿음에 따라 4의 음정이 바뀜 |
-| T14 | 엔딩, 크레딧, 상표 고지, 음량 설정 | 끝까지 플레이 후 크레딧 도달 |
+| T14 | 엔딩 카운트다운, F 버튼 변경, 크레딧, 상표 고지, 음량 설정 | 끝까지 플레이 후 크레딧 도달 |
 | T15 | Web 최적화, 브라우저 3종 점검 | 8장의 성능 목표 달성 |
 
 ## 9. 일정
@@ -668,7 +712,7 @@ Title, Opening, Planning, NightReveal, NightResult, Ending, Credits의 7개 상�
 ### 일정이 밀릴 때 빼는 순서
 
 1. P2 에셋과 환경음
-2. 연인 하트, 거미줄, 안락의자 같은 장식
+2. 안락의자 같은 장식
 3. 수비학자
 4. 회의론자
 5. 밤 수를 7개에서 5개로 축소. 이때도 7일이라는 설정은 유지하고 일부 밤을 건너뜁니다.
@@ -679,7 +723,7 @@ Title, Opening, Planning, NightReveal, NightResult, Ending, Credits의 7개 상�
 
 | 위험 | 영향 | 대응 |
 | --- | --- | --- |
-| VARCO 모델이 스타일에 안 맞음 | 아트 점수 하락 | 11월 7일에 3종을 먼저 시험 생성 |
+| VARCO 모델이 스타일에 안 맞음 | 아트 점수 하락 | 시험 생성 3종과 M01 시험 리깅을 먼저 진행 |
 | 모델이 무거움 | WebGL 성능 저하 | 삼각형 수 확인, 소품 수 축소 |
 | 규칙이 어렵게 느껴짐 | 디자인 점수 하락 | 미리보기 강화, 손님 유형 축소 |
 | 빌드가 itch.io에서 안 돌아감 | 수상 자격 상실 | 첫날부터 매일 업로드 |
@@ -761,7 +805,7 @@ Unity is a trademark or registered trademark of Unity Technologies or its affili
 - itch.io 외부 빌드 링크를 공유하지 않습니다.
 - 평가 기간에 프로젝트를 삭제하지 않습니다.
 
-### 참고 자료
+### 참r고 자료
 
 - [Official Unity Game Jam 2026 페이지](https://itch.io/jam/official-unity-game-jam-2026)
 - [Unity 상표 가이드라인](https://unity.com/kr/legal/branding-trademarks)

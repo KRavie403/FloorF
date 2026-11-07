@@ -98,7 +98,7 @@ Unity Game Jam 2026 출품작이다. Unity 6 (6000.3.6f1, URP), Web 빌드, 1인
 
 ## Unity 에디터 규칙 요약 (Convention.md 3장)
 
-- 파일명: 씬·스크립트는 PascalCase, 모델·프리팹·스프라이트·오디오·애니메이션은 `Type_Name` 형식 (`Model_M01_Pawn`, `Prefab_UI_GuestCard`, `Sprite_I03_GuestCard`, `AudioClip_S01_BellTone`).
+- 파일명: 씬·스크립트는 PascalCase, 모델·프리팹·스프라이트·오디오·애니메이션은 `Type_Name` 형식 (`Model_M01_Guest`, `Prefab_UI_GuestCard`, `Sprite_I03_GuestCard`, `AudioClip_S01_BellTone`).
 - 폴더: 상위는 `번호. 이름`, 하위는 `상위번호-번호. 이름`. Unity 특수 폴더에는 번호를 붙이지 않는다.
 - 외부 에셋은 `Assets/20. External Assets/` 하위에 둔다. 단, 경로가 고정된 플러그인(DOTween `Plugins/Demigiant`)은 `Plugins`에 둔다.
 - 스크립트는 Core와 View 안에서 **컨텐츠 중심**으로 정리한다 (`Guest/`, `Hotel/`, `Night/`).
@@ -117,6 +117,7 @@ Unity Game Jam 2026 출품작이다. Unity 6 (6000.3.6f1, URP), Web 빌드, 1인
 ## 프로젝트 현황
 
 - T01 구성 완료. Web 빌드는 `WebBuild.Build`로 `Builds/Web`에 만든다 (`unity build . --target WebGL --execute-method WebBuild.Build`).
+- itch.io용 zip은 경로 구분자가 `/`여야 한다. Windows PowerShell의 `Compress-Archive`는 역슬래시 경로를 넣어 itch.io에서 실행되지 않으므로 쓰지 않는다.
 - 설치된 패키지: URP 17.3, Input System, UniTask, DOTween(`DOTween.Modules` asmdef), uGUI(TextMeshPro 포함), Unity Test Framework, `com.unity.pipeline`.
 - 입력: Input System 전용, 마우스만 사용한다.
 - 공용 코드: 싱글톤 베이스는 `Assets/02. Scripts/02-01. Common/Singleton/`에 있다. 팀 프로젝트인 jumpdeck의 코드와 에셋을 복사하지 않는다.
@@ -164,6 +165,7 @@ Unity Game Jam 2026 출품작이다. Unity 6 (6000.3.6f1, URP), Web 빌드, 1인
 
 - 코드 변경 후 컴파일 에러를 확인한다. 실행 중인 에디터 로그: `%LOCALAPPDATA%\Unity\Editor\Editor.log` (`error CS` 검색).
 - 게임 규칙은 **EditMode** 테스트(NUnit)로 검증한다. 실행: `unity test --mode EditMode [--filter <FixtureName>]`.
+- 에디터가 열려 있으면 `unity test`가 거부된다. 이때는 `unity command test run --mode EditMode`로 실행한다.
 - 밤 데이터를 바꾸면 `NightSolver` 테스트로 모든 오늘의 숫자 후보에서 해답이 있는지 다시 확인한다.
 - 화면과 입력이 바뀌면 Web 빌드를 itch.io 비공개 페이지에서 확인한다.
 - 테스트를 실행하지 못했다면 실행한 것처럼 보고하지 않는다. 실제로 확인한 항목과 확인하지 못한 항목을 구분해서 보고한다.
