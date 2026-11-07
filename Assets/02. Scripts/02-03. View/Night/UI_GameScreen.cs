@@ -118,7 +118,7 @@ public class UI_GameScreen : MonoBehaviour
         RectTransform rect = ghost.rectTransform;
         rect.anchorMin = Vector2.zero;
         rect.anchorMax = Vector2.zero;
-        rect.pivot = new Vector2(-0.9f, 0.5f);
+        rect.pivot = new Vector2(-0.25f, 0.5f);
         rect.sizeDelta = new Vector2(170f, 74f);
         UI_GuestCard.CreatePortrait(rect);
         TextMeshProUGUI label = UIFactory.CreateText(rect, "DragGhostText", "", 16f, TextAlignmentOptions.Center);

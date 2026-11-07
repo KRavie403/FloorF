@@ -439,6 +439,21 @@ M01의 리깅과 Humanoid 설정은 성공했습니다. 다른 모델의 자동 
 
 F층은 믿음에 따라 소품을 바꿉니다. 0\~2는 M27과 M28, 3\~5는 M27 제거와 복도 조명, 6 이상은 M29와 M19, 엔딩은 M34를 표시합니다.
 
+### 밤 배경 에셋
+
+호텔 뒤 하늘(그라데이션, 별, 달)과 바닥은 코드로 만듭니다. 아래 소품만 모델로 만들어 호텔 양옆과 앞에 배치합니다. 밤 장면이므로 색은 어둡고 채도를 낮추고, 가로등 유리만 밝게 둡니다.
+
+| ID | 에셋 | 파일명 | 프롬프트 본문 | 배치와 역할 | 우선순위 |
+| --- | --- | --- | --- | --- | --- |
+| M35 | 둥근 정원수 | Model\_M35\_Tree.fbx | large round deciduous garden tree, thick curved brown trunk, big puffy cloud-like clusters of dark green leaves, slightly asymmetric silhouette, full tree visible from roots to top, no ground, no pot | 호텔 양옆 뒤쪽에 크기를 달리해 3\~4그루 | P0 |
+| M36 | 측백나무 | Model\_M36\_Cypress.fbx | tall narrow cypress tree, dense dark green rounded flame-shaped foliage, short trunk, full tree visible, no ground, no pot | 호텔 바로 옆과 정면 모서리, 세로 실루엣 | P1 |
+| M38 | 가로등 | Model\_M38\_StreetLamp.fbx | ornate grand hotel street lamp, black cast-iron post with curled scrollwork, a polished brass four-leaf clover ornament on top, one round lantern with warm golden glass glowing softly, small brass horseshoe decoration on the post, round stone base | 보도에 2\~3개, 유리는 발광 재질로 밝게 | P0 |
+| M39 | 돌 난간 | Model\_M39\_Balustrade.fbx | short stone garden balustrade fence section, cream stone balusters between a flat top rail and base, two square end posts with ball caps | 호텔 앞 보도 바깥선, 이어 붙여 사용 | P1 |
+| M40 | 돌 화분 | Model\_M40\_StoneUrn.fbx | classic cream stone garden urn planter on a short pedestal, filled with a round trimmed dark green shrub | 정문 쪽 난간 끝 장식 | P2 |
+| M41 | 공원 벤치 | Model\_M41\_Bench.fbx | small park bench with dark green wooden slats and black curled cast-iron legs and armrests | 나무 아래 장식 | P2 |
+
+배경 모델은 삼각형 5천 개 이하로 줄여서 내보냅니다. 지면이나 받침판은 넣지 않습니다. Unity에서 높이를 맞추므로 크기는 상관없습니다.
+
 ### 2D 이미지 목록
 
 | ID | 이미지 | 파일명 | 방식 | 생성 비율 → 최종 크기 | 프롬프트 본문 | 우선순위 |

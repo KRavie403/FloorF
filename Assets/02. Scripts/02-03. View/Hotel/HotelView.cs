@@ -41,6 +41,10 @@ public class HotelView : MonoBehaviour
     [SerializeField]
     private GameObject _doorPanelModel;
 
+    [Header("Project - Backdrop")]
+    [SerializeField]
+    private BackdropModels _backdropModels = new BackdropModels();
+
     private readonly List<RoomView> _rooms = new List<RoomView>();
     private readonly List<ECellMark> _marks = new List<ECellMark>();
     private readonly List<TextMeshPro> _elevatorButtons = new List<TextMeshPro>();
@@ -49,6 +53,7 @@ public class HotelView : MonoBehaviour
     private int _unscrewRoom = NO_ROOM;
     private CancellationToken _destroyToken;
     private Vector3 _cameraHome;
+    private NightBackdrop _backdrop;
     private Tween _cameraTween;
 
     public Camera MainCamera => _mainCamera;
@@ -58,6 +63,8 @@ public class HotelView : MonoBehaviour
         _destroyToken = this.GetCancellationTokenOnDestroy();
         InitCamera();
         InitBuilding();
+        _backdrop = gameObject.AddComponent<NightBackdrop>();
+        _backdrop.Init(_mainCamera, HotelConstants.FLOOR_COUNT * FLOOR_HEIGHT / 2f, _backdropModels);
     }
 
     private void OnEnable()
@@ -115,6 +122,7 @@ public class HotelView : MonoBehaviour
 
     public void SetNightMode(bool isNight)
     {
+        _backdrop.SetNightMode(isNight);
         foreach (RoomView room in _rooms)
         {
             room.SetNightMode(isNight);

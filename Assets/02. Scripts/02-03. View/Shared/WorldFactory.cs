@@ -4,6 +4,7 @@ using UnityEngine;
 public static class WorldFactory
 {
     private static readonly int BASE_COLOR_ID = Shader.PropertyToID("_BaseColor");
+    private static readonly int SMOOTHNESS_ID = Shader.PropertyToID("_Smoothness");
     private static MaterialPropertyBlock _block;
 
     public static Renderer CreateBlock(Transform parent, string name, PrimitiveType shape, Vector3 position, Vector3 scale, Color color, bool hasCollider)
@@ -65,6 +66,18 @@ public static class WorldFactory
 
         renderer.GetPropertyBlock(_block);
         _block.SetColor(BASE_COLOR_ID, color);
+        renderer.SetPropertyBlock(_block);
+    }
+
+    public static void SetMatte(Renderer renderer)
+    {
+        if (_block is null)
+        {
+            _block = new MaterialPropertyBlock();
+        }
+
+        renderer.GetPropertyBlock(_block);
+        _block.SetFloat(SMOOTHNESS_ID, 0f);
         renderer.SetPropertyBlock(_block);
     }
 

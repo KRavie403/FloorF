@@ -562,6 +562,13 @@ MonoBehaviour:
   _starSprite: {fileID: 21300000, guid: 492bab4a9124d7c40a892aaa9175e06d, type: 3}
   _doorFrameModel: {fileID: 919132149155446097, guid: 26618410abaca074196a35d1ea9ee119, type: 3}
   _doorPanelModel: {fileID: 919132149155446097, guid: 836d39d5e8e4b1f44a98612a2ee29ffa, type: 3}
+  _backdropModels:
+    Tree: {fileID: 919132149155446097, guid: 46a66b17c3516094e871e507e545f4cf, type: 3}
+    Cypress: {fileID: 919132149155446097, guid: e0bff19f32051ab42ad7816da0b5bf1c, type: 3}
+    StreetLamp: {fileID: 919132149155446097, guid: 97c3d5da5e445a84ca71aa148a3cf1b7, type: 3}
+    Balustrade: {fileID: 919132149155446097, guid: 24e156b479d05f24084319ef4796e9e2, type: 3}
+    StoneUrn: {fileID: 919132149155446097, guid: 45deae480011d714d9d1d648edcb62eb, type: 3}
+    Bench: {fileID: 919132149155446097, guid: 49b3c563051b9b847b94a8e679e3f2a9, type: 3}
 --- !u!114 &1990802632
 MonoBehaviour:
   m_ObjectHideFlags: 0
