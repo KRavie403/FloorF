@@ -41,6 +41,10 @@ public class HotelView : MonoBehaviour
     [SerializeField]
     private GameObject _doorPanelModel;
 
+    [Header("Project - Materials")]
+    [SerializeField]
+    private Material _blockMaterial;
+
     [Header("Project - Backdrop")]
     [SerializeField]
     private BackdropModels _backdropModels = new BackdropModels();
@@ -61,6 +65,7 @@ public class HotelView : MonoBehaviour
     private void Awake()
     {
         _destroyToken = this.GetCancellationTokenOnDestroy();
+        WorldFactory.Init(_blockMaterial);
         InitCamera();
         InitBuilding();
         _backdrop = gameObject.AddComponent<NightBackdrop>();

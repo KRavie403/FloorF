@@ -13,6 +13,9 @@ public class UI_Opening : MonoBehaviour
     private const int MISSING_COUNT = 4;
     private const int FIRST_COUNT = 5;
     private const float NUMBER_PUNCH = 0.15f;
+    private const float IRIS_SIZE = 320f;
+    private const float IRIS_FADE_SECONDS = 0.12f;
+    private const float IRIS_HOLD_SECONDS = 0.5f;
     private const float FLOOR_BUTTON_SIZE = 76f;
     private const float FLOOR_BUTTON_GAP = 14f;
     private const float FLICKER_SECONDS = 0.08f;
@@ -25,7 +28,7 @@ public class UI_Opening : MonoBehaviour
     private const float FADE_SECONDS = 0.7f;
     private const string F_LABEL = "F";
 
-    private static readonly Color BLACK = new Color(0.03f, 0.03f, 0.04f, 1f);
+    public static readonly Color BLACK = new Color(0.03f, 0.03f, 0.04f, 1f);
     private static readonly Color LEADER_COLOR = new Color(0.55f, 0.55f, 0.52f, 1f);
     private static readonly Color PANEL_COLOR = new Color(0.45f, 0.36f, 0.2f, 1f);
     private static readonly Color FLOOR_COLOR = new Color(0.86f, 0.78f, 0.58f, 1f);
@@ -36,10 +39,13 @@ public class UI_Opening : MonoBehaviour
 
     private readonly List<Image> _floorImages = new List<Image>();
     private HotelView _hotelView;
+    private CloverCloseUp _cloverCloseUp;
     private GameObject _layer;
     private CanvasGroup _group;
     private GameObject _countdown;
     private TextMeshProUGUI _number;
+    private RectTransform _iris;
+    private CanvasGroup _irisGroup;
     private GameObject _elevator;
     private TextMeshProUGUI _caption;
     private RectTransform _note;
@@ -48,6 +54,7 @@ public class UI_Opening : MonoBehaviour
     private UniTaskCompletionSource _noteClick;
     private CancellationTokenSource _skipSource;
     private Tween _numberTween;
+    private Tween _irisTween;
     private Tween _flickerTween;
     private Tween _noteTween;
     private Tween _fadeTween;
@@ -61,6 +68,7 @@ public class UI_Opening : MonoBehaviour
     private void OnDisable()
     {
         _numberTween?.Kill();
+        _irisTween?.Kill();
         _flickerTween?.Kill();
         _noteTween?.Kill();
         _fadeTween?.Kill();
@@ -76,9 +84,10 @@ public class UI_Opening : MonoBehaviour
         _skipSource?.Dispose();
     }
 
-    public void Init(HotelView hotelView, Sprite noteSprite)
+    public void Init(HotelView hotelView, Sprite noteSprite, CloverCloseUp cloverCloseUp)
     {
         _hotelView = hotelView;
+        _cloverCloseUp = cloverCloseUp;
         _destroyToken = this.GetCancellationTokenOnDestroy();
         Image blocker = UIFactory.CreatePanel(transform, "OpeningBlocker", BLACK);
         UIFactory.Stretch(blocker.rectTransform);
@@ -103,6 +112,22 @@ public class UI_Opening : MonoBehaviour
         CreateLine(root, "LeaderLineV", new Vector2(3f, 600f));
         _number = UIFactory.CreateText(root, "CountdownNumber", "", 260f, TextAlignmentOptions.Center);
         _number.color = LEADER_COLOR;
+
+        _iris = UIFactory.CreateRect(root, "CloverIris");
+        UIFactory.SetRect(_iris, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(IRIS_SIZE, IRIS_SIZE));
+        _iris.pivot = new Vector2(0.5f, 0.5f);
+        _iris.SetAsFirstSibling();
+        _irisGroup = _iris.gameObject.AddComponent<CanvasGroup>();
+        Image circle = _iris.gameObject.AddComponent<Image>();
+        circle.sprite = TempCircleSprite.Get();
+        circle.raycastTarget = false;
+        Mask mask = _iris.gameObject.AddComponent<Mask>();
+        mask.showMaskGraphic = false;
+        RawImage view = UIFactory.CreateRect(_iris, "CloverView").gameObject.AddComponent<RawImage>();
+        UIFactory.Stretch(view.rectTransform);
+        view.texture = _cloverCloseUp.Texture;
+        view.raycastTarget = false;
+        HideIris();
     }
 
     private void InitElevator(Transform parent)
@@ -206,7 +231,11 @@ public class UI_Opening : MonoBehaviour
             _number.text = isMissing ? "" : count.ToString();
             _number.rectTransform.localScale = Vector3.one;
             _numberTween?.Kill();
-            if (!isMissing)
+            if (isMissing)
+            {
+                PlayIris();
+            }
+            else
             {
                 _numberTween = _number.rectTransform.DOPunchScale(Vector3.one * NUMBER_PUNCH, COUNT_SECONDS * 0.5f, 1);
             }
@@ -262,6 +291,25 @@ public class UI_Opening : MonoBehaviour
         _floorChoice.TrySetResult();
     }
 
+    private void PlayIris()
+    {
+        _irisTween?.Kill();
+        _iris.gameObject.SetActive(true);
+        _irisGroup.alpha = 0f;
+        _cloverCloseUp.SetVisible(true);
+        _irisTween = DOTween.Sequence()
+            .Append(_irisGroup.DOFade(1f, IRIS_FADE_SECONDS))
+            .AppendInterval(IRIS_HOLD_SECONDS)
+            .Append(_irisGroup.DOFade(0f, IRIS_FADE_SECONDS))
+            .OnComplete(HideIris);
+    }
+
+    private void HideIris()
+    {
+        _iris.gameObject.SetActive(false);
+        _cloverCloseUp.SetVisible(false);
+    }
+
     private void Skip()
     {
         _skipSource?.Cancel();
@@ -269,6 +317,8 @@ public class UI_Opening : MonoBehaviour
 
     private void FinishOpening()
     {
+        _irisTween?.Kill();
+        HideIris();
         _fadeTween?.Kill();
         _fadeTween = _group.DOFade(0f, FADE_SECONDS).OnComplete(() => _layer.SetActive(false));
         _group.blocksRaycasts = false;

@@ -6,6 +6,12 @@ public static class WorldFactory
     private static readonly int BASE_COLOR_ID = Shader.PropertyToID("_BaseColor");
     private static readonly int SMOOTHNESS_ID = Shader.PropertyToID("_Smoothness");
     private static MaterialPropertyBlock _block;
+    private static Material _blockMaterial;
+
+    public static void Init(Material blockMaterial)
+    {
+        _blockMaterial = blockMaterial;
+    }
 
     public static Renderer CreateBlock(Transform parent, string name, PrimitiveType shape, Vector3 position, Vector3 scale, Color color, bool hasCollider)
     {
@@ -20,6 +26,11 @@ public static class WorldFactory
         }
 
         Renderer renderer = block.GetComponent<Renderer>();
+        if (_blockMaterial != null)
+        {
+            renderer.sharedMaterial = _blockMaterial;
+        }
+
         SetColor(renderer, color);
         return renderer;
     }

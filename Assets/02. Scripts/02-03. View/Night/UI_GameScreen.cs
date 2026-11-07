@@ -34,6 +34,10 @@ public class UI_GameScreen : MonoBehaviour
     [SerializeField]
     private Sprite _noteSprite;
 
+    [Header("Project - Models")]
+    [SerializeField]
+    private GameObject _cloverModel;
+
     private void Awake()
     {
         InitEventSystem();
@@ -77,7 +81,10 @@ public class UI_GameScreen : MonoBehaviour
 
         UI_Opening opening = UIFactory.CreateRect(canvas, "Opening").gameObject.AddComponent<UI_Opening>();
         UIFactory.Stretch((RectTransform)opening.transform);
-        opening.Init(_hotelView, _noteSprite);
+        CloverCloseUp cloverCloseUp = new GameObject("CloverCloseUp").AddComponent<CloverCloseUp>();
+        cloverCloseUp.transform.SetParent(transform, false);
+        cloverCloseUp.Init(_cloverModel, UI_Opening.BLACK);
+        opening.Init(_hotelView, _noteSprite, cloverCloseUp);
     }
 
     private void InitEventSystem()
