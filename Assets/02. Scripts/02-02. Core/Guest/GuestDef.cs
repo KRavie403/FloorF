@@ -6,7 +6,6 @@ public class GuestDef
     public string Type;
     public int Lucky;
     public int Fear;
-    public int TargetSum;
 
     public EGuestType GuestType
     {
@@ -18,10 +17,6 @@ public class GuestDef
                     return EGuestType.Believer;
                 case "collector":
                     return EGuestType.Collector;
-                case "numerologist":
-                    return EGuestType.Numerologist;
-                case "auditor":
-                    return EGuestType.Auditor;
                 case "skeptic":
                     return EGuestType.Skeptic;
                 default:

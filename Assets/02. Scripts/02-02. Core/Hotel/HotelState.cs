@@ -6,7 +6,7 @@ public class HotelState
 
     private readonly List<Room> _rooms = new List<Room>();
     private readonly List<int> _guestRooms = new List<int>();
-    private readonly List<HotelSnapshot> _snapshots = new List<HotelSnapshot>();
+    private int _checkedInCount;
 
     public HotelState(NightDef night)
     {
@@ -28,8 +28,12 @@ public class HotelState
     public NightDef Night { get; }
     public IReadOnlyList<Room> Rooms => _rooms;
     public IReadOnlyList<int> GuestRooms => _guestRooms;
-    public int RemainingScrews => Night.Screws - ScrewsUsed;
-    public bool CanUndo => _snapshots.Count > 0;
+    public int Strikes { get; private set; }
+    public int JackpotCount { get; private set; }
+    public int RemainingScrews => Night.Screws + JackpotCount - ScrewsUsed;
+    public int NextGuestIndex => IsAllCheckedIn ? -1 : _checkedInCount;
+    public bool IsAllCheckedIn => _checkedInCount >= _guestRooms.Count;
+    public bool IsCaught => Strikes >= Night.StrikeLimit;
 
     public int ScrewsUsed
     {
@@ -45,23 +49,12 @@ public class HotelState
         }
     }
 
-    public bool IsAllAssigned
+    public bool IsOccupied(int roomIndex)
     {
-        get
-        {
-            foreach (int roomIndex in _guestRooms)
-            {
-                if (roomIndex == UNASSIGNED)
-                {
-                    return false;
-                }
-            }
-
-            return true;
-        }
+        return _guestRooms.Contains(roomIndex);
     }
 
-    public bool TrySetDigit(int roomIndex, int position, char digit)
+    public bool CanSetDigit(int roomIndex, int position, char digit)
     {
         if (roomIndex < 0 || roomIndex >= _rooms.Count || position < 0 || position >= Plate.LENGTH)
         {
@@ -87,74 +80,44 @@ public class HotelState
         }
 
         int nextUsed = ScrewsUsed - room.ChangeCount + plate.CountDifferences(room.InitialPlate);
-        if (nextUsed > Night.Screws)
+        return nextUsed <= Night.Screws + JackpotCount;
+    }
+
+    public bool TrySetDigit(int roomIndex, int position, char digit)
+    {
+        if (!CanSetDigit(roomIndex, position, digit))
         {
             return false;
         }
 
-        SaveSnapshot();
-        room.SetPlate(plate);
+        Room room = _rooms[roomIndex];
+        room.SetPlate(room.CurrentPlate.WithChar(position, digit));
         return true;
     }
 
-    public bool TryAssign(int guestIndex, int roomIndex)
+    public bool TryCheckIn(int roomIndex)
     {
-        if (guestIndex < 0 || guestIndex >= _guestRooms.Count || roomIndex < 0 || roomIndex >= _rooms.Count)
+        if (IsAllCheckedIn || roomIndex < 0 || roomIndex >= _rooms.Count || IsOccupied(roomIndex))
         {
             return false;
         }
 
-        int previousRoom = _guestRooms[guestIndex];
-        if (previousRoom == roomIndex)
-        {
-            return false;
-        }
-
-        SaveSnapshot();
-        int occupant = _guestRooms.IndexOf(roomIndex);
-        if (occupant != -1)
-        {
-            _guestRooms[occupant] = previousRoom;
-        }
-
+        int guestIndex = _checkedInCount;
         _guestRooms[guestIndex] = roomIndex;
+        _checkedInCount++;
+
+        int score = GuestScorer.Score(Night.Guests[guestIndex], _rooms[roomIndex].CurrentPlate);
+        if (GuestScorer.GetResult(score) == EStayResult.Jackpot)
+        {
+            JackpotCount++;
+        }
+
         return true;
     }
 
-    public bool TryUnassign(int guestIndex)
+    public void AddStrike()
     {
-        if (guestIndex < 0 || guestIndex >= _guestRooms.Count || _guestRooms[guestIndex] == UNASSIGNED)
-        {
-            return false;
-        }
-
-        SaveSnapshot();
-        _guestRooms[guestIndex] = UNASSIGNED;
-        return true;
-    }
-
-    public bool TryUndo()
-    {
-        if (_snapshots.Count == 0)
-        {
-            return false;
-        }
-
-        int last = _snapshots.Count - 1;
-        HotelSnapshot snapshot = _snapshots[last];
-        _snapshots.RemoveAt(last);
-
-        for (int i = 0; i < _rooms.Count; i++)
-        {
-            _rooms[i].SetPlate(snapshot.Plates[i]);
-        }
-
-        for (int i = 0; i < _guestRooms.Count; i++)
-        {
-            _guestRooms[i] = snapshot.GuestRooms[i];
-        }
-
-        return true;
+        Strikes++;
     }
 
     public void ResetNight()
@@ -169,22 +132,8 @@ public class HotelState
             _guestRooms[i] = UNASSIGNED;
         }
 
-        ClearHistory();
-    }
-
-    public void ClearHistory()
-    {
-        _snapshots.Clear();
-    }
-
-    private void SaveSnapshot()
-    {
-        List<Plate> plates = new List<Plate>(_rooms.Count);
-        foreach (Room room in _rooms)
-        {
-            plates.Add(room.CurrentPlate);
-        }
-
-        _snapshots.Add(new HotelSnapshot(plates, new List<int>(_guestRooms)));
+        _checkedInCount = 0;
+        Strikes = 0;
+        JackpotCount = 0;
     }
 }

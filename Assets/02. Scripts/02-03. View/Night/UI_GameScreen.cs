@@ -1,0 +1,121 @@
+using TMPro;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem.UI;
+using UnityEngine.UI;
+
+public class UI_GameScreen : MonoBehaviour
+{
+    private const float REFERENCE_WIDTH = 1280f;
+    private const float REFERENCE_HEIGHT = 720f;
+    private const float QUEUE_HEIGHT = 116f;
+    private const float QUEUE_SIDE_MARGIN = 170f;
+
+    [Header("Hierarchy")]
+    [SerializeField]
+    private HotelView _hotelView;
+
+    [Header("Project - UI")]
+    [SerializeField]
+    private Sprite _guestCardSprite;
+
+    [SerializeField]
+    private Sprite _believerSprite;
+
+    [SerializeField]
+    private Sprite _collectorSprite;
+
+    [SerializeField]
+    private Sprite _skepticSprite;
+
+    [SerializeField]
+    private Sprite _newspaperSprite;
+
+    private void Awake()
+    {
+        InitEventSystem();
+        RectTransform canvas = InitCanvas();
+        GuestPortraits portraits = new GuestPortraits(_believerSprite, _collectorSprite, _skepticSprite);
+
+        RectTransform deskArea = UIFactory.CreateRect(canvas, "FrontDesk");
+        deskArea.anchorMin = new Vector2(0f, 0f);
+        deskArea.anchorMax = new Vector2(1f, 0f);
+        deskArea.pivot = new Vector2(0.5f, 0f);
+        deskArea.offsetMin = new Vector2(QUEUE_SIDE_MARGIN, 8f);
+        deskArea.offsetMax = new Vector2(-QUEUE_SIDE_MARGIN, 8f + QUEUE_HEIGHT);
+        Image deskBackground = deskArea.gameObject.AddComponent<Image>();
+        deskBackground.color = new Color(0.08f, 0.09f, 0.12f, 0.6f);
+        deskArea.gameObject.AddComponent<UI_FrontDesk>().Init(_guestCardSprite, portraits);
+
+        UI_Hud hud = UIFactory.CreateRect(canvas, "Hud").gameObject.AddComponent<UI_Hud>();
+        UIFactory.Stretch((RectTransform)hud.transform);
+        hud.Init(_newspaperSprite);
+
+        RectTransform ghost = InitDragGhost(canvas, _guestCardSprite);
+        DragController drag = gameObject.AddComponent<DragController>();
+        drag.Init(_hotelView, ghost, ghost.Find("Portrait").GetComponent<Image>(), portraits);
+
+        UI_DigitPicker picker = UIFactory.CreateRect(canvas, "DigitPicker").gameObject.AddComponent<UI_DigitPicker>();
+        UIFactory.Stretch((RectTransform)picker.transform);
+        picker.Init();
+
+        UI_NightResult result = UIFactory.CreateRect(canvas, "NightResult").gameObject.AddComponent<UI_NightResult>();
+        UIFactory.Stretch((RectTransform)result.transform);
+        result.Init();
+
+        UI_SuspensionCutscene suspension = UIFactory.CreateRect(canvas, "SuspensionCutscene").gameObject.AddComponent<UI_SuspensionCutscene>();
+        UIFactory.Stretch((RectTransform)suspension.transform);
+        suspension.Init();
+    }
+
+    private void InitEventSystem()
+    {
+        if (FindAnyObjectByType<EventSystem>() == null)
+        {
+            GameObject eventSystem = new GameObject("EventSystem", typeof(EventSystem));
+            InputSystemUIInputModule module = eventSystem.AddComponent<InputSystemUIInputModule>();
+            module.AssignDefaultActions();
+        }
+
+        Camera mainCamera = _hotelView.MainCamera;
+        if (mainCamera.GetComponent<PhysicsRaycaster>() == null)
+        {
+            mainCamera.gameObject.AddComponent<PhysicsRaycaster>();
+        }
+    }
+
+    private RectTransform InitCanvas()
+    {
+        GameObject canvasObject = new GameObject("GameCanvas", typeof(RectTransform));
+        canvasObject.transform.SetParent(transform, false);
+        Canvas canvas = canvasObject.AddComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        CanvasScaler scaler = canvasObject.AddComponent<CanvasScaler>();
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution = new Vector2(REFERENCE_WIDTH, REFERENCE_HEIGHT);
+        scaler.matchWidthOrHeight = 0.5f;
+        canvasObject.AddComponent<GraphicRaycaster>();
+        return (RectTransform)canvasObject.transform;
+    }
+
+    private static RectTransform InitDragGhost(RectTransform canvas, Sprite cardSprite)
+    {
+        Image ghost = UIFactory.CreatePanel(canvas, "DragGhost", new Color(1f, 1f, 1f, 0.9f));
+        UI_GuestCard.SetCardSprite(ghost, cardSprite);
+        ghost.raycastTarget = false;
+        RectTransform rect = ghost.rectTransform;
+        rect.anchorMin = Vector2.zero;
+        rect.anchorMax = Vector2.zero;
+        rect.pivot = new Vector2(-0.9f, 0.5f);
+        rect.sizeDelta = new Vector2(170f, 74f);
+        UI_GuestCard.CreatePortrait(rect);
+        TextMeshProUGUI label = UIFactory.CreateText(rect, "DragGhostText", "", 16f, TextAlignmentOptions.Center);
+        label.rectTransform.anchorMin = new Vector2(UI_GuestCard.PORTRAIT_WIDTH_RATIO, 0f);
+        label.margin = new Vector4(0f, 6f, 8f, 6f);
+        label.enableAutoSizing = true;
+        label.fontSizeMin = 10f;
+        label.fontSizeMax = 16f;
+        label.color = UI_GuestCard.TEXT_COLOR;
+        return rect;
+    }
+}

@@ -6,7 +6,8 @@
         "UniTask",
         "DOTween.Modules",
         "Unity.InputSystem",
-        "Unity.TextMeshPro"
+        "Unity.TextMeshPro",
+        "UnityEngine.UI"
     ],
     "autoReferenced": true
 }
