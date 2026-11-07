@@ -3,7 +3,8 @@
     "references": [
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner",
-        "FloorF.Core"
+        "FloorF.Core",
+        "FloorF.View"
     ],
     "includePlatforms": [
         "Editor"

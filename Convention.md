@@ -504,7 +504,7 @@
 
 **3-a-(1).** Unity Editor의 프로젝트 폴더 내 파일들은, 파일 종류에 따라 다음과 같은 네이밍 케이스를 준수한다.
 - **PascalCase** : Scene, 스크립트 (예: `GameScene`, `StartScene`, `GameManager.cs`, `CalculateManager.cs` 등)
-- **Snake_Case의 변형된 형태** : 프리팹, 3D 모델, 이미지(스프라이트), 사운드(오디오클립), 애니메이션 관련 파일 (예: `Model_M01_Pawn`, `Sprite_I03_GuestCard`, `Prefab_UI_GuestCard`, `AudioClip_S01_BellTone` 등)
+- **Snake_Case의 변형된 형태** : 프리팹, 3D 모델, 이미지(스프라이트), 사운드(오디오클립), 애니메이션 관련 파일 (예: `Model_M01_Guest`, `Sprite_I03_GuestCard`, `Prefab_UI_GuestCard`, `AudioClip_S01_BellTone` 등)
   - 기획서에 에셋 ID가 있는 파일은 타입 접두사 뒤에 ID를 붙인다.
 
 **3-a-(2).** 외부에서 Import한 에셋 폴더는 반드시 `20. External Assets`의 하위 폴더로 옮겨둔다.

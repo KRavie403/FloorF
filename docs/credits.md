@@ -6,3 +6,4 @@
 | --- | --- | --- | --- |
 | DOTween | Demigiant | 트윈 연출 | Unity Asset Store |
 | UniTask | Cysharp | 비동기 처리 | https://github.com/Cysharp/UniTask |
+| Mixamo | Adobe | 캐릭터 리깅과 동작 | https://www.mixamo.com |
