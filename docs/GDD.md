@@ -629,10 +629,12 @@ JSON 키는 Convention의 public 필드 규칙에 맞춰 PascalCase로 씁니다
 
 ```csharp
 public int GuestScorer.Score(GuestDef guest, Plate plate, int? fortune);
+public ECellMark GuestScorer.GetCellMark(GuestDef guest, Plate plate, int position);
 public SuspicionReport SuspicionEvaluator.Evaluate(HotelState state);
 public bool HotelState.TrySetDigit(int roomIndex, int position, char digit);
 public bool HotelState.TryAssign(int guestIndex, int roomIndex);
-public NightResult NightResolver.Resolve(NightDef night, HotelState state, int? fortune);
+public NightResult NightResolver.Resolve(HotelState state, int? fortune);
+public NightResult NightResolver.Evaluate(HotelState state, int? fortune);
 ```
 
 ### 화면 상태
