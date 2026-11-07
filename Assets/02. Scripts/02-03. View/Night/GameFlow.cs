@@ -29,6 +29,7 @@ public class GameFlow : MonoBehaviourSingleton<GameFlow>
     public NightDef Night => State.Night;
     public int Belief { get; private set; }
     public int Suspensions { get; private set; }
+    public bool IsReopening { get; private set; }
     public EGameState CurrentState { get; private set; }
     public NightResult LastResult { get; private set; }
     public bool IsLastNight => _nightIndex >= _nights.Count - 1;
@@ -45,7 +46,7 @@ public class GameFlow : MonoBehaviourSingleton<GameFlow>
 
     private void Start()
     {
-        StartNight(0);
+        StartNight(0, EGameState.Opening);
     }
 
     private void Update()
@@ -173,9 +174,18 @@ public class GameFlow : MonoBehaviourSingleton<GameFlow>
         SetState(EGameState.NightResult);
     }
 
+    public void FinishOpening()
+    {
+        if (CurrentState == EGameState.Opening)
+        {
+            SetState(EGameState.Planning);
+        }
+    }
+
     public void Retry()
     {
-        StartNight(_nightIndex);
+        bool isReopening = !(LastResult is null) && LastResult.IsCaught;
+        StartNight(_nightIndex, EGameState.Planning, isReopening);
     }
 
     public void NextNight()
@@ -186,14 +196,14 @@ public class GameFlow : MonoBehaviourSingleton<GameFlow>
             return;
         }
 
-        StartNight(_nightIndex + 1);
+        StartNight(_nightIndex + 1, EGameState.Planning);
     }
 
     public void Restart()
     {
         Belief = 0;
         Suspensions = 0;
-        StartNight(0);
+        StartNight(0, EGameState.Planning);
     }
 
     private void InitNights()
@@ -201,14 +211,15 @@ public class GameFlow : MonoBehaviourSingleton<GameFlow>
         _nights = NightDataLoader.Parse(_nightsJson.text).Nights;
     }
 
-    private void StartNight(int index)
+    private void StartNight(int index, EGameState state, bool isReopening = false)
     {
         _nightIndex = index;
+        IsReopening = isReopening;
         State = new HotelState(_nights[index]);
         Watch = new GuestWatch(State, UnityEngine.Random.Range(0, int.MaxValue));
         UnscrewRoom = NO_ROOM;
         LastResult = null;
-        SetState(EGameState.Planning);
+        SetState(state);
         OnNightStarted?.Invoke();
         OnHotelChanged?.Invoke();
     }

@@ -12,6 +12,8 @@ public class UI_FrontDesk : MonoBehaviour
     private UI_GuestCard _next;
     private TextMeshProUGUI _remaining;
 
+    public RectTransform CurrentCard => (RectTransform)_current.transform;
+
     private void OnEnable()
     {
         GameFlow.Instance.OnHotelChanged += RefreshDesk;

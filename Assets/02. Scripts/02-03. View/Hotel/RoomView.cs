@@ -9,7 +9,7 @@ public class RoomView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     private const float HEIGHT = 1.4f;
     private const float DEPTH = 1f;
     private const int MAX_STARS = 3;
-    private const float STAR_SIZE = 0.24f;
+    private const float STAR_SIZE = 0.3f;
     private const float FACADE_Z = -0.48f;
     private const float FACADE_THICKNESS = 0.04f;
     private const float DOOR_X = -0.45f;
@@ -54,7 +54,7 @@ public class RoomView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     private static readonly Color SCARED_COLOR = new Color(0.85f, 0.18f, 0.2f);
     private static readonly Color GUEST_COLOR = new Color(0.25f, 0.42f, 0.75f);
     private static readonly Color SIDE_COLOR = new Color(0.45f, 0.4f, 0.36f);
-    private static readonly Color STAR_ON_COLOR = new Color(1f, 0.82f, 0.2f);
+    private static readonly Color STAR_ON_COLOR = Color.white;
     private static readonly Color STAR_OFF_COLOR = new Color(0.15f, 0.15f, 0.18f, 0.55f);
     private static readonly Color ALERT_COLOR = new Color(0.95f, 0.2f, 0.18f);
 
@@ -349,7 +349,7 @@ public class RoomView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
             GameObject star = new GameObject($"Star{i + 1}");
             star.transform.SetParent(_starRow, false);
             star.transform.localPosition = new Vector3((i - 1) * STAR_SIZE * 1.05f, 0f, 0f);
-            star.transform.localScale = Vector3.one * STAR_SIZE;
+            star.transform.localScale = Vector3.one * (STAR_SIZE / starSprite.bounds.size.x);
             SpriteRenderer renderer = star.AddComponent<SpriteRenderer>();
             renderer.sprite = starSprite;
             _stars.Add(renderer);

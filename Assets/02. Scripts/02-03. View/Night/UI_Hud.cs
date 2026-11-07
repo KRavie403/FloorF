@@ -12,6 +12,7 @@ public class UI_Hud : MonoBehaviour
     private const float NEWSPAPER_WIDTH = 190f;
     private const float NEWSPAPER_ASPECT = 977f / 939f;
     private const float NEWSPAPER_TILT = 3f;
+    private const float HEADLINE_TILT = 8f;
 
     private static readonly Color GOOD_COLOR = new Color(0.55f, 1f, 0.55f);
     private static readonly Color BAD_COLOR = new Color(1f, 0.4f, 0.35f);
@@ -23,11 +24,15 @@ public class UI_Hud : MonoBehaviour
     private TextMeshProUGUI _newspaper;
     private TextMeshProUGUI _goals;
     private TextMeshProUGUI _screws;
+    private RectTransform _screwPanel;
     private TextMeshProUGUI _message;
     private Button _restart;
     private Button _close;
     private int _messageVersion;
     private CancellationToken _destroyToken;
+
+    public RectTransform ScrewPanel => _screwPanel;
+    public RectTransform CloseButton => (RectTransform)_close.transform;
 
     private void OnEnable()
     {
@@ -56,6 +61,7 @@ public class UI_Hud : MonoBehaviour
         _newspaper = UIFactory.CreateText(paper.transform, "HeadlineText", "", 22f, TextAlignmentOptions.Center);
         _newspaper.rectTransform.anchorMin = HEADLINE_MIN;
         _newspaper.rectTransform.anchorMax = HEADLINE_MAX;
+        _newspaper.rectTransform.localEulerAngles = new Vector3(0f, 0f, HEADLINE_TILT);
         _newspaper.color = new Color(0.16f, 0.11f, 0.07f);
         _newspaper.margin = new Vector4(4f, 2f, 4f, 2f);
         _newspaper.enableAutoSizing = true;
@@ -69,6 +75,7 @@ public class UI_Hud : MonoBehaviour
 
         Image screws = UIFactory.CreatePanel(transform, "Screwdrivers", UIFactory.PANEL_COLOR);
         UIFactory.SetRect(screws.rectTransform, new Vector2(1f, 0.5f), new Vector2(-12f, 40f), new Vector2(170f, 64f));
+        _screwPanel = screws.rectTransform;
         _screws = UIFactory.CreateText(screws.transform, "ScrewdriversText", "", 20f, TextAlignmentOptions.Center);
 
         _restart = UIFactory.CreateButton(transform, "RestartNightButton", "Restart night", 20f, () => GameFlow.Instance.Retry());
@@ -98,11 +105,7 @@ public class UI_Hud : MonoBehaviour
         NightResult preview = NightResolver.Evaluate(state);
 
         _builder.Clear();
-        _builder.Append("<b>Night ").Append(flow.NightLabel).Append("</b>");
-        if (night.FloorGoal > 0 || flow.Belief > 0)
-        {
-            _builder.Append("\n<size=60%>Happy guests on F so far: ").Append(flow.Belief).Append("</size>");
-        }
+        _builder.Append("<b>Night ").Append(flow.NightLabel).Append("</b>\n<size=65%>").Append(StoryLines.GetHeadline(flow.Belief, flow.IsReopening)).Append("</size>");
 
         _newspaper.text = _builder.ToString();
 

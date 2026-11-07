@@ -31,6 +31,9 @@ public class UI_GameScreen : MonoBehaviour
     [SerializeField]
     private Sprite _newspaperSprite;
 
+    [SerializeField]
+    private Sprite _noteSprite;
+
     private void Awake()
     {
         InitEventSystem();
@@ -45,11 +48,16 @@ public class UI_GameScreen : MonoBehaviour
         deskArea.offsetMax = new Vector2(-QUEUE_SIDE_MARGIN, 8f + QUEUE_HEIGHT);
         Image deskBackground = deskArea.gameObject.AddComponent<Image>();
         deskBackground.color = new Color(0.08f, 0.09f, 0.12f, 0.6f);
-        deskArea.gameObject.AddComponent<UI_FrontDesk>().Init(_guestCardSprite, portraits);
+        UI_FrontDesk frontDesk = deskArea.gameObject.AddComponent<UI_FrontDesk>();
+        frontDesk.Init(_guestCardSprite, portraits);
 
         UI_Hud hud = UIFactory.CreateRect(canvas, "Hud").gameObject.AddComponent<UI_Hud>();
         UIFactory.Stretch((RectTransform)hud.transform);
         hud.Init(_newspaperSprite);
+
+        UI_StoryHint hint = UIFactory.CreateRect(canvas, "StoryHint").gameObject.AddComponent<UI_StoryHint>();
+        UIFactory.Stretch((RectTransform)hint.transform);
+        hint.Init(frontDesk, hud);
 
         RectTransform ghost = InitDragGhost(canvas, _guestCardSprite);
         DragController drag = gameObject.AddComponent<DragController>();
@@ -66,6 +74,10 @@ public class UI_GameScreen : MonoBehaviour
         UI_SuspensionCutscene suspension = UIFactory.CreateRect(canvas, "SuspensionCutscene").gameObject.AddComponent<UI_SuspensionCutscene>();
         UIFactory.Stretch((RectTransform)suspension.transform);
         suspension.Init();
+
+        UI_Opening opening = UIFactory.CreateRect(canvas, "Opening").gameObject.AddComponent<UI_Opening>();
+        UIFactory.Stretch((RectTransform)opening.transform);
+        opening.Init(_hotelView, _noteSprite);
     }
 
     private void InitEventSystem()

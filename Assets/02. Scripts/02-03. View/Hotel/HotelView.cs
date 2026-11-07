@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
+using DG.Tweening;
 using TMPro;
 using UnityEngine;
 
@@ -15,6 +16,8 @@ public class HotelView : MonoBehaviour
     private const float CAMERA_HEIGHT = 4.2f;
     private const float CAMERA_LOOK_HEIGHT = 2.6f;
     private const float CAUGHT_SECONDS = 1.2f;
+    private const float INTRO_CAMERA_DISTANCE = 14f;
+    private const float INTRO_CAMERA_SECONDS = 1.8f;
     private const int NO_ROOM = -1;
 
     private static readonly Color SLAB_COLOR = new Color(0.36f, 0.3f, 0.27f);
@@ -45,6 +48,8 @@ public class HotelView : MonoBehaviour
     private RoomView _previewRoom;
     private int _unscrewRoom = NO_ROOM;
     private CancellationToken _destroyToken;
+    private Vector3 _cameraHome;
+    private Tween _cameraTween;
 
     public Camera MainCamera => _mainCamera;
 
@@ -81,6 +86,7 @@ public class HotelView : MonoBehaviour
 
     private void OnDisable()
     {
+        _cameraTween?.Kill();
         if (GameFlow.HasInstance)
         {
             UnsubscribeFlow();
@@ -97,6 +103,14 @@ public class HotelView : MonoBehaviour
         _previewGuest = guestIndex;
         _previewRoom = room;
         RefreshRooms();
+    }
+
+    public void PlayIntroCamera()
+    {
+        Transform cameraTransform = _mainCamera.transform;
+        cameraTransform.position = _cameraHome + cameraTransform.forward * INTRO_CAMERA_DISTANCE;
+        _cameraTween?.Kill();
+        _cameraTween = cameraTransform.DOMove(_cameraHome, INTRO_CAMERA_SECONDS).SetEase(Ease.InOutSine);
     }
 
     public void SetNightMode(bool isNight)
@@ -123,6 +137,7 @@ public class HotelView : MonoBehaviour
         _mainCamera.fieldOfView = CAMERA_FOV;
         _mainCamera.transform.position = new Vector3(0f, centerY + CAMERA_HEIGHT - CAMERA_LOOK_HEIGHT, -CAMERA_DISTANCE);
         _mainCamera.transform.LookAt(new Vector3(0f, centerY, 0f));
+        _cameraHome = _mainCamera.transform.position;
     }
 
     private void InitBuilding()

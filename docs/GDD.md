@@ -256,14 +256,17 @@ Jackpot을 받은 손님은 감사의 뜻으로 행운의 드라이버를 하나
 
 | 시점 | 대사 |
 | --- | --- |
+| 오프닝 쪽지 | "Please look after my hotel for one week. Just seven nights." |
 | 오프닝 | "In parts of Asia, 4 sounds like the word for death. So this building has no fourth floor. Only F." |
-| 1일차 한트 | "Guests don't read rooms. They read numbers." |
-| 번호판 한트 | "Same room. New number." |
-| 1일차 불빛 | "Guests sleep with one eye open. Work in the dark." |
+| 1일차 힌트 | "Guests don't read rooms. They read numbers." 보조 문장: "Drag the guest card onto a room." |
+| 번호판 힌트 | "Same room. New number." 보조 문장: "Click a digit on an empty room's plate to change it." 맞는 빈 방이 없을 때 나옴 |
+| 1일차 불빛 | "Guests sleep with one eye open. Work in the dark." 보조 문장: "Lit rooms are awake. Change plates only when the light is out." |
+| 1일차 마감 | "Everyone is in. Close for the night when the stars look right." |
 | 4일차 시작 | "We are out of rooms. Grandma's key opens F." |
 | 5일차 시작 | "Word got around. Tonight they peek more often." |
 | 6일차 시작 | "Someone asked for F. By name." |
 | 7일차 시작 | "Tonight we take the F down." |
+| 영업 정지 다음 신문 | "Hotel closed after complaints. Reopens tonight." |
 | 실패 | "Bad night. The numbers go back at dawn. Try again." |
 | 엔딩 | "No number is unlucky. Only unloved." |
 
