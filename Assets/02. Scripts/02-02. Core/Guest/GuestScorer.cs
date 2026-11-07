@@ -30,6 +30,33 @@ public static class GuestScorer
         }
     }
 
+    public static ECellMark GetCellMark(GuestDef guest, Plate plate, int position)
+    {
+        char value = plate.GetChar(position);
+        if (value < '0' || value > '9')
+        {
+            return ECellMark.None;
+        }
+
+        int digit = value - '0';
+        switch (guest.GuestType)
+        {
+            case EGuestType.Believer:
+                if (digit == guest.Lucky)
+                {
+                    return ECellMark.Lucky;
+                }
+
+                return digit == guest.Fear ? ECellMark.Fear : ECellMark.None;
+            case EGuestType.Collector:
+                return plate.CountDigit(digit) > 1 ? ECellMark.Lucky : ECellMark.None;
+            case EGuestType.Skeptic:
+                return digit == SKEPTIC_FOUR_DIGIT ? ECellMark.Lucky : ECellMark.None;
+            default:
+                return ECellMark.None;
+        }
+    }
+
     public static EStayResult GetResult(int score)
     {
         if (score < 0)

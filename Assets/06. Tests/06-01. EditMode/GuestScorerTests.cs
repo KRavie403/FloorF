@@ -62,4 +62,33 @@ public class GuestScorerTests
     {
         Assert.AreEqual(stars, GuestScorer.GetStars(GuestScorer.GetResult(score)));
     }
+
+    [TestCase("407", 0, ECellMark.Fear)]
+    [TestCase("407", 1, ECellMark.None)]
+    [TestCase("407", 2, ECellMark.Lucky)]
+    [TestCase("F07", 0, ECellMark.None)]
+    public void Believer_MarksLuckyAndFearCells(string plate, int position, ECellMark mark)
+    {
+        Assert.AreEqual(mark, GuestScorer.GetCellMark(TestNights.Believer(7, 4), Plate.Parse(plate), position));
+    }
+
+    [TestCase("101", 0, ECellMark.Lucky)]
+    [TestCase("101", 1, ECellMark.None)]
+    [TestCase("101", 2, ECellMark.Lucky)]
+    [TestCase("102", 0, ECellMark.None)]
+    [TestCase("F77", 0, ECellMark.None)]
+    [TestCase("F77", 1, ECellMark.Lucky)]
+    public void Collector_MarksRepeatedCells(string plate, int position, ECellMark mark)
+    {
+        Assert.AreEqual(mark, GuestScorer.GetCellMark(TestNights.Guest("collector"), Plate.Parse(plate), position));
+    }
+
+    [TestCase("skeptic", "104", 2, ECellMark.Lucky)]
+    [TestCase("skeptic", "104", 0, ECellMark.None)]
+    [TestCase("numerologist", "104", 2, ECellMark.None)]
+    [TestCase("auditor", "104", 2, ECellMark.None)]
+    public void OtherGuests_MarkOnlyWhatTheyRead(string type, string plate, int position, ECellMark mark)
+    {
+        Assert.AreEqual(mark, GuestScorer.GetCellMark(TestNights.Guest(type), Plate.Parse(plate), position));
+    }
 }

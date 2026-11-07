@@ -27,6 +27,36 @@ public class NightResolverTests
     }
 
     [Test]
+    public void Evaluate_CountsOnlyAssignedGuests()
+    {
+        HotelState state = new HotelState(TestNights.LoadAll()[0]);
+        state.TryAssign(0, 2);
+
+        NightResult result = NightResolver.Evaluate(state, null);
+
+        Assert.AreEqual(1, result.Stays.Count);
+        Assert.AreEqual(2, result.Stars);
+        Assert.IsFalse(result.IsSuccess);
+    }
+
+    [Test]
+    public void Evaluate_MatchesResolveWhenAllAssigned()
+    {
+        HotelState state = new HotelState(TestNights.LoadAll()[0]);
+        state.TryAssign(0, 2);
+        state.TryAssign(1, 1);
+        state.TrySetDigit(3, 2, '7');
+        state.TryAssign(2, 3);
+
+        NightResult preview = NightResolver.Evaluate(state, null);
+        NightResult result = NightResolver.Resolve(state, null);
+
+        Assert.AreEqual(result.Stars, preview.Stars);
+        Assert.AreEqual(result.Suspicion, preview.Suspicion);
+        Assert.AreEqual(result.IsSuccess, preview.IsSuccess);
+    }
+
+    [Test]
     public void FloorGoal_CountsRealFourthFloorOnly()
     {
         NightDef night = TestNights.Night(new List<int> { 1, 4 }, 1, TestNights.Believer(1, 9), TestNights.Believer(7, 4));

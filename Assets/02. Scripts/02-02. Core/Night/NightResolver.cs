@@ -10,31 +10,37 @@ public static class NightResolver
             throw new InvalidOperationException("Every guest must be assigned before lights out.");
         }
 
-        NightDef night = state.Night;
-        List<int> scores = new List<int>(night.Guests.Count);
-        for (int i = 0; i < night.Guests.Count; i++)
-        {
-            Plate plate = state.Rooms[state.GuestRooms[i]].CurrentPlate;
-            scores.Add(GuestScorer.Score(night.Guests[i], plate, fortune));
-        }
+        return Evaluate(state, fortune);
+    }
 
-        List<GuestStay> stays = new List<GuestStay>(scores.Count);
+    public static NightResult Evaluate(HotelState state, int? fortune)
+    {
+        NightDef night = state.Night;
+        List<GuestStay> stays = new List<GuestStay>(night.Guests.Count);
         int stars = 0;
         int floorLuckyCount = 0;
-        for (int i = 0; i < scores.Count; i++)
+        for (int i = 0; i < night.Guests.Count; i++)
         {
-            GuestStay stay = new GuestStay(i, state.GuestRooms[i], scores[i]);
+            int roomIndex = state.GuestRooms[i];
+            if (roomIndex == HotelState.UNASSIGNED)
+            {
+                continue;
+            }
+
+            int score = GuestScorer.Score(night.Guests[i], state.Rooms[roomIndex].CurrentPlate, fortune);
+            GuestStay stay = new GuestStay(i, roomIndex, score);
             stays.Add(stay);
             stars += stay.Stars;
 
-            if (state.Rooms[stay.RoomIndex].IsFourthFloor && stay.Result >= EStayResult.Lucky)
+            if (state.Rooms[roomIndex].IsFourthFloor && stay.Result >= EStayResult.Lucky)
             {
                 floorLuckyCount++;
             }
         }
 
         int suspicion = SuspicionEvaluator.Evaluate(state).Total;
-        bool isSuccess = stars >= night.StarGoal
+        bool isSuccess = state.IsAllAssigned
+            && stars >= night.StarGoal
             && suspicion <= night.SuspicionLimit
             && floorLuckyCount >= night.FloorGoal;
 
