@@ -1,0 +1,450 @@
+{
+  "Nights": [
+    {
+      "Id": 1,
+      "Floors": [
+        1
+      ],
+      "Screws": 1,
+      "SuspicionLimit": 0,
+      "StarGoal": 6,
+      "FloorGoal": 0,
+      "FortuneCandidates": [],
+      "IsFloor4Locked": false,
+      "Guests": [
+        {
+          "Type": "believer",
+          "Lucky": 3,
+          "Fear": 4
+        },
+        {
+          "Type": "believer",
+          "Lucky": 2,
+          "Fear": 4
+        },
+        {
+          "Type": "believer",
+          "Lucky": 7,
+          "Fear": 4
+        }
+      ]
+    },
+    {
+      "Id": 2,
+      "Floors": [
+        1,
+        2
+      ],
+      "Screws": 2,
+      "SuspicionLimit": 0,
+      "StarGoal": 9,
+      "FloorGoal": 0,
+      "FortuneCandidates": [
+        3,
+        5,
+        8
+      ],
+      "IsFloor4Locked": false,
+      "Guests": [
+        {
+          "Type": "believer",
+          "Lucky": 8,
+          "Fear": 4
+        },
+        {
+          "Type": "believer",
+          "Lucky": 7,
+          "Fear": 4
+        },
+        {
+          "Type": "believer",
+          "Lucky": 2,
+          "Fear": 9
+        },
+        {
+          "Type": "believer",
+          "Lucky": 3,
+          "Fear": 4
+        },
+        {
+          "Type": "believer",
+          "Lucky": 1,
+          "Fear": 3
+        }
+      ]
+    },
+    {
+      "Id": 3,
+      "Floors": [
+        1,
+        2,
+        3
+      ],
+      "Screws": 3,
+      "SuspicionLimit": 1,
+      "StarGoal": 10,
+      "FloorGoal": 0,
+      "FortuneCandidates": [
+        1,
+        6,
+        7
+      ],
+      "IsFloor4Locked": false,
+      "Guests": [
+        {
+          "Type": "believer",
+          "Lucky": 8,
+          "Fear": 4
+        },
+        {
+          "Type": "believer",
+          "Lucky": 7,
+          "Fear": 4
+        },
+        {
+          "Type": "believer",
+          "Lucky": 9,
+          "Fear": 4
+        },
+        {
+          "Type": "believer",
+          "Lucky": 5,
+          "Fear": 4
+        },
+        {
+          "Type": "believer",
+          "Lucky": 2,
+          "Fear": 9
+        },
+        {
+          "Type": "collector"
+        },
+        {
+          "Type": "believer",
+          "Lucky": 6,
+          "Fear": 4
+        }
+      ]
+    },
+    {
+      "Id": 4,
+      "Floors": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "Screws": 3,
+      "SuspicionLimit": 1,
+      "StarGoal": 15,
+      "FloorGoal": 2,
+      "FortuneCandidates": [
+        2,
+        7,
+        8
+      ],
+      "IsFloor4Locked": false,
+      "Guests": [
+        {
+          "Type": "believer",
+          "Lucky": 8,
+          "Fear": 4
+        },
+        {
+          "Type": "believer",
+          "Lucky": 7,
+          "Fear": 4
+        },
+        {
+          "Type": "believer",
+          "Lucky": 7,
+          "Fear": 9
+        },
+        {
+          "Type": "believer",
+          "Lucky": 9,
+          "Fear": 4
+        },
+        {
+          "Type": "believer",
+          "Lucky": 5,
+          "Fear": 4
+        },
+        {
+          "Type": "believer",
+          "Lucky": 6,
+          "Fear": 4
+        },
+        {
+          "Type": "believer",
+          "Lucky": 3,
+          "Fear": 4
+        },
+        {
+          "Type": "numerologist",
+          "TargetSum": 9
+        },
+        {
+          "Type": "collector"
+        },
+        {
+          "Type": "believer",
+          "Lucky": 2,
+          "Fear": 9
+        }
+      ]
+    },
+    {
+      "Id": 5,
+      "Floors": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "Screws": 4,
+      "SuspicionLimit": 2,
+      "StarGoal": 17,
+      "FloorGoal": 3,
+      "FortuneCandidates": [
+        3,
+        6,
+        9
+      ],
+      "IsFloor4Locked": false,
+      "Guests": [
+        {
+          "Type": "believer",
+          "Lucky": 8,
+          "Fear": 4
+        },
+        {
+          "Type": "believer",
+          "Lucky": 8,
+          "Fear": 9
+        },
+        {
+          "Type": "believer",
+          "Lucky": 7,
+          "Fear": 4
+        },
+        {
+          "Type": "believer",
+          "Lucky": 7,
+          "Fear": 3
+        },
+        {
+          "Type": "believer",
+          "Lucky": 9,
+          "Fear": 4
+        },
+        {
+          "Type": "believer",
+          "Lucky": 5,
+          "Fear": 4
+        },
+        {
+          "Type": "believer",
+          "Lucky": 6,
+          "Fear": 4
+        },
+        {
+          "Type": "numerologist",
+          "TargetSum": 10
+        },
+        {
+          "Type": "auditor"
+        },
+        {
+          "Type": "skeptic"
+        },
+        {
+          "Type": "collector"
+        },
+        {
+          "Type": "believer",
+          "Lucky": 3,
+          "Fear": 9
+        }
+      ]
+    },
+    {
+      "Id": 6,
+      "Floors": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "Screws": 5,
+      "SuspicionLimit": 2,
+      "StarGoal": 21,
+      "FloorGoal": 4,
+      "FortuneCandidates": [
+        1,
+        5,
+        7
+      ],
+      "IsFloor4Locked": false,
+      "Guests": [
+        {
+          "Type": "believer",
+          "Lucky": 8,
+          "Fear": 9
+        },
+        {
+          "Type": "believer",
+          "Lucky": 8,
+          "Fear": 3
+        },
+        {
+          "Type": "believer",
+          "Lucky": 7,
+          "Fear": 9
+        },
+        {
+          "Type": "believer",
+          "Lucky": 7,
+          "Fear": 4
+        },
+        {
+          "Type": "believer",
+          "Lucky": 9,
+          "Fear": 3
+        },
+        {
+          "Type": "believer",
+          "Lucky": 5,
+          "Fear": 9
+        },
+        {
+          "Type": "believer",
+          "Lucky": 6,
+          "Fear": 4
+        },
+        {
+          "Type": "believer",
+          "Lucky": 4,
+          "Fear": 9
+        },
+        {
+          "Type": "numerologist",
+          "TargetSum": 11
+        },
+        {
+          "Type": "numerologist",
+          "TargetSum": 8
+        },
+        {
+          "Type": "auditor"
+        },
+        {
+          "Type": "skeptic"
+        },
+        {
+          "Type": "collector"
+        },
+        {
+          "Type": "believer",
+          "Lucky": 1,
+          "Fear": 9
+        }
+      ]
+    },
+    {
+      "Id": 7,
+      "Floors": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "Screws": 5,
+      "SuspicionLimit": 2,
+      "StarGoal": 26,
+      "FloorGoal": 4,
+      "FortuneCandidates": [
+        4,
+        7,
+        8
+      ],
+      "IsFloor4Locked": true,
+      "Guests": [
+        {
+          "Type": "believer",
+          "Lucky": 4,
+          "Fear": 9
+        },
+        {
+          "Type": "believer",
+          "Lucky": 4,
+          "Fear": 3
+        },
+        {
+          "Type": "believer",
+          "Lucky": 4,
+          "Fear": 9
+        },
+        {
+          "Type": "believer",
+          "Lucky": 4,
+          "Fear": 0
+        },
+        {
+          "Type": "believer",
+          "Lucky": 8,
+          "Fear": 9
+        },
+        {
+          "Type": "believer",
+          "Lucky": 8,
+          "Fear": 3
+        },
+        {
+          "Type": "believer",
+          "Lucky": 7,
+          "Fear": 9
+        },
+        {
+          "Type": "believer",
+          "Lucky": 7,
+          "Fear": 3
+        },
+        {
+          "Type": "believer",
+          "Lucky": 9,
+          "Fear": 3
+        },
+        {
+          "Type": "believer",
+          "Lucky": 5,
+          "Fear": 9
+        },
+        {
+          "Type": "believer",
+          "Lucky": 6,
+          "Fear": 3
+        },
+        {
+          "Type": "numerologist",
+          "TargetSum": 10
+        },
+        {
+          "Type": "numerologist",
+          "TargetSum": 12
+        },
+        {
+          "Type": "auditor"
+        },
+        {
+          "Type": "collector"
+        },
+        {
+          "Type": "believer",
+          "Lucky": 2,
+          "Fear": 3
+        }
+      ]
+    }
+  ]
+}
