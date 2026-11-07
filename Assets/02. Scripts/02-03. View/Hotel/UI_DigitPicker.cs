@@ -102,7 +102,7 @@ public class UI_DigitPicker : MonoBehaviour
 
     private void Pick(char value)
     {
-        GameFlow.Instance.TrySetDigit(_roomIndex, _position, value);
+        GameFlow.Instance.StartUnscrew(_roomIndex, _position, value);
         Close();
     }
 

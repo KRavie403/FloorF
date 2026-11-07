@@ -3,17 +3,51 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class RoomView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IBeginDragHandler, IDragHandler, IEndDragHandler
+public class RoomView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     private const float WIDTH = 1.9f;
     private const float HEIGHT = 1.4f;
     private const float DEPTH = 1f;
     private const int MAX_STARS = 3;
     private const float STAR_SIZE = 0.24f;
+    private const float FACADE_Z = -0.48f;
+    private const float FACADE_THICKNESS = 0.04f;
+    private const float DOOR_X = -0.45f;
+    private const float DOOR_WIDTH = 0.5f;
+    private const float DOOR_HEIGHT = 0.95f;
+    private const float DOOR_OPEN_ANGLE = -105f;
+    private const float FRAME_MODEL_EXTRA = 0.04f;
+    private const float FRAME_MODEL_YAW = 90f;
+    private const float DOOR_SPEED = 420f;
+    private const float LEAK_WIDTH = 0.5f;
+    private const float SQUARE_WIDTH = 0.22f;
+    private const float SQUARE_HEIGHT = 0.1f;
+    private const float WARNING_LEAK_HEIGHT = 0.16f;
+    private const float WARNING_LEAK_ALPHA = 0.7f;
+    private const float FAN_WIDTH = 1.4f;
+    private const float FAN_HEIGHT = 0.5f;
+    private const float OPEN_SPREAD_SECONDS = 0.15f;
+    private const float SQUARE_SECONDS = 0.4f;
+    private const float SPILL_SECONDS = 0.2f;
+    private const float JIGGLE_ANGLE = 4f;
+    private const float JIGGLE_SPEED = 50f;
+    private const float AWAKE_LEAK_ALPHA = 0.45f;
+    private const float GUEST_INSIDE_Z = 0.1f;
+    private const float GUEST_OUTSIDE_Z = -0.8f;
+    private const float GUEST_SPEED = 3f;
+    private const float WALK_SPEED = 4.5f;
+    private const float ENTER_SPEED = 2.5f;
 
     private static readonly Color OPEN_COLOR = new Color(0.82f, 0.79f, 0.72f);
     private static readonly Color CLOSED_COLOR = new Color(0.3f, 0.3f, 0.34f);
     private static readonly Color DARK_COLOR = new Color(0.1f, 0.1f, 0.14f);
+    private static readonly Color FACADE_COLOR = new Color(0.72f, 0.6f, 0.46f);
+    private static readonly Color FACADE_NIGHT_COLOR = new Color(0.3f, 0.27f, 0.25f);
+    private static readonly Color FRAME_COLOR = new Color(0.3f, 0.2f, 0.12f);
+    private static readonly Color DOOR_COLOR = new Color(0.48f, 0.3f, 0.18f);
+    private static readonly Color LIGHT_ON_COLOR = new Color(1f, 0.85f, 0.45f);
+    private static readonly Color LEAK_COLOR = new Color(1f, 0.62f, 0.12f);
+    private static readonly Color LIGHT_OFF_COLOR = new Color(0.08f, 0.07f, 0.06f);
     private static readonly Color JACKPOT_COLOR = new Color(1f, 0.82f, 0.25f);
     private static readonly Color LUCKY_COLOR = new Color(1f, 0.68f, 0.42f);
     private static readonly Color CALM_COLOR = new Color(0.78f, 0.8f, 0.82f);
@@ -22,15 +56,29 @@ public class RoomView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     private static readonly Color SIDE_COLOR = new Color(0.45f, 0.4f, 0.36f);
     private static readonly Color STAR_ON_COLOR = new Color(1f, 0.82f, 0.2f);
     private static readonly Color STAR_OFF_COLOR = new Color(0.15f, 0.15f, 0.18f, 0.55f);
-    private static readonly Color STAR_SCARED_COLOR = new Color(0.85f, 0.2f, 0.2f, 0.85f);
+    private static readonly Color ALERT_COLOR = new Color(0.95f, 0.2f, 0.18f);
 
+    private readonly List<SpriteRenderer> _stars = new List<SpriteRenderer>();
+    private readonly List<Renderer> _facadePanels = new List<Renderer>();
     private Renderer _backWall;
     private PlateView _plate;
-    private GameObject _guest;
+    private GameObject _facade;
+    private Transform _doorHinge;
+    private Renderer _lightStrip;
+    private SpriteRenderer _lightLeak;
+    private SpriteRenderer _lightFan;
+    private Transform _guestBody;
     private TextMeshPro _guestBadge;
-    private TextMeshPro _starLabel;
-    private readonly List<SpriteRenderer> _stars = new List<SpriteRenderer>();
+    private TextMeshPro _statusLabel;
+    private TextMeshPro _swearLabel;
     private Transform _starRow;
+    private float _doorAngle;
+    private float _guestZ = GUEST_INSIDE_Z;
+    private float _elevatorX;
+    private bool _isArriving;
+    private float _arrivalX;
+    private float _warningTime;
+    private float _peekTime;
 
     public int Floor { get; private set; }
     public int Door { get; private set; }
@@ -51,30 +99,11 @@ public class RoomView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         _plate.SetHover(false);
     }
 
-    public void OnBeginDrag(PointerEventData eventData)
-    {
-        if (OccupantIndex < 0)
-        {
-            return;
-        }
-
-        DragController.Instance.BeginDrag(OccupantIndex, eventData.position);
-    }
-
-    public void OnDrag(PointerEventData eventData)
-    {
-        DragController.Instance.Drag(eventData.position);
-    }
-
-    public void OnEndDrag(PointerEventData eventData)
-    {
-        DragController.Instance.EndDrag(eventData.position);
-    }
-
-    public void Init(int floor, int door, Sprite starSprite)
+    public void Init(int floor, int door, float elevatorX, Sprite starSprite, GameObject doorFrameModel, GameObject doorPanelModel)
     {
         Floor = floor;
         Door = door;
+        _elevatorX = elevatorX;
         BoxCollider area = gameObject.AddComponent<BoxCollider>();
         area.center = new Vector3(0f, HEIGHT / 2f, 0f);
         area.size = new Vector3(WIDTH, HEIGHT, DEPTH);
@@ -83,26 +112,238 @@ public class RoomView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         WorldFactory.CreateBlock(transform, "LeftWall", PrimitiveType.Cube, new Vector3(-WIDTH / 2f, HEIGHT / 2f, 0f), new Vector3(0.06f, HEIGHT, DEPTH), SIDE_COLOR, false);
         WorldFactory.CreateBlock(transform, "RightWall", PrimitiveType.Cube, new Vector3(WIDTH / 2f, HEIGHT / 2f, 0f), new Vector3(0.06f, HEIGHT, DEPTH), SIDE_COLOR, false);
 
+        _guestBody = WorldFactory.CreateBlock(transform, "GuestBody", PrimitiveType.Capsule, new Vector3(DOOR_X, 0.35f, GUEST_INSIDE_Z), new Vector3(0.32f, 0.32f, 0.32f), GUEST_COLOR, false).transform;
+        _guestBody.gameObject.SetActive(false);
+        _swearLabel = WorldFactory.CreateText(transform, "SwearLabel", "@#$%!", 2.8f, new Vector3(DOOR_X - 0.1f, 0.8f, GUEST_OUTSIDE_Z - 0.05f), new Vector2(1f, 0.4f));
+        _swearLabel.textWrappingMode = TextWrappingModes.NoWrap;
+        _swearLabel.color = ALERT_COLOR;
+        _swearLabel.fontStyle = FontStyles.Bold;
+        _swearLabel.gameObject.SetActive(false);
+
+        InitFacade(doorFrameModel, doorPanelModel);
+        InitPlate();
+        InitStars(starSprite);
+    }
+
+    public void SetRoomIndex(int roomIndex)
+    {
+        RoomIndex = roomIndex;
+        OccupantIndex = -1;
+        _isArriving = false;
+        _facade.SetActive(false);
+        _guestBody.gameObject.SetActive(false);
+        _swearLabel.gameObject.SetActive(false);
+        _statusLabel.text = "";
+        _starRow.gameObject.SetActive(false);
+        _doorAngle = 0f;
+        _guestZ = GUEST_INSIDE_Z;
+        ApplyDoor(0f);
+        SetWall(IsOpen ? OPEN_COLOR : CLOSED_COLOR);
+        SetFacadeColor(FACADE_COLOR);
+    }
+
+    public void SetOccupant(int guestIndex, string badge)
+    {
+        bool isOccupied = guestIndex >= 0;
+        if (isOccupied && OccupantIndex < 0)
+        {
+            _isArriving = true;
+            _arrivalX = _elevatorX;
+            _guestZ = GUEST_OUTSIDE_Z;
+        }
+
+        OccupantIndex = guestIndex;
+        _isArriving &= isOccupied;
+        _facade.SetActive(isOccupied && !_isArriving);
+        _guestBody.gameObject.SetActive(isOccupied);
+        _guestBadge.text = badge;
+        _guestBody.localPosition = _isArriving ? new Vector3(_arrivalX, 0.35f, GUEST_OUTSIDE_Z) : _guestBody.localPosition;
+    }
+
+    public void SetStars(int count, bool isVisible)
+    {
+        _starRow.gameObject.SetActive(isVisible);
+        bool isScared = isVisible && count == 0;
+        SetStatus(isScared ? "Scared!" : "", ALERT_COLOR);
+        for (int i = 0; i < _stars.Count; i++)
+        {
+            _stars[i].color = i < count ? STAR_ON_COLOR : STAR_OFF_COLOR;
+        }
+    }
+
+    public void SetPreviewScale(bool isPreview)
+    {
+        _starRow.localScale = isPreview ? Vector3.one * 1.3f : Vector3.one;
+    }
+
+    public void RefreshPlate(Plate current, Plate initial, IReadOnlyList<ECellMark> marks, bool isFirstLocked)
+    {
+        _plate.Refresh(current, initial, marks, isFirstLocked);
+    }
+
+    public void SetUnscrew(float progress)
+    {
+        _plate.SetUnscrew(progress);
+    }
+
+    public void SetCaught(bool isCaught)
+    {
+        _plate.SetCaught(isCaught);
+    }
+
+    public void SetSwearing(bool isSwearing)
+    {
+        _swearLabel.gameObject.SetActive(isSwearing);
+    }
+
+    public void SetRoomLight(ERoomLight light, float seconds)
+    {
+        if (_isArriving)
+        {
+            TickArrival(seconds);
+            return;
+        }
+
+        bool isLit = light == ERoomLight.Awake || light == ERoomLight.Warning || light == ERoomLight.Peeking;
+        WorldFactory.SetColor(_lightStrip, isLit ? LIGHT_ON_COLOR : LIGHT_OFF_COLOR);
+
+        float targetAngle = light == ERoomLight.Peeking ? DOOR_OPEN_ANGLE : 0f;
+        _doorAngle = Mathf.MoveTowards(_doorAngle, targetAngle, DOOR_SPEED * seconds);
+        _warningTime = light == ERoomLight.Warning ? _warningTime + seconds : 0f;
+        _peekTime = light == ERoomLight.Peeking ? _peekTime + seconds : 0f;
+        bool isRattling = light == ERoomLight.Warning && _warningTime > SQUARE_SECONDS;
+        float jiggle = isRattling ? Mathf.Sin(Time.time * JIGGLE_SPEED) * JIGGLE_ANGLE : 0f;
+        ApplyDoor(_doorAngle + jiggle);
+        SetLeak(light);
+
+        bool isGuestOut = light == ERoomLight.Peeking && Mathf.Abs(_doorAngle) > Mathf.Abs(DOOR_OPEN_ANGLE) * 0.6f;
+        _guestZ = Mathf.MoveTowards(_guestZ, isGuestOut ? GUEST_OUTSIDE_Z : GUEST_INSIDE_Z, GUEST_SPEED * seconds);
+        _guestBody.localPosition = new Vector3(DOOR_X, 0.35f, _guestZ);
+    }
+
+    public void SetNightMode(bool isNight)
+    {
+        if (isNight)
+        {
+            if (_isArriving)
+            {
+                _isArriving = false;
+                _facade.SetActive(true);
+            }
+
+            SetWall(DARK_COLOR);
+            SetFacadeColor(FACADE_NIGHT_COLOR);
+            WorldFactory.SetColor(_lightStrip, LIGHT_OFF_COLOR);
+            _lightLeak.color = Color.clear;
+            _lightFan.color = Color.clear;
+            _swearLabel.gameObject.SetActive(false);
+            _doorAngle = 0f;
+            _guestZ = GUEST_INSIDE_Z;
+            ApplyDoor(0f);
+            _guestBody.localPosition = new Vector3(DOOR_X, 0.35f, GUEST_INSIDE_Z);
+            _statusLabel.text = "";
+            _starRow.gameObject.SetActive(false);
+            return;
+        }
+
+        SetWall(IsOpen ? OPEN_COLOR : CLOSED_COLOR);
+        SetFacadeColor(FACADE_COLOR);
+    }
+
+    public void SetResult(EStayResult result)
+    {
+        Color color = GetResultColor(result);
+        WorldFactory.SetColor(_lightStrip, color);
+        _lightLeak.color = Color.clear;
+        _lightFan.color = new Color(color.r, color.g, color.b, 0.85f);
+        _lightFan.transform.localScale = new Vector3(FAN_WIDTH, FAN_HEIGHT, 1f);
+        SetFacadeColor(Color.Lerp(FACADE_NIGHT_COLOR, color, 0.55f));
+        SetStars(GuestScorer.GetStars(result), true);
+        SetStatus(result.ToString(), Color.white);
+    }
+
+    private void InitFacade(GameObject doorFrameModel, GameObject doorPanelModel)
+    {
+        _facade = new GameObject("Facade");
+        _facade.transform.SetParent(transform, false);
+        Transform root = _facade.transform;
+        float doorLeft = DOOR_X - DOOR_WIDTH / 2f;
+        float doorRight = DOOR_X + DOOR_WIDTH / 2f;
+        float wallLeft = -WIDTH / 2f;
+        float wallRight = WIDTH / 2f;
+
+        AddFacadePanel(root, "FacadeLeft", (wallLeft + doorLeft) / 2f, HEIGHT / 2f, doorLeft - wallLeft, HEIGHT);
+        AddFacadePanel(root, "FacadeRight", (doorRight + wallRight) / 2f, HEIGHT / 2f, wallRight - doorRight, HEIGHT);
+        AddFacadePanel(root, "FacadeLintel", DOOR_X, (DOOR_HEIGHT + HEIGHT) / 2f, DOOR_WIDTH, HEIGHT - DOOR_HEIGHT);
+
+        if (doorFrameModel != null)
+        {
+            WorldFactory.CreateModel(root, "DoorFrame", doorFrameModel, new Vector3(DOOR_X, 0f, FACADE_Z - 0.02f), DOOR_HEIGHT + FRAME_MODEL_EXTRA, FRAME_MODEL_YAW);
+        }
+        else
+        {
+            WorldFactory.CreateBlock(root, "DoorFrameLeft", PrimitiveType.Cube, new Vector3(doorLeft, DOOR_HEIGHT / 2f, FACADE_Z - 0.02f), new Vector3(0.05f, DOOR_HEIGHT, 0.06f), FRAME_COLOR, false);
+            WorldFactory.CreateBlock(root, "DoorFrameRight", PrimitiveType.Cube, new Vector3(doorRight, DOOR_HEIGHT / 2f, FACADE_Z - 0.02f), new Vector3(0.05f, DOOR_HEIGHT, 0.06f), FRAME_COLOR, false);
+            WorldFactory.CreateBlock(root, "DoorFrameTop", PrimitiveType.Cube, new Vector3(DOOR_X, DOOR_HEIGHT, FACADE_Z - 0.02f), new Vector3(DOOR_WIDTH + 0.05f, 0.05f, 0.06f), FRAME_COLOR, false);
+        }
+
+        _doorHinge = new GameObject("DoorHinge").transform;
+        _doorHinge.SetParent(root, false);
+        _doorHinge.localPosition = new Vector3(doorRight, 0f, FACADE_Z);
+        if (doorPanelModel != null)
+        {
+            WorldFactory.CreateModel(_doorHinge, "DoorPanel", doorPanelModel, new Vector3(-DOOR_WIDTH / 2f, 0f, 0f), DOOR_HEIGHT - 0.02f, 0f);
+        }
+        else
+        {
+            WorldFactory.CreateBlock(_doorHinge, "DoorPanel", PrimitiveType.Cube, new Vector3(-DOOR_WIDTH / 2f, DOOR_HEIGHT / 2f, 0f), new Vector3(DOOR_WIDTH - 0.02f, DOOR_HEIGHT - 0.04f, 0.03f), DOOR_COLOR, false);
+        }
+
+        _lightStrip = WorldFactory.CreateBlock(root, "DoorLightStrip", PrimitiveType.Quad, new Vector3(DOOR_X, 0.035f, FACADE_Z - 0.03f), new Vector3(DOOR_WIDTH * 0.9f, 0.05f, 1f), LIGHT_OFF_COLOR, false);
+
+        GameObject leak = new GameObject("DoorLightLeak");
+        leak.transform.SetParent(root, false);
+        leak.transform.localPosition = new Vector3(DOOR_X, 0.03f, FACADE_Z - 0.03f);
+        leak.transform.localScale = new Vector3(SQUARE_WIDTH, SQUARE_HEIGHT, 1f);
+        _lightLeak = leak.AddComponent<SpriteRenderer>();
+        _lightLeak.sprite = TempLightLeakSprite.Get();
+        _lightLeak.color = Color.clear;
+
+        GameObject fan = new GameObject("DoorLightFan");
+        fan.transform.SetParent(root, false);
+        fan.transform.localPosition = new Vector3(DOOR_X, 0.03f, FACADE_Z - 0.03f);
+        _lightFan = fan.AddComponent<SpriteRenderer>();
+        _lightFan.sprite = TempLightFanSprite.Get();
+        _lightFan.color = Color.clear;
+
+        _guestBadge = WorldFactory.CreateText(root, "GuestBadge", "", 2.6f, new Vector3(0.4f, 0.66f, FACADE_Z - 0.08f), new Vector2(1f, 0.4f));
+        _guestBadge.fontStyle = FontStyles.Bold;
+        _facade.SetActive(false);
+    }
+
+    private void AddFacadePanel(Transform root, string name, float x, float y, float width, float height)
+    {
+        _facadePanels.Add(WorldFactory.CreateBlock(root, name, PrimitiveType.Cube, new Vector3(x, y, FACADE_Z), new Vector3(width, height, FACADE_THICKNESS), FACADE_COLOR, false));
+    }
+
+    private void InitPlate()
+    {
         GameObject plate = new GameObject("Plate");
         plate.transform.SetParent(transform, false);
         plate.transform.localPosition = new Vector3(0f, HEIGHT - 0.25f, -DEPTH / 2f - 0.05f);
         _plate = plate.AddComponent<PlateView>();
         _plate.Init(this);
+    }
 
-        _guest = new GameObject("Guest");
-        _guest.transform.SetParent(transform, false);
-        WorldFactory.CreateBlock(_guest.transform, "GuestBody", PrimitiveType.Capsule, new Vector3(-0.35f, 0.35f, 0f), new Vector3(0.32f, 0.32f, 0.32f), GUEST_COLOR, false);
-        _guestBadge = WorldFactory.CreateText(_guest.transform, "GuestBadge", "", 2.6f, new Vector3(-0.35f, 0.78f, -0.3f), new Vector2(0.8f, 0.4f));
-        _guestBadge.fontStyle = FontStyles.Bold;
-        _guest.SetActive(false);
-
-        _starLabel = WorldFactory.CreateText(transform, "StarLabel", "", 2.6f, new Vector3(0.42f, 0.66f, -DEPTH / 2f - 0.1f), new Vector2(1.1f, 0.5f));
-        _starLabel.fontStyle = FontStyles.Bold;
-        _starLabel.textWrappingMode = TextWrappingModes.NoWrap;
+    private void InitStars(Sprite starSprite)
+    {
+        _statusLabel = WorldFactory.CreateText(transform, "StatusLabel", "", 2.6f, new Vector3(0.42f, 0.66f, -DEPTH / 2f - 0.1f), new Vector2(1.1f, 0.5f));
+        _statusLabel.fontStyle = FontStyles.Bold;
+        _statusLabel.textWrappingMode = TextWrappingModes.NoWrap;
 
         _starRow = new GameObject("StarRow").transform;
         _starRow.SetParent(transform, false);
-        _starRow.localPosition = new Vector3(0.38f, 0.38f, -DEPTH / 2f - 0.1f);
+        _starRow.localPosition = new Vector3(0.4f, 0.38f, -DEPTH / 2f - 0.1f);
         for (int i = 0; i < MAX_STARS; i++)
         {
             GameObject star = new GameObject($"Star{i + 1}");
@@ -117,83 +358,101 @@ public class RoomView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         _starRow.gameObject.SetActive(false);
     }
 
-    public void SetRoomIndex(int roomIndex)
+    private void SetStatus(string text, Color color)
     {
-        RoomIndex = roomIndex;
-        OccupantIndex = -1;
-        _guest.SetActive(false);
-        _starLabel.text = "";
-        _starRow.gameObject.SetActive(false);
-        SetLight(IsOpen ? OPEN_COLOR : CLOSED_COLOR);
+        _statusLabel.text = text;
+        _statusLabel.color = color;
+        _guestBadge.gameObject.SetActive(string.IsNullOrEmpty(text));
     }
 
-    public void SetOccupant(int guestIndex, string badge)
+    private void TickArrival(float seconds)
     {
-        OccupantIndex = guestIndex;
-        _guest.SetActive(guestIndex >= 0);
-        _guestBadge.text = badge;
-    }
-
-    public void SetStars(int count, bool isVisible)
-    {
-        _starRow.gameObject.SetActive(isVisible);
-        bool isScared = isVisible && count == 0;
-        _starLabel.text = isScared ? "Scared!" : "";
-        _starLabel.color = STAR_SCARED_COLOR;
-        for (int i = 0; i < _stars.Count; i++)
+        if (!Mathf.Approximately(_arrivalX, DOOR_X))
         {
-            _stars[i].color = i < count ? STAR_ON_COLOR : STAR_OFF_COLOR;
+            _arrivalX = Mathf.MoveTowards(_arrivalX, DOOR_X, WALK_SPEED * seconds);
+        }
+        else
+        {
+            _guestZ = Mathf.MoveTowards(_guestZ, GUEST_INSIDE_Z, ENTER_SPEED * seconds);
+        }
+
+        _guestBody.localPosition = new Vector3(_arrivalX, 0.35f, _guestZ);
+        if (_guestZ >= GUEST_INSIDE_Z)
+        {
+            _isArriving = false;
+            _facade.SetActive(true);
         }
     }
 
-    public void SetPreviewScale(bool isPreview)
+    private void SetLeak(ERoomLight light)
     {
-        _starRow.localScale = isPreview ? Vector3.one * 1.3f : Vector3.one;
-    }
-
-    public void RefreshPlate(Plate current, Plate initial, IReadOnlyList<ECellMark> marks, bool hasViolation, bool isFirstLocked)
-    {
-        _plate.Refresh(current, initial, marks, hasViolation, isFirstLocked);
-    }
-
-    public void SetNightMode(bool isNight)
-    {
-        if (isNight)
+        float alpha = WARNING_LEAK_ALPHA;
+        float width = LEAK_WIDTH;
+        float height = WARNING_LEAK_HEIGHT;
+        switch (light)
         {
-            SetLight(DARK_COLOR);
-            _starLabel.text = "";
-            _starRow.gameObject.SetActive(false);
-            return;
+            case ERoomLight.Awake:
+                alpha = AWAKE_LEAK_ALPHA;
+                width = SQUARE_WIDTH;
+                height = SQUARE_HEIGHT;
+                break;
+            case ERoomLight.Warning:
+                if (_warningTime <= SQUARE_SECONDS)
+                {
+                    width = SQUARE_WIDTH;
+                    height = SQUARE_HEIGHT;
+                    break;
+                }
+
+                float spill = Mathf.Clamp01((_warningTime - SQUARE_SECONDS) / SPILL_SECONDS);
+                height = Mathf.Lerp(SQUARE_HEIGHT, WARNING_LEAK_HEIGHT, spill);
+                break;
+            case ERoomLight.Peeking:
+                alpha = 0f;
+                break;
+            default:
+                alpha = 0f;
+                break;
         }
 
-        SetLight(IsOpen ? OPEN_COLOR : CLOSED_COLOR);
+        _lightLeak.color = new Color(LEAK_COLOR.r, LEAK_COLOR.g, LEAK_COLOR.b, alpha);
+        _lightLeak.transform.localScale = new Vector3(width, height, 1f);
+
+        float spread = light == ERoomLight.Peeking ? Mathf.Clamp01(_peekTime / OPEN_SPREAD_SECONDS) : 0f;
+        _lightFan.color = new Color(LEAK_COLOR.r, LEAK_COLOR.g, LEAK_COLOR.b, spread);
+        _lightFan.transform.localScale = new Vector3(Mathf.Lerp(LEAK_WIDTH, FAN_WIDTH, spread), Mathf.Lerp(WARNING_LEAK_HEIGHT, FAN_HEIGHT, spread), 1f);
     }
 
-    public void SetResult(EStayResult result)
+    private void ApplyDoor(float angle)
+    {
+        _doorHinge.localRotation = Quaternion.Euler(0f, angle, 0f);
+    }
+
+    private void SetWall(Color color)
+    {
+        WorldFactory.SetColor(_backWall, color);
+    }
+
+    private void SetFacadeColor(Color color)
+    {
+        foreach (Renderer panel in _facadePanels)
+        {
+            WorldFactory.SetColor(panel, color);
+        }
+    }
+
+    private static Color GetResultColor(EStayResult result)
     {
         switch (result)
         {
             case EStayResult.Jackpot:
-                SetLight(JACKPOT_COLOR);
-                break;
+                return JACKPOT_COLOR;
             case EStayResult.Lucky:
-                SetLight(LUCKY_COLOR);
-                break;
+                return LUCKY_COLOR;
             case EStayResult.Calm:
-                SetLight(CALM_COLOR);
-                break;
+                return CALM_COLOR;
             default:
-                SetLight(SCARED_COLOR);
-                break;
+                return SCARED_COLOR;
         }
-
-        SetStars(GuestScorer.GetStars(result), true);
-        _starLabel.text = result.ToString();
-        _starLabel.color = Color.white;
-    }
-
-    private void SetLight(Color color)
-    {
-        WorldFactory.SetColor(_backWall, color);
     }
 }

@@ -37,6 +37,25 @@ public static class WorldFactory
         return label;
     }
 
+    public static Transform CreateModel(Transform parent, string name, GameObject model, Vector3 bottomCenter, float height, float yaw)
+    {
+        Transform wrapper = new GameObject(name).transform;
+        wrapper.SetParent(parent, false);
+        wrapper.localRotation = Quaternion.Euler(0f, yaw, 0f);
+        GameObject instance = Object.Instantiate(model, wrapper, false);
+        instance.name = model.name;
+
+        Bounds bounds = GetBounds(instance);
+        float scale = height / Mathf.Max(bounds.size.y, 0.0001f);
+        wrapper.localScale = Vector3.one * scale;
+
+        bounds = GetBounds(instance);
+        Vector3 target = parent.TransformPoint(bottomCenter);
+        Vector3 current = new Vector3(bounds.center.x, bounds.min.y, bounds.center.z);
+        wrapper.position += target - current;
+        return wrapper;
+    }
+
     public static void SetColor(Renderer renderer, Color color)
     {
         if (_block is null)
@@ -47,5 +66,17 @@ public static class WorldFactory
         renderer.GetPropertyBlock(_block);
         _block.SetColor(BASE_COLOR_ID, color);
         renderer.SetPropertyBlock(_block);
+    }
+
+    private static Bounds GetBounds(GameObject target)
+    {
+        Renderer[] renderers = target.GetComponentsInChildren<Renderer>();
+        Bounds bounds = renderers.Length > 0 ? renderers[0].bounds : new Bounds(target.transform.position, Vector3.zero);
+        for (int i = 1; i < renderers.Length; i++)
+        {
+            bounds.Encapsulate(renderers[i].bounds);
+        }
+
+        return bounds;
     }
 }

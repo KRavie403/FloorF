@@ -11,18 +11,23 @@ public class NightDataTests
 
         List<int> guests = new List<int> { 3, 5, 7, 10, 12, 14, 16 };
         List<int> screws = new List<int> { 1, 2, 3, 3, 4, 5, 5 };
-        List<int> limits = new List<int> { 0, 0, 1, 1, 2, 2, 2 };
-        List<int> stars = new List<int> { 6, 9, 10, 15, 17, 21, 26 };
+        List<int> stars = new List<int> { 6, 9, 11, 16, 19, 23, 27 };
         List<int> floorGoals = new List<int> { 0, 0, 0, 2, 3, 4, 4 };
+        List<float> peekIntervals = new List<float> { 8f, 7f, 6.5f, 6f, 5.5f, 5f, 4.5f };
 
         for (int i = 0; i < nights.Count; i++)
         {
             Assert.AreEqual(i + 1, nights[i].Id);
             Assert.AreEqual(guests[i], nights[i].Guests.Count);
             Assert.AreEqual(screws[i], nights[i].Screws);
-            Assert.AreEqual(limits[i], nights[i].SuspicionLimit);
             Assert.AreEqual(stars[i], nights[i].StarGoal);
             Assert.AreEqual(floorGoals[i], nights[i].FloorGoal);
+            Assert.AreEqual(peekIntervals[i], nights[i].PeekIntervalSeconds, 0.0001f);
+            Assert.AreEqual(3.5f, nights[i].AwakeSeconds, 0.0001f);
+            Assert.AreEqual(2f, nights[i].PeekSeconds, 0.0001f);
+            Assert.AreEqual(1f, nights[i].PeekWarningSeconds, 0.0001f);
+            Assert.AreEqual(1.2f, nights[i].UnscrewSeconds, 0.0001f);
+            Assert.AreEqual(3, nights[i].StrikeLimit);
         }
 
         Assert.IsTrue(nights[6].IsFloor4Locked);

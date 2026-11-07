@@ -15,28 +15,45 @@ public class UI_GameScreen : MonoBehaviour
     [SerializeField]
     private HotelView _hotelView;
 
+    [Header("Project - UI")]
+    [SerializeField]
+    private Sprite _guestCardSprite;
+
+    [SerializeField]
+    private Sprite _believerSprite;
+
+    [SerializeField]
+    private Sprite _collectorSprite;
+
+    [SerializeField]
+    private Sprite _skepticSprite;
+
+    [SerializeField]
+    private Sprite _newspaperSprite;
+
     private void Awake()
     {
         InitEventSystem();
         RectTransform canvas = InitCanvas();
+        GuestPortraits portraits = new GuestPortraits(_believerSprite, _collectorSprite, _skepticSprite);
 
-        RectTransform queueArea = UIFactory.CreateRect(canvas, "GuestQueue");
-        queueArea.anchorMin = new Vector2(0f, 0f);
-        queueArea.anchorMax = new Vector2(1f, 0f);
-        queueArea.pivot = new Vector2(0.5f, 0f);
-        queueArea.offsetMin = new Vector2(QUEUE_SIDE_MARGIN, 8f);
-        queueArea.offsetMax = new Vector2(-QUEUE_SIDE_MARGIN, 8f + QUEUE_HEIGHT);
-        Image queueBackground = queueArea.gameObject.AddComponent<Image>();
-        queueBackground.color = new Color(0.08f, 0.09f, 0.12f, 0.6f);
-        queueArea.gameObject.AddComponent<UI_GuestQueue>().Init();
+        RectTransform deskArea = UIFactory.CreateRect(canvas, "FrontDesk");
+        deskArea.anchorMin = new Vector2(0f, 0f);
+        deskArea.anchorMax = new Vector2(1f, 0f);
+        deskArea.pivot = new Vector2(0.5f, 0f);
+        deskArea.offsetMin = new Vector2(QUEUE_SIDE_MARGIN, 8f);
+        deskArea.offsetMax = new Vector2(-QUEUE_SIDE_MARGIN, 8f + QUEUE_HEIGHT);
+        Image deskBackground = deskArea.gameObject.AddComponent<Image>();
+        deskBackground.color = new Color(0.08f, 0.09f, 0.12f, 0.6f);
+        deskArea.gameObject.AddComponent<UI_FrontDesk>().Init(_guestCardSprite, portraits);
 
         UI_Hud hud = UIFactory.CreateRect(canvas, "Hud").gameObject.AddComponent<UI_Hud>();
         UIFactory.Stretch((RectTransform)hud.transform);
-        hud.Init();
+        hud.Init(_newspaperSprite);
 
-        RectTransform ghost = InitDragGhost(canvas);
+        RectTransform ghost = InitDragGhost(canvas, _guestCardSprite);
         DragController drag = gameObject.AddComponent<DragController>();
-        drag.Init(_hotelView, queueArea, ghost);
+        drag.Init(_hotelView, ghost, ghost.Find("Portrait").GetComponent<Image>(), portraits);
 
         UI_DigitPicker picker = UIFactory.CreateRect(canvas, "DigitPicker").gameObject.AddComponent<UI_DigitPicker>();
         UIFactory.Stretch((RectTransform)picker.transform);
@@ -45,6 +62,10 @@ public class UI_GameScreen : MonoBehaviour
         UI_NightResult result = UIFactory.CreateRect(canvas, "NightResult").gameObject.AddComponent<UI_NightResult>();
         UIFactory.Stretch((RectTransform)result.transform);
         result.Init();
+
+        UI_SuspensionCutscene suspension = UIFactory.CreateRect(canvas, "SuspensionCutscene").gameObject.AddComponent<UI_SuspensionCutscene>();
+        UIFactory.Stretch((RectTransform)suspension.transform);
+        suspension.Init();
     }
 
     private void InitEventSystem()
@@ -77,16 +98,24 @@ public class UI_GameScreen : MonoBehaviour
         return (RectTransform)canvasObject.transform;
     }
 
-    private static RectTransform InitDragGhost(RectTransform canvas)
+    private static RectTransform InitDragGhost(RectTransform canvas, Sprite cardSprite)
     {
-        Image ghost = UIFactory.CreatePanel(canvas, "DragGhost", new Color(0.22f, 0.36f, 0.62f, 0.85f));
+        Image ghost = UIFactory.CreatePanel(canvas, "DragGhost", new Color(1f, 1f, 1f, 0.9f));
+        UI_GuestCard.SetCardSprite(ghost, cardSprite);
         ghost.raycastTarget = false;
         RectTransform rect = ghost.rectTransform;
         rect.anchorMin = Vector2.zero;
         rect.anchorMax = Vector2.zero;
         rect.pivot = new Vector2(-0.9f, 0.5f);
-        rect.sizeDelta = new Vector2(108f, 60f);
-        UIFactory.CreateText(rect, "DragGhostText", "", 16f, TextAlignmentOptions.Center);
+        rect.sizeDelta = new Vector2(170f, 74f);
+        UI_GuestCard.CreatePortrait(rect);
+        TextMeshProUGUI label = UIFactory.CreateText(rect, "DragGhostText", "", 16f, TextAlignmentOptions.Center);
+        label.rectTransform.anchorMin = new Vector2(UI_GuestCard.PORTRAIT_WIDTH_RATIO, 0f);
+        label.margin = new Vector4(0f, 6f, 8f, 6f);
+        label.enableAutoSizing = true;
+        label.fontSizeMin = 10f;
+        label.fontSizeMax = 16f;
+        label.color = UI_GuestCard.TEXT_COLOR;
         return rect;
     }
 }

@@ -462,6 +462,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: FloorF.View::UI_GameScreen
   _hotelView: {fileID: 1990802631}
+  _guestCardSprite: {fileID: 21300000, guid: 85880380b1ac2b94ebfc561db8c96043, type: 3}
+  _believerSprite: {fileID: 21300000, guid: 7e4d4090977470e419ecc2cf5a87388d, type: 3}
+  _collectorSprite: {fileID: 21300000, guid: c36f469ce2ed5064cb0c995be77d3fa8, type: 3}
+  _skepticSprite: {fileID: 21300000, guid: ac15c8edebc1930458cfca69a6410445, type: 3}
+  _newspaperSprite: {fileID: 21300000, guid: 23895a7069215bb43b8428c3f593767b, type: 3}
 --- !u!4 &1368734763
 Transform:
   m_ObjectHideFlags: 0
@@ -553,6 +558,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: FloorF.View::HotelView
   _mainCamera: {fileID: 330585545}
+  _starSprite: {fileID: 21300000, guid: 492bab4a9124d7c40a892aaa9175e06d, type: 3}
+  _doorFrameModel: {fileID: 919132149155446097, guid: 26618410abaca074196a35d1ea9ee119, type: 3}
+  _doorPanelModel: {fileID: 919132149155446097, guid: 836d39d5e8e4b1f44a98612a2ee29ffa, type: 3}
 --- !u!114 &1990802632
 MonoBehaviour:
   m_ObjectHideFlags: 0

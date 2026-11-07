@@ -9,8 +9,10 @@ public class GameFlow : MonoBehaviourSingleton<GameFlow>
     public Action<EGameState> OnStateChanged;
     public Action<string> OnMessage;
     public Action<int, int, Vector2> OnDigitPickRequested;
+    public Action<int> OnCaught;
 
     private const int FOURTH_FLOOR_NIGHT = 4;
+    private const int NO_ROOM = -1;
 
     [Header("Project")]
     [SerializeField]
@@ -18,18 +20,22 @@ public class GameFlow : MonoBehaviourSingleton<GameFlow>
 
     private List<NightDef> _nights = new List<NightDef>();
     private int _nightIndex;
+    private int _unscrewPosition;
+    private char _unscrewDigit;
+    private float _unscrewElapsed;
 
     public HotelState State { get; private set; }
+    public GuestWatch Watch { get; private set; }
     public NightDef Night => State.Night;
-    public int? Fortune { get; private set; }
     public int Belief { get; private set; }
+    public int Suspensions { get; private set; }
     public EGameState CurrentState { get; private set; }
     public NightResult LastResult { get; private set; }
     public bool IsLastNight => _nightIndex >= _nights.Count - 1;
-    public int NightNumber => _nightIndex + 1;
-    public int NightCount => _nights.Count;
     public bool IsPlanning => CurrentState == EGameState.Planning;
     public string NightLabel => Night.Id == FOURTH_FLOOR_NIGHT ? "F" : Night.Id.ToString();
+    public int UnscrewRoom { get; private set; } = NO_ROOM;
+    public float UnscrewProgress => UnscrewRoom == NO_ROOM ? 0f : _unscrewElapsed / Night.UnscrewSeconds;
 
     protected override void Awake()
     {
@@ -42,54 +48,54 @@ public class GameFlow : MonoBehaviourSingleton<GameFlow>
         StartNight(0);
     }
 
-    public bool TryAssign(int guestIndex, int roomIndex)
-    {
-        return IsPlanning && Apply(State.TryAssign(guestIndex, roomIndex));
-    }
-
-    public bool TryUnassign(int guestIndex)
-    {
-        return IsPlanning && Apply(State.TryUnassign(guestIndex));
-    }
-
-    public bool TrySetDigit(int roomIndex, int position, char digit)
-    {
-        if (!IsPlanning)
-        {
-            return false;
-        }
-
-        if (State.Rooms[roomIndex].CurrentPlate.GetChar(position) == digit)
-        {
-            return false;
-        }
-
-        if (Apply(State.TrySetDigit(roomIndex, position, digit)))
-        {
-            return true;
-        }
-
-        OnMessage?.Invoke("No screwdrivers left. Put a digit back to get one.");
-        return false;
-    }
-
-    public void Undo()
-    {
-        if (IsPlanning)
-        {
-            Apply(State.TryUndo());
-        }
-    }
-
-    public void ResetNight()
+    private void Update()
     {
         if (!IsPlanning)
         {
             return;
         }
 
-        State.ResetNight();
+        Watch.Tick(Time.deltaTime);
+        if (UnscrewRoom != NO_ROOM)
+        {
+            TickUnscrew(Time.deltaTime);
+        }
+    }
+
+    public bool TryCheckIn(int roomIndex)
+    {
+        if (!IsPlanning || roomIndex == UnscrewRoom)
+        {
+            return false;
+        }
+
+        int jackpots = State.JackpotCount;
+        if (!State.TryCheckIn(roomIndex))
+        {
+            return false;
+        }
+
+        Watch.OnCheckIn(roomIndex);
+
+        if (State.JackpotCount > jackpots)
+        {
+            OnMessage?.Invoke("Jackpot! The guest gave you a lucky screwdriver.");
+        }
+
         OnHotelChanged?.Invoke();
+        return true;
+    }
+
+    public void CloseNight()
+    {
+        if (!IsPlanning || !State.IsAllCheckedIn)
+        {
+            return;
+        }
+
+        CancelUnscrew();
+        LastResult = NightResolver.Evaluate(State);
+        SetState(EGameState.NightReveal);
     }
 
     public void RequestDigitPick(int roomIndex, int position, Vector2 screenPosition)
@@ -105,24 +111,51 @@ public class GameFlow : MonoBehaviourSingleton<GameFlow>
             return;
         }
 
+        if (UnscrewRoom != NO_ROOM)
+        {
+            OnMessage?.Invoke("One plate at a time.");
+            return;
+        }
+
+        if (!Watch.CanTouch(roomIndex))
+        {
+            OnMessage?.Invoke("The guest is awake. Wait until the light goes out.");
+            return;
+        }
+
         OnDigitPickRequested?.Invoke(roomIndex, position, screenPosition);
     }
 
-    public int GetPreviewStars(int guestIndex, int roomIndex)
+    public void StartUnscrew(int roomIndex, int position, char digit)
     {
-        int score = GuestScorer.Score(Night.Guests[guestIndex], State.Rooms[roomIndex].CurrentPlate, Fortune);
-        return GuestScorer.GetStars(GuestScorer.GetResult(score));
-    }
-
-    public void LightsOut()
-    {
-        if (!IsPlanning || !State.IsAllAssigned)
+        if (!IsPlanning || UnscrewRoom != NO_ROOM || State.Rooms[roomIndex].CurrentPlate.GetChar(position) == digit)
         {
             return;
         }
 
-        LastResult = NightResolver.Resolve(State, Fortune);
-        SetState(EGameState.NightReveal);
+        if (!Watch.CanTouch(roomIndex))
+        {
+            OnMessage?.Invoke("The guest is awake. Wait until the light goes out.");
+            return;
+        }
+
+        if (!State.CanSetDigit(roomIndex, position, digit))
+        {
+            OnMessage?.Invoke("No screwdrivers left. Put a digit back to get one.");
+            return;
+        }
+
+        UnscrewRoom = roomIndex;
+        _unscrewPosition = position;
+        _unscrewDigit = digit;
+        _unscrewElapsed = 0f;
+        OnHotelChanged?.Invoke();
+    }
+
+    public int GetPreviewStars(int guestIndex, int roomIndex)
+    {
+        int score = GuestScorer.Score(Night.Guests[guestIndex], State.Rooms[roomIndex].CurrentPlate);
+        return GuestScorer.GetStars(GuestScorer.GetResult(score));
     }
 
     public void ShowResult()
@@ -159,6 +192,7 @@ public class GameFlow : MonoBehaviourSingleton<GameFlow>
     public void Restart()
     {
         Belief = 0;
+        Suspensions = 0;
         StartNight(0);
     }
 
@@ -171,31 +205,49 @@ public class GameFlow : MonoBehaviourSingleton<GameFlow>
     {
         _nightIndex = index;
         State = new HotelState(_nights[index]);
-        Fortune = PickFortune(State.Night);
+        Watch = new GuestWatch(State, UnityEngine.Random.Range(0, int.MaxValue));
+        UnscrewRoom = NO_ROOM;
         LastResult = null;
         SetState(EGameState.Planning);
         OnNightStarted?.Invoke();
         OnHotelChanged?.Invoke();
     }
 
-    private int? PickFortune(NightDef night)
+    private void TickUnscrew(float seconds)
     {
-        if (night.FortuneCandidates.Count == 0)
+        int roomIndex = UnscrewRoom;
+        if (Watch.IsCatching(roomIndex))
         {
-            return null;
+            CancelUnscrew();
+            State.AddStrike();
+            OnCaught?.Invoke(roomIndex);
+            OnMessage?.Invoke($"A guest saw you! Complaint {State.Strikes}/{Night.StrikeLimit}");
+            OnHotelChanged?.Invoke();
+            if (State.IsCaught)
+            {
+                Suspensions++;
+                LastResult = NightResolver.Evaluate(State);
+                SetState(EGameState.NightResult);
+            }
+
+            return;
         }
 
-        return night.FortuneCandidates[UnityEngine.Random.Range(0, night.FortuneCandidates.Count)];
+        _unscrewElapsed += seconds;
+        if (_unscrewElapsed < Night.UnscrewSeconds)
+        {
+            return;
+        }
+
+        CancelUnscrew();
+        State.TrySetDigit(roomIndex, _unscrewPosition, _unscrewDigit);
+        OnHotelChanged?.Invoke();
     }
 
-    private bool Apply(bool isChanged)
+    private void CancelUnscrew()
     {
-        if (isChanged)
-        {
-            OnHotelChanged?.Invoke();
-        }
-
-        return isChanged;
+        UnscrewRoom = NO_ROOM;
+        _unscrewElapsed = 0f;
     }
 
     private void SetState(EGameState state)

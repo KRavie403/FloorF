@@ -58,7 +58,8 @@ public class UI_NightResult : MonoBehaviour
 
         if (state == EGameState.Ending)
         {
-            ShowPanel("Floor F is full", $"{ENDING_LINE}\n\nHappy guests on F: {GameFlow.Instance.Belief}", _restartButton);
+            GameFlow flow = GameFlow.Instance;
+            ShowPanel("Floor F is full", $"{ENDING_LINE}\n\nHappy guests on F: {flow.Belief}\nTimes closed by complaints: {flow.Suspensions}", _restartButton);
             return;
         }
 
@@ -68,12 +69,20 @@ public class UI_NightResult : MonoBehaviour
     private void ShowNightResult(GameFlow flow)
     {
         NightResult result = flow.LastResult;
+        if (result.IsCaught)
+        {
+            _layer.SetActive(false);
+            return;
+        }
+
         NightDef night = flow.Night;
-        string goals = $"Stars {result.Stars} / {night.StarGoal}\nSuspicion {result.Suspicion} / {night.SuspicionLimit}";
+        string goals = $"Stars {result.Stars} / {night.StarGoal}";
         if (night.FloorGoal > 0)
         {
             goals += $"\nLucky guests on F {result.FloorLuckyCount} / {night.FloorGoal}";
         }
+
+        goals += $"\nComplaints {flow.State.Strikes} / {night.StrikeLimit}";
 
         if (result.IsSuccess)
         {
@@ -86,11 +95,6 @@ public class UI_NightResult : MonoBehaviour
         if (result.Stars < night.StarGoal)
         {
             reasons += "\nNot enough stars.";
-        }
-
-        if (result.Suspicion > night.SuspicionLimit)
-        {
-            reasons += "\nToo suspicious. Look for the ! plates.";
         }
 
         if (result.FloorLuckyCount < night.FloorGoal)

@@ -1,38 +1,42 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class DragController : MonoBehaviourSingleton<DragController>
 {
     private const float RAY_DISTANCE = 100f;
 
     private HotelView _hotelView;
-    private RectTransform _queueArea;
     private RectTransform _ghost;
     private TextMeshProUGUI _ghostLabel;
+    private Image _ghostPortrait;
+    private GuestPortraits _portraits;
     private int _guestIndex = -1;
-    private RoomView _hoverRoom;
 
     public bool IsDragging => _guestIndex >= 0;
 
-    public void Init(HotelView hotelView, RectTransform queueArea, RectTransform ghost)
+    public void Init(HotelView hotelView, RectTransform ghost, Image ghostPortrait, GuestPortraits portraits)
     {
         _hotelView = hotelView;
-        _queueArea = queueArea;
         _ghost = ghost;
         _ghostLabel = ghost.GetComponentInChildren<TextMeshProUGUI>();
+        _ghostPortrait = ghostPortrait;
+        _portraits = portraits;
         _ghost.gameObject.SetActive(false);
     }
 
     public void BeginDrag(int guestIndex, Vector2 screenPosition)
     {
         GameFlow flow = GameFlow.Instance;
-        if (!flow.IsPlanning || guestIndex < 0)
+        if (!flow.IsPlanning || guestIndex < 0 || guestIndex != flow.State.NextGuestIndex)
         {
             return;
         }
 
         _guestIndex = guestIndex;
-        _ghostLabel.text = GuestLabels.GetCardText(flow.Night.Guests[guestIndex]);
+        GuestDef guest = flow.Night.Guests[guestIndex];
+        _ghostLabel.text = GuestLabels.GetCardText(guest);
+        _ghostPortrait.sprite = _portraits.Get(guest.GuestType);
         _ghost.gameObject.SetActive(true);
         Drag(screenPosition);
     }
@@ -45,8 +49,7 @@ public class DragController : MonoBehaviourSingleton<DragController>
         }
 
         _ghost.position = screenPosition;
-        _hoverRoom = FindRoom(screenPosition);
-        _hotelView.SetPreview(_guestIndex, _hoverRoom);
+        _hotelView.SetPreview(_guestIndex, FindRoom(screenPosition));
     }
 
     public void EndDrag(Vector2 screenPosition)
@@ -56,22 +59,13 @@ public class DragController : MonoBehaviourSingleton<DragController>
             return;
         }
 
-        int guestIndex = _guestIndex;
         RoomView room = FindRoom(screenPosition);
         _guestIndex = -1;
-        _hoverRoom = null;
         _ghost.gameObject.SetActive(false);
         _hotelView.SetPreview(-1, null);
-
         if (room != null)
         {
-            GameFlow.Instance.TryAssign(guestIndex, room.RoomIndex);
-            return;
-        }
-
-        if (RectTransformUtility.RectangleContainsScreenPoint(_queueArea, screenPosition, null))
-        {
-            GameFlow.Instance.TryUnassign(guestIndex);
+            GameFlow.Instance.TryCheckIn(room.RoomIndex);
         }
     }
 
@@ -84,6 +78,11 @@ public class DragController : MonoBehaviourSingleton<DragController>
         }
 
         RoomView room = hit.collider.GetComponentInParent<RoomView>();
-        return room != null && room.IsOpen ? room : null;
+        if (room == null || !room.IsOpen || GameFlow.Instance.State.IsOccupied(room.RoomIndex))
+        {
+            return null;
+        }
+
+        return room;
     }
 }

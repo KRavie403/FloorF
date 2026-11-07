@@ -9,10 +9,12 @@ public class PlateView : MonoBehaviour
     private const float HOVER_FORWARD = -0.15f;
 
     private static readonly Color FRAME_COLOR = new Color(0.55f, 0.42f, 0.18f);
-    private static readonly Color WARNING_COLOR = new Color(1f, 0.85f, 0.1f);
+    private static readonly Color WARNING_COLOR = new Color(1f, 0.25f, 0.2f);
+    private static readonly Color PROGRESS_COLOR = new Color(0.3f, 0.85f, 1f);
 
     private readonly List<PlateCellView> _cells = new List<PlateCellView>();
     private TextMeshPro _warning;
+    private Transform _progressBar;
     private Vector3 _restPosition;
 
     public void Init(RoomView room)
@@ -28,21 +30,39 @@ public class PlateView : MonoBehaviour
             _cells.Add(cellView);
         }
 
-        _warning = WorldFactory.CreateText(transform, "SuspicionWarning", "!", 5f, new Vector3(0.65f, 0.12f, -0.02f), new Vector2(0.4f, 0.6f));
+        Renderer bar = WorldFactory.CreateBlock(transform, "UnscrewProgress", PrimitiveType.Quad, new Vector3(0f, -0.3f, -0.02f), new Vector3(1f, 0.08f, 1f), PROGRESS_COLOR, false);
+        _progressBar = bar.transform;
+        _progressBar.gameObject.SetActive(false);
+
+        _warning = WorldFactory.CreateText(transform, "CaughtWarning", "!", 5f, new Vector3(0.65f, 0.12f, -0.02f), new Vector2(0.4f, 0.6f));
         _warning.color = WARNING_COLOR;
         _warning.fontStyle = FontStyles.Bold;
         _warning.gameObject.SetActive(false);
     }
 
-    public void Refresh(Plate current, Plate initial, IReadOnlyList<ECellMark> marks, bool hasViolation, bool isFirstLocked)
+    public void Refresh(Plate current, Plate initial, IReadOnlyList<ECellMark> marks, bool isFirstLocked)
     {
         for (int i = 0; i < _cells.Count; i++)
         {
             bool isChanged = current.GetChar(i) != initial.GetChar(i);
             _cells[i].Refresh(current.GetChar(i), marks[i], isChanged, isFirstLocked && i == 0);
         }
+    }
 
-        _warning.gameObject.SetActive(hasViolation);
+    public void SetUnscrew(float progress)
+    {
+        bool isActive = progress >= 0f;
+        _progressBar.gameObject.SetActive(isActive);
+        if (isActive)
+        {
+            _progressBar.localScale = new Vector3(Mathf.Clamp01(progress), 0.08f, 1f);
+            _progressBar.localPosition = new Vector3((Mathf.Clamp01(progress) - 1f) / 2f, -0.3f, -0.02f);
+        }
+    }
+
+    public void SetCaught(bool isCaught)
+    {
+        _warning.gameObject.SetActive(isCaught);
     }
 
     public void SetHover(bool isHovered)

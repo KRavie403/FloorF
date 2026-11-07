@@ -1,19 +1,8 @@
-using System;
 using System.Collections.Generic;
 
 public static class NightResolver
 {
-    public static NightResult Resolve(HotelState state, int? fortune)
-    {
-        if (!state.IsAllAssigned)
-        {
-            throw new InvalidOperationException("Every guest must be assigned before lights out.");
-        }
-
-        return Evaluate(state, fortune);
-    }
-
-    public static NightResult Evaluate(HotelState state, int? fortune)
+    public static NightResult Evaluate(HotelState state)
     {
         NightDef night = state.Night;
         List<GuestStay> stays = new List<GuestStay>(night.Guests.Count);
@@ -27,8 +16,7 @@ public static class NightResolver
                 continue;
             }
 
-            int score = GuestScorer.Score(night.Guests[i], state.Rooms[roomIndex].CurrentPlate, fortune);
-            GuestStay stay = new GuestStay(i, roomIndex, score);
+            GuestStay stay = new GuestStay(i, roomIndex, GuestScorer.Score(night.Guests[i], state.Rooms[roomIndex].CurrentPlate));
             stays.Add(stay);
             stars += stay.Stars;
 
@@ -38,12 +26,11 @@ public static class NightResolver
             }
         }
 
-        int suspicion = SuspicionEvaluator.Evaluate(state).Total;
-        bool isSuccess = state.IsAllAssigned
+        bool isSuccess = state.IsAllCheckedIn
+            && !state.IsCaught
             && stars >= night.StarGoal
-            && suspicion <= night.SuspicionLimit
             && floorLuckyCount >= night.FloorGoal;
 
-        return new NightResult(stays, stars, floorLuckyCount, suspicion, isSuccess);
+        return new NightResult(stays, stars, floorLuckyCount, state.IsCaught, isSuccess);
     }
 }

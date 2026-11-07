@@ -40,6 +40,7 @@ public class HotelStateTests
     {
         HotelState state = CreateState(1);
         state.TrySetDigit(3, 2, '7');
+        Assert.IsFalse(state.CanSetDigit(2, 2, '9'));
         Assert.IsFalse(state.TrySetDigit(2, 2, '9'));
     }
 
@@ -64,48 +65,74 @@ public class HotelStateTests
     }
 
     [Test]
-    public void AssignToOccupiedRoom_SwapsGuests()
+    public void CheckIn_TakesGuestsInArrivalOrder()
     {
         HotelState state = CreateState(1);
-        state.TryAssign(0, 0);
-        state.TryAssign(1, 1);
-        Assert.IsTrue(state.TryAssign(0, 1));
-        Assert.AreEqual(1, state.GuestRooms[0]);
-        Assert.AreEqual(0, state.GuestRooms[1]);
+        Assert.AreEqual(0, state.NextGuestIndex);
+        Assert.IsTrue(state.TryCheckIn(2));
+        Assert.AreEqual(1, state.NextGuestIndex);
+        Assert.AreEqual(2, state.GuestRooms[0]);
+        Assert.IsTrue(state.TryCheckIn(1));
+        Assert.IsTrue(state.IsAllCheckedIn);
+        Assert.AreEqual(-1, state.NextGuestIndex);
+        Assert.IsFalse(state.TryCheckIn(0));
     }
 
     [Test]
-    public void AssignFromQueueToOccupiedRoom_ReturnsOccupantToQueue()
+    public void CheckIn_FailsOnOccupiedRoom()
     {
         HotelState state = CreateState(1);
-        state.TryAssign(0, 0);
-        state.TryAssign(1, 0);
-        Assert.AreEqual(HotelState.UNASSIGNED, state.GuestRooms[0]);
-        Assert.IsFalse(state.IsAllAssigned);
+        state.TryCheckIn(2);
+        Assert.IsFalse(state.TryCheckIn(2));
+        Assert.AreEqual(1, state.NextGuestIndex);
     }
 
     [Test]
-    public void Undo_RestoresPlateAndAssignment()
+    public void OccupiedRoom_PlateCanChangeAndScoreFollows()
     {
         HotelState state = CreateState(1);
-        state.TryAssign(0, 0);
-        state.TrySetDigit(3, 2, '7');
-        Assert.IsTrue(state.TryUndo());
-        Assert.AreEqual("104", state.Rooms[3].CurrentPlate.Text);
-        Assert.IsTrue(state.TryUndo());
-        Assert.AreEqual(HotelState.UNASSIGNED, state.GuestRooms[0]);
-        Assert.IsFalse(state.TryUndo());
+        state.TryCheckIn(3);
+        Assert.IsTrue(state.IsOccupied(3));
+        Assert.AreEqual(0, NightResolver.Evaluate(state).Stars);
+        Assert.IsTrue(state.TrySetDigit(3, 2, '7'));
+        Assert.AreEqual(2, NightResolver.Evaluate(state).Stars);
+    }
+
+    [Test]
+    public void JackpotGuest_GivesOneScrew()
+    {
+        HotelState state = new HotelState(TestNights.Night(new List<int> { 1 }, 3, TestNights.Believer(7, 4)));
+        state.TrySetDigit(0, 0, '7');
+        state.TrySetDigit(0, 1, '7');
+        state.TrySetDigit(0, 2, '7');
+        Assert.AreEqual(0, state.RemainingScrews);
+        state.TryCheckIn(0);
+        Assert.AreEqual(1, state.JackpotCount);
+        Assert.AreEqual(1, state.RemainingScrews);
+    }
+
+    [Test]
+    public void Strikes_CatchAtLimit()
+    {
+        HotelState state = CreateState(1);
+        state.Night.StrikeLimit = 2;
+        state.AddStrike();
+        Assert.IsFalse(state.IsCaught);
+        state.AddStrike();
+        Assert.IsTrue(state.IsCaught);
     }
 
     [Test]
     public void ResetNight_RestoresEverything()
     {
         HotelState state = CreateState(1);
-        state.TryAssign(0, 0);
         state.TrySetDigit(3, 2, '7');
+        state.TryCheckIn(0);
+        state.AddStrike();
         state.ResetNight();
         Assert.AreEqual(0, state.ScrewsUsed);
         Assert.AreEqual(HotelState.UNASSIGNED, state.GuestRooms[0]);
-        Assert.IsFalse(state.CanUndo);
+        Assert.AreEqual(0, state.Strikes);
+        Assert.AreEqual(0, state.NextGuestIndex);
     }
 }

@@ -1,0 +1,109 @@
+using System;
+using System.Threading;
+using Cysharp.Threading.Tasks;
+using DG.Tweening;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class UI_SuspensionCutscene : MonoBehaviour
+{
+    private const float LINE_SECONDS = 0.7f;
+    private const float STAMP_SECONDS = 0.25f;
+    private const float STAMP_START_SCALE = 3f;
+
+    private static readonly Color STAMP_COLOR = new Color(0.9f, 0.15f, 0.15f);
+    private static readonly Color NOTE_COLOR = new Color(1f, 0.85f, 0.5f);
+
+    private GameObject _layer;
+    private TextMeshProUGUI _phone;
+    private TextMeshProUGUI _notes;
+    private TextMeshProUGUI _stamp;
+    private TextMeshProUGUI _caption;
+    private Button _reopen;
+    private Tween _stampTween;
+    private CancellationToken _destroyToken;
+
+    private void OnEnable()
+    {
+        GameFlow.Instance.OnStateChanged += HandleState;
+    }
+
+    private void OnDisable()
+    {
+        _stampTween?.Kill();
+        if (GameFlow.HasInstance)
+        {
+            UnsubscribeFlow();
+        }
+    }
+
+    public void Init()
+    {
+        _destroyToken = this.GetCancellationTokenOnDestroy();
+        Image blocker = UIFactory.CreatePanel(transform, "SuspensionBlocker", new Color(0.02f, 0.02f, 0.04f, 0.88f));
+        UIFactory.Stretch(blocker.rectTransform);
+        _layer = blocker.gameObject;
+
+        _phone = CreateLine(blocker.transform, "PhoneText", "RING RING!", 40f, new Vector2(0f, 200f), Color.white);
+        _notes = CreateLine(blocker.transform, "ComplaintsText", "Complaint!   Complaint!   Complaint!", 30f, new Vector2(0f, 120f), NOTE_COLOR);
+        _stamp = CreateLine(blocker.transform, "ClosedStamp", "CLOSED", 120f, new Vector2(0f, 0f), STAMP_COLOR);
+        _stamp.fontStyle = FontStyles.Bold;
+        _caption = CreateLine(blocker.transform, "SuspensionCaption", "Too many complaints. The hotel is closed for a day.", 24f, new Vector2(0f, -110f), Color.white);
+
+        _reopen = UIFactory.CreateButton(blocker.transform, "ReopenButton", "Reopen tonight", 24f, () => GameFlow.Instance.Retry());
+        UIFactory.SetRect((RectTransform)_reopen.transform, new Vector2(0.5f, 0.5f), new Vector2(0f, -200f), new Vector2(240f, 54f));
+        ((RectTransform)_reopen.transform).pivot = new Vector2(0.5f, 0.5f);
+        _layer.SetActive(false);
+    }
+
+    private void HandleState(EGameState state)
+    {
+        GameFlow flow = GameFlow.Instance;
+        if (state == EGameState.NightResult && flow.LastResult.IsCaught)
+        {
+            PlayAsync().Forget();
+            return;
+        }
+
+        _stampTween?.Kill();
+        _layer.SetActive(false);
+    }
+
+    private async UniTaskVoid PlayAsync()
+    {
+        _layer.SetActive(true);
+        _phone.gameObject.SetActive(true);
+        _notes.gameObject.SetActive(false);
+        _stamp.gameObject.SetActive(false);
+        _caption.gameObject.SetActive(false);
+        _reopen.gameObject.SetActive(false);
+
+        await UniTask.Delay(TimeSpan.FromSeconds(LINE_SECONDS), cancellationToken: _destroyToken);
+        _notes.gameObject.SetActive(true);
+        await UniTask.Delay(TimeSpan.FromSeconds(LINE_SECONDS), cancellationToken: _destroyToken);
+
+        _stamp.gameObject.SetActive(true);
+        _stamp.rectTransform.localScale = Vector3.one * STAMP_START_SCALE;
+        _stampTween?.Kill();
+        _stampTween = _stamp.rectTransform.DOScale(1f, STAMP_SECONDS).SetEase(Ease.InQuad);
+        await UniTask.Delay(TimeSpan.FromSeconds(STAMP_SECONDS + LINE_SECONDS), cancellationToken: _destroyToken);
+
+        _caption.gameObject.SetActive(true);
+        _reopen.gameObject.SetActive(true);
+    }
+
+    private static TextMeshProUGUI CreateLine(Transform parent, string name, string text, float size, Vector2 position, Color color)
+    {
+        TextMeshProUGUI label = UIFactory.CreateText(parent, name, text, size, TextAlignmentOptions.Center);
+        UIFactory.SetRect(label.rectTransform, new Vector2(0.5f, 0.5f), position, new Vector2(1000f, size * 1.6f));
+        label.rectTransform.pivot = new Vector2(0.5f, 0.5f);
+        label.color = color;
+        return label;
+    }
+
+    private void UnsubscribeFlow()
+    {
+        GameFlow.Instance.OnStateChanged -= HandleState;
+    }
+}
