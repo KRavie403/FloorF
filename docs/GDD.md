@@ -21,7 +21,7 @@ Nov 6, 2026 · @jump
 테마의 첫 번째 정의는 "a person believes", 즉 사람이 믿는 숫자입니다. 그래서 이 게임의 명제는 **"숫자에는 죄가 없고, 믿음이 운을 만든다"** 입니다.
 
 - **믿음:** 손님은 방이 아니라 번호판을 믿습니다. 같은 방이라도 번호가 바뀌면 손님의 밤이 달라집니다.
-- **운:** 매일 밤 무작위로 뽑히는 오늘의 숫자가 판정에 영향을 줍니다. 돈을 거는 요소는 없습니다.
+- **긴장:** 손님들의 눈을 피해 번호판을 몰래 바꾸는 긴장이 있습니다. 무작위 요소와 돈을 거는 요소는 없습니다.
 - **긍정적 의미:** 불길한 4를 피하는 데서 시작해, 4가 누군가의 행운의 숫자가 되는 결말로 끝납니다.
 - **숫자 고유 규칙:** 자릿수, 반복 숫자, 자릿수 합, 오름차순은 색이나 기호로 대체할 수 없습니다.
 
@@ -43,7 +43,7 @@ Nov 6, 2026 · @jump
 
 ## 2. 핵심 게임플레이
 
-**한 밤은 배정, 소등, 결과의 세 단계이며 평균 1\~2분이 목표입니다.** 시간 제한은 없고, 불을 끄기 전까지 모든 배정과 교체를 되돌릴 수 있습니다.
+**한 밤은 손님 맞이, 몰래 교체, 소등의 세 단계이며 평균 1\~2분이 목표입니다.** 손님은 한 명씩 도착하고, 방에 넣는 순간 결과가 정해집니다. 손님은 잠들었다가 가끔 문을 열고 내다보며, 플레이어는 그 눈을 피해 번호판을 바꿉니다.
 
 ### 스토리
 
@@ -63,22 +63,24 @@ Nov 6, 2026 · @jump
 | 22\~30초 | 할머니의 쪽지와 열쇠가 떨어지고 배경 문장이 나옴 | 쪽지 클릭 |
 | 이후 | 카메라가 뒤로 빠지며 호텔 전체가 나타나고 1일차 시작 | 바로 플레이 |
 
+할머니의 쪽지에는 "일주일만 호텔을 맡아 달라"는 부탁을 넣습니다. 밤이 7개라는 것을 화면의 진행 숫자 대신 이야기로 알려줍니다.
+
 엔딩은 같은 카운트다운을 `5, 4, 3, 2, 1`로 다시 보여줍니다. 이번에는 4가 온전한 화음으로 울리고, 그 뒤 F 버튼이 4로 바뀝니다. 표현은 "세상에서 4가 사라졌다"가 아니라 "이 호텔이 4를 피한다"로 유지합니다. 104호처럼 4가 든 방은 그대로 있기 때문입니다.
 
 ### 한 밤의 흐름
 
-1. **아침 신문:** 오늘의 숫자가 나오고 손님 카드가 줄을 섭니다.
-2. **배정:** 손님 카드를 방으로 드래그합니다. 놓기 전에 별 개수가 미리 보입니다.
-3. **번호판 교체:** 번호판의 자릿수를 클릭해 드라이버로 바꿉니다. 한 자리당 드라이버 1회를 씁니다.
-4. **소등:** 모든 손님을 배정하면 Lights Out 버튼이 활성화됩니다.
-5. **밤:** 방마다 불이 켜지며 행운 결과가 한 방씩 공개됩니다.
-6. **다음 날 아침:** 달성하면 믿음이 오르고 다음 밤으로 넘어갑니다. 실패하면 같은 밤을 다시 합니다.
+1. **손님 도착:** 프런트에 손님이 한 명씩 서고, 다음 손님 한 명이 미리 보입니다.
+2. **체크인:** 손님 카드를 빈 방으로 드래그합니다. 놓기 전에 별이 미리 보이고, 놓는 순간 손님이 반응하고, 엘리베이터에서 내려 방까지 걸어 들어가면 외벽과 문이 생깁니다.
+3. **몰래 교체:** 맞는 방이 없거나 이미 들어간 손님을 더 기쁘게 하고 싶으면 번호판 칸을 클릭해 숫자를 고릅니다. 막 체크인한 방은 손님이 잠들 때까지 바꿀 수 없고, 나사를 푸는 데 1.2초가 걸립니다.
+4. **내다보기:** 잠든 손님이 가끔 깨어 문을 열고 복도를 내다봅니다. 자기 방 번호판을 바꾸는 중에 내다보면 들키고, 그 교체는 취소됩니다. 다른 방 손님은 상관하지 않습니다.
+5. **소등:** 모든 손님이 체크인하면 마감 버튼이 나타납니다. 마감을 누르면 불이 꺼지고 방마다 결과가 켜집니다.
+6. **다음 날 아침:** 목표를 채우면 다음 밤으로 넘어가고, 아니면 같은 밤을 다시 합니다.
 
 ### 밤의 목표
 
-- **별 목표:** 손님들의 별 합계가 목표 이상이어야 합니다.
-- **의심 한도:** 호텔 의심 수치가 한도 이하여야 합니다.
-- **F층 목표:** 4일차부터 F층에서 Lucky를 받은 손님이 목표 이상이어야 합니다.
+- **별 목표:** 체크인한 손님들의 별 합계가 목표 이상이어야 합니다.
+- **F층 목표:** 4일차부터 F층에서 Lucky 이상을 받은 손님이 목표 이상이어야 합니다.
+- **불만 한도:** 손님에게 들킬 때마다 불만이 1건 쌓이고, 3건이면 영업 정지되어 그 밤을 다시 합니다.
 
 ### 전체 서사
 
@@ -90,15 +92,15 @@ F층 복도에는 처음부터 작은 네잎클로버가 놓여 있습니다. �
 
 | 시간 | 플레이어 경험 | 목적 |
 | --- | --- | --- |
-| 0\~10초 | 오프닝 뒤 호텔 전체와 첫 손님을 봄 | 화면 파악 |
-| 10\~25초 | 3을 좋아하는 손님을 103호로 넣고 금빛 숫자를 봄 | 자릿수 판정 학습 |
-| 25\~35초 | 4를 싫어하는 손님을 104호에 대보고 빨간 경고를 봄 | 공포 숫자 학습 |
-| 35\~55초 | 7을 좋아하는 손님이 맞는 방이 없어 104를 107로 고침 | 핵심 메커닉 체험 |
-| 55\~60초 | Lights Out, 세 방에 행운이 켜짐 | 보상 |
+| 0\~10초 | 오프닝 뒤 호텔 전체와 프런트의 첫 손님을 봄 | 화면 파악 |
+| 10\~25초 | 3을 좋아하는 손님을 103호로 끌어 금빛 숫자와 별 2개를 봄 | 자릿수 판정 학습 |
+| 25\~35초 | 다음 손님을 104호에 대보고 빨간 4와 Scared를 봄 | 공포 숫자 학습 |
+| 35\~55초 | 7을 좋아하는 손님에게 맞는 방이 없어, 손님들이 잠든 틈에 104를 107로 고침 | 핵심 메커닉 체험 |
+| 55\~60초 | 마감을 누르자 불이 꺼지고 세 방에 행운이 켜짐 | 보상 |
 
 ## 3. 시스템 상세 규칙
 
-**모든 판정은 번호판 세 글자로 계산되며, 무작위 요소는 오늘의 숫자 하나뿐입니다.** 이 장의 규칙과 수치가 코드 구현의 기준입니다.
+**모든 판정은 번호판 세 글자로 계산되며, 무작위 요소는 없습니다.** 긴장은 잠들고 깨어나는 손님들에게서 나옵니다. 이 장의 규칙과 수치가 코드 구현의 기준입니다.
 
 ### 호텔 구조
 
@@ -110,13 +112,12 @@ F층 복도에는 처음부터 작은 네잎클로버가 놓여 있습니다. �
 
 ### 손님 점수
 
-손님은 배정된 방의 번호판 세 칸을 읽고 점수를 냅니다.
+손님은 체크인한 방의 번호판 세 칸을 읽고 점수를 냅니다. 체크인한 뒤에 번호판이 바뀌면 그 손님의 점수도 바로 바뀝니다.
 
 | 조건 | 점수 | 비고 |
 | --- | --- | --- |
 | 행운 숫자 한 칸마다 | +2 | 777호에 7을 믿는 손님이면 +6 |
 | 공포 숫자 한 칸마다 | -3 | 404호에 4를 피하는 손님이면 -6 |
-| 오늘의 숫자가 번호판에 있음 | +1 | 칸 수와 관계없이 1회 |
 | 수집가: 같은 숫자 2칸 | +4 | 3칸이면 +6. 101호처럼 원래 번호도 해당 |
 
 F는 숫자가 아니므로 행운이나 공포로 세지 않고, 자릿수 합에서는 0으로 계산합니다.
@@ -133,26 +134,32 @@ F는 숫자가 아니므로 행운이나 공포로 세지 않고, 자릿수 합�
 ### 번호판 교체
 
 - 칸 하나를 다른 글자로 바꿀 때마다 드라이버 1개를 씁니다.
-- 같은 칸을 여러 번 고쳐도 초기값과 다른 칸 수만 셉니다.
-- 원래 값으로 되돌리면 드라이버가 돌아옵니다.
+- 같은 칸을 여러 번 고쳐도 초기값과 다른 칸 수만 셉니다. 원래 값으로 되돌리면 드라이버가 돌아옵니다.
 - 교체 가능 값은 0\~9입니다. F는 초기 상태로만 존재합니다.
+- 손님이 묵고 있는 방의 번호판도 바꿀 수 있지만, 체크인 직후 손님이 잠들기 전에는 안내가 나오며 바꿀 수 없습니다. 손님이 내다보는 중에는 막지 않으며, 바꾸려 하면 그대로 들킵니다. 바꾸면 그 손님의 점수가 바로 다시 계산됩니다.
+- 한 칸을 바꾸는 데 1.2초가 걸리며, 그동안 그 방 손님이 내다보면 들킵니다.
 - 7일차의 4층 첫 칸은 잠겨 있어 4를 바꿀 수 없습니다.
 
-### 의심 수치
+### 불빛과 내다보기
 
-번호판을 무리하게 바꾸면 의심이 쌓입니다. 값은 교체할 때마다 즉시 계산해 표시합니다.
+체크인한 손님은 깨어 있어 방에 불이 켜져 있고, 잠시 뒤 잠들면 불이 꺼집니다. 잠든 손님은 가끔 깨어 문을 열고 복도를 내다봅니다. 한 층에서는 동시에 한 명만 내다봅니다.
 
-| 위반 | 의심 | 판정 |
-| --- | --- | --- |
-| 층 불일치 | +1 | 첫 칸이 실제 층이 아님. 4층은 F와 4를 모두 허용 |
-| 순서 위반 | +1 | 왼쪽 방의 끝 두 자리가 오른쪽 방보다 크거나 같음 |
-| 번호 중복 | +2 | 호텔 안에 같은 번호판이 하나 더 있음 |
+| 상황 | 결과 |
+| --- | --- |
+| 막 체크인해 불이 켜진 방 | 번호판을 바꿀 수 없음, 안내 문구 표시 |
+| 불이 꺼진 방(빈 방 또는 잠든 손님) | 나사 풀기 완료 후 번호판이 바뀌고 드라이버 1개 사용 |
+| 나사를 푸는 동안 그 방 손님이 내다봄 | 들킴. 교체가 취소되고 드라이버는 그대로 |
+| 3번 들킴 | 불만 3건, 영업 정지 컷신 뒤 그 밤을 다시 함 |
 
-감사관이 묵는 층의 층 불일치와 순서 위반은 2배로 계산합니다. 번호 중복은 2배가 되지 않습니다.
+손님이 든 방은 외벽과 문이 생겨 안이 보이지 않습니다. 깨어 있으면 문 아래로 빛이 새고, 잠들면 빛이 꺼집니다. 내다보기 1초 전에 문틈에 작은 네모 불빛이 먼저 켜지고, 이어서 문이 덜컹거리며 사각형 빛이 아래로 쭉 새어 나오며, 그 뒤 문이 열리면 빛이 부채꼴로 바닥에 퍼지고 손님이 잠시 나왔다 들어갑니다. 빛은 실시간 조명 대신 발광 재질로 표현합니다. 깨어 있는 시간, 내다보는 간격과 시간은 밤 데이터로 정하고, 뒤의 밤일수록 내다보는 간격이 짧아집니다.
 
-### 오늘의 숫자
+### Jackpot 선물
 
-밤마다 준비된 후보 3개 중 하나를 무작위로 뽑아 아침 신문에 보여줍니다. 플레이어는 뽑힌 뒤에 계획을 세우므로 운을 다룰 수 있습니다. 재도전 때는 다시 뽑습니다. 후보 3개 모두에서 그 밤을 깰 수 있게 데이터를 검증합니다.
+Jackpot을 받은 손님은 감사의 뜻으로 행운의 드라이버를 하나 줍니다. 그 밤의 드라이버가 1개 늘어나므로 3별을 노릴 이유가 생깁니다. 선물은 체크인할 때 한 번만 받고, 돈이나 팁은 쓰지 않습니다.
+
+### 영업 정지
+
+불만이 3건 쌓이면 영업 정지 컷신이 나옵니다. 프런트 전화가 울리고 불만 쪽지가 쌓인 뒤, 호텔 정면에 CLOSED 도장이 찍힙니다. 1일차부터가 아니라 그 밤만 다시 합니다. 엔딩을 보지 못하고 떠나는 플레이어를 줄이기 위해서입니다. 대신 다음 날 신문에 영업 정지 기사가 실리고, 엔딩에 영업 정지 횟수를 보여줍니다.
 
 ### 믿음 게이지
 
@@ -169,26 +176,23 @@ F는 숫자가 아니므로 행운이나 공포로 세지 않고, 자릿수 합�
 
 ### 결과 판정 순서
 
-1. 모든 손님이 배정되었는지 확인합니다.
-2. 손님별 점수를 계산합니다.
-3. 점수를 별로 바꾸고 합산합니다.
+1. 불만이 3건 쌓이면 그 자리에서 영업 정지되고 그 밤을 다시 합니다.
+2. 모든 손님이 체크인한 뒤 마감 버튼을 누르면 소등합니다.
+3. 소등 순간의 번호판으로 손님별 별을 합산합니다.
 4. 실제 4층의 Lucky와 Jackpot 손님 수를 셉니다.
-5. 의심을 계산합니다.
-6. 별 목표, 의심 한도, F층 목표를 모두 충족하면 성공입니다.
+5. 별 목표와 F층 목표를 모두 충족하면 성공입니다.
 
 ## 4. 콘텐츠
 
-**손님은 5종, 밤은 7개이며 모든 밤은 번호판을 고치지 않으면 깰 수 없도록 맞췄습니다.** 아래 수치는 탐색 시뮬레이터로 오늘의 숫자 후보를 모두 돌려 확인했습니다. 재미와 난이도는 사람의 플레이 테스트로 다시 확인해야 합니다.
+**손님은 3종, 밤은 7개이며 모든 밤은 번호판을 고치지 않으면 깰 수 없도록 맞췄습니다.** 아래 수치는 탐색 시뮬레이터로 확인했습니다. 시뮬레이터는 불빛과 내다보기를 다루지 않으므로, 내다보는 간격과 난이도는 사람의 플레이 테스트로 맞춥니다.
 
 ### 손님 유형
 
 | 유형 | 최초 등장 | 규칙 | 플레이어의 고민 |
 | --- | --- | --- | --- |
 | 믿는 손님 (Believer) | 1일차 | 행운 숫자와 공포 숫자를 하나씩 가짐 | 어느 방의 어느 칸을 고칠까 |
-| 수집가 (Collector) | 3일차 | 어떤 숫자든 2칸이 같으면 +4, 3칸이 같으면 +6 | 같은 숫자가 겹치는 방을 어느 손님에게 줄까 |
-| 수비학자 (Numerologist) | 4일차 | 번호판 자릿수 합이 목표와 같으면 +4, 아니면 0 | 숫자 합 계산. F는 0으로 계산 |
-| 감사관 (Auditor) | 5일차 | 항상 +1. 묵는 층의 의심을 2배로 만듦 | 고친 번호판이 없는 층에 넣기 |
-| 회의론자 (Skeptic) | 5일차 | 항상 +1. 번호판에 4가 있으면 +2. 오늘의 숫자는 무시 | 4가 보이는 방에서 행운을 증명 |
+| 수집가 (Collector) | 3일차 | 어떤 숫자든 2칸이 같으면 +4, 3칸이 같으면 +6 | 같은 숫자가 겹치는 방을 누구에게 줄까 |
+| 회의론자 (Skeptic) | 5일차 | 항상 +1. 번호판에 4가 있으면 +2 | 4가 보이는 방에서 행운을 증명 |
 
 행운의 의미는 사람의 믿음으로만 표현합니다. 국적이나 인종을 손님 시각에 연결하지 않아 고정관념과 차별 표현을 피합니다.
 
@@ -210,43 +214,43 @@ F는 숫자가 아니므로 행운이나 공포로 세지 않고, 자릿수 합�
 
 ### 7일 일정 표
 
-| 밤 | 열린 층 | 손님 | 드라이버 | 의심 한도 | 별 목표 | F층 목표 | 오늘의 숫자 후보 | 새 요소 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 1층 | 3 | 1 | 0 | 6 | - | 없음 | 배정, 번호판 |
-| 2 | 1\~2층 | 5 | 2 | 0 | 9 | - | 3, 5, 8 | 오늘의 숫자 |
-| 3 | 1\~3층 | 7 | 3 | 1 | 10 | - | 1, 6, 7 | 의심, 수집가 |
-| 4 | 전체 | 10 | 3 | 1 | 15 | 2 | 2, 7, 8 | F층, 수비학자 |
-| 5 | 전체 | 12 | 4 | 2 | 17 | 3 | 3, 6, 9 | 감사관, 회의론자 |
-| 6 | 전체 | 14 | 5 | 2 | 21 | 4 | 1, 5, 7 | 4를 믿는 손님 |
-| 7 | 전체 | 16 | 5 | 2 | 26 | 4 | 4, 7, 8 | F판 제거, 만실 |
+| 밤 | 열린 층 | 손님 | 드라이버 | 별 목표 | F층 목표 | 내다보기 간격 | 새 요소 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 1층 | 3 | 1 | 6 | - | 8초 | 체크인, 불빛, 몰래 교체 |
+| 2 | 1\~2층 | 5 | 2 | 9 | - | 7초 | 내다보기 |
+| 3 | 1\~3층 | 7 | 3 | 11 | - | 6.5초 | 수집가 |
+| 4 | 전체 | 10 | 3 | 16 | 2 | 6초 | F층 |
+| 5 | 전체 | 12 | 4 | 19 | 3 | 5.5초 | 회의론자 |
+| 6 | 전체 | 14 | 5 | 23 | 4 | 5초 | 4를 믿는 손님 |
+| 7 | 전체 | 16 | 5 | 27 | 4 | 4.5초 | F판 제거, 만실 |
 
 ### 밤별 손님 데이터
 
-화면의 밤 표시는 Night 1, 2, 3, F, 5, 6, 7입니다. 4일차를 F로 표시하고, 엔딩에서 4로 바뀝니다. 표기는 행운/공포입니다. 8/4는 8을 믿고 4를 피하는 손님입니다. N은 수비학자의 목표 합, C는 같은 숫자가 겹치는 번호판을 모으는 수집가입니다.
+화면의 밤 표시는 Night 1, 2, 3, F, 5, 6, 7입니다. 4일차를 F로 표시하고, 엔딩에서 4로 바뀝니다. 표기는 행운/공포입니다. 8/4는 8을 믿고 4를 피하는 손님입니다. C는 수집가, S는 회의론자입니다. 손님은 표의 순서대로 도착합니다.
 
-| 밤 | 손님 목록 |
+| 밤 | 손님 목록 (도착 순서) |
 | --- | --- |
 | 1 | 3/4, 2/4, 7/4 |
 | 2 | 8/4, 7/4, 2/9, 3/4, 1/3 |
 | 3 | 8/4, 7/4, 9/4, 5/4, 2/9, C, 6/4 |
-| 4 | 8/4, 7/4, 7/9, 9/4, 5/4, 6/4, 3/4, N9, C, 2/9 |
-| 5 | 8/4, 8/9, 7/4, 7/3, 9/4, 5/4, 6/4, N10, 감사관, 회의론자, C, 3/9 |
-| 6 | 8/9, 8/3, 7/9, 7/4, 9/3, 5/9, 6/4, 4/9, N11, N8, 감사관, 회의론자, C, 1/9 |
-| 7 | 4/9, 4/3, 4/9, 4/0, 8/9, 8/3, 7/9, 7/3, 9/3, 5/9, 6/3, N10, N12, 감사관, C, 2/3 |
+| 4 | 8/4, 7/4, 7/9, 9/4, 5/4, 6/4, 3/4, 1/4, C, 2/9 |
+| 5 | 8/4, 8/9, 7/4, 7/3, 9/4, 5/4, 6/4, 2/9, S, 1/4, C, 3/9 |
+| 6 | 8/9, 8/3, 7/9, 7/4, 9/3, 5/9, 6/4, 4/9, 3/4, 2/4, 1/9, S, C, 6/9 |
+| 7 | 4/9, 4/3, 4/9, 4/0, 8/9, 8/3, 7/9, 7/3, 9/3, 5/9, 6/3, 2/9, 3/9, 5/4, C, 2/3 |
 
 ### 밤별 밸런스 검증 결과
 
-값은 시뮬레이터가 찾은 해답이므로 최댓값이 아니라 최소 보장값입니다. 드라이버 0개열은 번호판을 고치지 않았을 때 얻은 최고 별입니다.
+값은 시뮬레이터가 찾은 해답이므로 최댓값이 아니라 최소 보장값입니다. 드라이버 0개열은 번호판을 고치지 않았을 때 얻은 최고 별입니다. 2일차부터는 목표를 찾은 최고 별보다 1\~2 낮게 잡아, 한 번 들켜도 만회할 여유를 둡니다. Jackpot 선물은 계산에 넣지 않았습니다.
 
 | 밤 | 별 목표 | 찾은 최고 별 | 드라이버 0개 별 |
 | --- | --- | --- | --- |
 | 1 | 6 | 6 | 5 |
 | 2 | 9 | 10 | 8 |
-| 3 | 10 | 12 | 9 |
-| 4 | 15 | 16 | 13 |
-| 5 | 17 | 19 | 조건 충족 해 없음 |
-| 6 | 21 | 22 | 조건 충족 해 없음 |
-| 7 | 26 | 27 | 20\~22 |
+| 3 | 11 | 12 | 9 |
+| 4 | 16 | 17 | 14 |
+| 5 | 19 | 21 | 17 |
+| 6 | 23 | 25 | 20 |
+| 7 | 27 | 29 | 22 |
 
 ### 대사
 
@@ -255,9 +259,9 @@ F는 숫자가 아니므로 행운이나 공포로 세지 않고, 자릿수 합�
 | 오프닝 | "In parts of Asia, 4 sounds like the word for death. So this building has no fourth floor. Only F." |
 | 1일차 한트 | "Guests don't read rooms. They read numbers." |
 | 번호판 한트 | "Same room. New number." |
-| 3일차 의심 | "Numbers should climb from left to right. People notice." |
+| 1일차 불빛 | "Guests sleep with one eye open. Work in the dark." |
 | 4일차 시작 | "We are out of rooms. Grandma's key opens F." |
-| 5일차 시작 | "An auditor is coming. She counts everything." |
+| 5일차 시작 | "Word got around. Tonight they peek more often." |
 | 6일차 시작 | "Someone asked for F. By name." |
 | 7일차 시작 | "Tonight we take the F down." |
 | 실패 | "Bad night. The numbers go back at dawn. Try again." |
@@ -272,23 +276,22 @@ F는 숫자가 아니므로 행운이나 공포로 세지 않고, 자릿수 합�
 | 위치 | 요소 | 내용 |
 | --- | --- | --- |
 | 중앙 | 호텔 단면 | 화면의 약 70%. 4층 위에 지붕, 왼쪽에 엘리베이터 |
-| 왼쪽 위 | 신문 | 오늘의 숫자, 밤 번호, 헤드라인 |
-| 오른쪽 위 | 목표 표시 | 별 수치, 의심 수치, F층 목표 |
-| 오른쪽 중앙 | 드라이버 | 남은 드라이버를 아이콘으로 표시 |
-| 하단 | 손님 대기열 | 손님 카드를 가로로 나열 |
-| 오른쪽 아래 | Lights Out | 모든 손님 배정 시 활성화 |
-| 왼쪽 아래 | 되돌리기, 리셋 | 한 단계 되돌리기와 밤 초기화 |
+| 왼쪽 위 | 신문 | 밤 번호, 헤드라인 |
+| 오른쪽 위 | 목표 표시 | 별 수치, F층 목표, 불만 건수 |
+| 오른쪽 중앙 | 드라이버 | 남은 드라이버 |
+| 하단 | 프런트 | 지금 손님 카드와 다음 손님 카드 |
+| 왼쪽 아래 | 다시 하기 | 밤 초기화 |
+| 오른쪽 아래 | 마감 | 모든 손님이 체크인하면 나타나는 버튼 |
 
 ### 조작
 
 | 입력 | 동작 |
 | --- | --- |
-| 손님 카드를 방으로 드래그 | 배정. 마우스를 올리면 별 미리보기 표시 |
-| 배정된 손님을 다른 방으로 드래그 | 이동. 손님이 있으면 서로 교환 |
-| 배정된 손님을 대기열로 드래그 | 배정 취소 |
+| 손님 카드를 빈 방으로 드래그 | 체크인. 방 위에 올리면 별 미리보기 |
 | 번호판 칸 클릭 | 숫자 선택판 열기 |
-| 선택판의 0\~9 클릭 | 숫자 변경, 의심과 별 즉시 재계산 |
+| 선택판의 0\~9 클릭 | 나사 풀기 시작. 1.2초 뒤 숫자 변경 |
 | 방 위에 마우스 올리기 | 번호판 확대 표시 |
+| 마감 버튼 클릭 | 소등하고 결과 보기 |
 
 ### 번호판 가독성
 
@@ -300,10 +303,10 @@ F는 숫자가 아니므로 행운이나 공포로 세지 않고, 자릿수 합�
 | --- | --- | --- |
 | 행운 숫자 일치 | 해당 칸 금빛 강조 | 밝은 틱 |
 | 공포 숫자 일치 | 해당 칸 빨간 강조 | 낮은 둑 소리 |
-| 배정 완료 | 손님이 방 안에서 Idle 동작 | 톡 놓이는 소리 |
+| 체크인 | 손님이 방 안에서 Idle 동작 | 톡 놓이는 소리 |
 | 번호판 교체 | 번호판이 한 바퀴 돌고 드라이버가 빠짐 | 나사 소리 |
-| 의심 증가 | 위반 번호판에 노란 느낌표 | 작은 헛기침 |
-| 한도 초과 | 의심 수치가 빨간색, Lights Out에 경고 | 경고 벨 |
+| 들킴 | 문을 연 손님 머리 위에 @#$%! 말풍선, 교체 취소, 불만 1건 | 작은 헛기침 |
+| 3번 들킴 | 영업 정지 컷신: 전화 벨, 불만 쪽지, CLOSED 도장 | 경고 벨 |
 | 밤 결과 | 방마다 차례로 불이 켜지고 손님이 동작 | 결과별 음계 상승 |
 
 ### 카메라
@@ -358,15 +361,15 @@ Stylized cartoon 3D prop, chunky exaggerated shapes, soft rounded edges, flat bo
 | --- | --- | --- | --- | --- |
 | M01 | 믿는 손님 | Model\_M01\_Guest.fbx | 완료. 올리브 트위드 스리피스 정장을 입은 통통한 카툰 신사. 다른 손님 생성 때 스타일 참조로 사용 | P0 |
 | M02 | 수집가 | Model\_M02\_Collector.fbx | cute chubby cartoon woman collector, bright patterned coat, short hair, small round glasses, full body, T-pose, arms straight out, legs apart | P0 |
-| M03 | 수비학자 | Model\_M03\_Numerologist.fbx | chubby cartoon old scholar, long plain robe, round glasses, white beard, full body, T-pose, arms straight out | P0 |
-| M04 | 감사관 | Model\_M04\_Auditor.fbx | tall thin cartoon auditor, gray suit, square glasses, full body, T-pose, arms straight out, legs apart | P0 |
+| M03 | 믿는 손님 변형 (구 수비학자) | Model\_M03\_Numerologist.fbx | chubby cartoon old scholar, long plain robe, round glasses, white beard, full body, T-pose, arms straight out | P0 |
+| M04 | 예비 손님 외형 (구 감사관) | Model\_M04\_Auditor.fbx | tall thin cartoon auditor, gray suit, square glasses, full body, T-pose, arms straight out, legs apart | P0 |
 | M05 | 회의론자 | Model\_M05\_Skeptic.fbx | cartoon young skeptic, plain hoodie, sneakers, messy hair, full body, T-pose, arms straight out, legs apart | P0 |
 | M06 | 믿는 손님 색 변형 | Texture\_M06\_Guest\_Navy.png, Texture\_M06\_Guest\_Black.png, Texture\_M06\_Guest\_Brown.png | 모델 생성 없음. M01 텍스처의 옷과 머리 색 변형 3종 | P1 |
 | M07 | 침대 | Model\_M07\_Bed.fbx | small luxury hotel bed with velvet headboard and silk pillows | P0 |
 | M08 | 협탁 | Model\_M08\_Nightstand.fbx | small polished bedside table with brass drawer handle | P1 |
 | M09 | 스탠드 램프 | Model\_M09\_Lamp.fbx | small brass table lamp with silk shade | P0 |
 | M10 | 안락의자 | Model\_M10\_Armchair.fbx | small velvet armchair with gold legs | P2 |
-| M11 | 문 | Model\_M11\_Door.fbx | small polished wooden hotel room door, closed, ornate brass handle | P0 |
+| M11 | 문 | Model\_M11\_DoorFrame.fbx, Model\_M11\_DoorPanel.fbx | 문틀과 문 패널을 따로 만듦. 패널: small polished wooden hotel room door panel, ornate brass handle | P0 |
 | M12 | 빈 번호판 | Model\_M12\_Plate.fbx | blank polished brass rectangular door plate with screws, empty surface | P0 |
 | M13 | 엘리베이터 문 | Model\_M13\_ElevatorDoor.fbx | elegant art deco elevator doors with gold frame | P1 |
 | M14 | 엘리베이터 버튼판 | Model\_M14\_ElevatorPanel.fbx | art deco elevator button panel with gold trim, blank round buttons | P0 |
@@ -390,6 +393,9 @@ P0는 없으면 게임을 출시할 수 없는 에셋입니다. P2는 일정이 
 | Lucky | Cheer |
 | Jackpot | Victory |
 | Scared | Terrified |
+| 엘리베이터에서 방으로 이동 | Walking |
+| 내다보기 | Looking Around |
+| 들킴 | Angry |
 
 | 동작 | 파일명 |
 | --- | --- |
@@ -397,6 +403,9 @@ P0는 없으면 게임을 출시할 수 없는 에셋입니다. P2는 일정이 
 | Cheer | Anim\_Guest\_Cheer.fbx |
 | Victory | Anim\_Guest\_Victory.fbx |
 | Terrified | Anim\_Guest\_Terrified.fbx |
+| Walking | Anim\_Guest\_Walk.fbx |
+| Looking Around | Anim\_Guest\_Peek.fbx |
+| Angry | Anim\_Guest\_Angry.fbx |
 
 동작 파일은 Mixamo에서 Without Skin으로 받아 `Assets/04. Art/04-01. Models/`에 넣습니다.
 
@@ -429,15 +438,15 @@ F층은 믿음에 따라 소품을 바꿉니다. 0\~2는 M27과 M28, 3\~5는 M27
 
 ### 2D 이미지 목록
 
-| ID | 이미지 | 파일명 | 크기 | 프롬프트 본문 | 우선순위 |
-| --- | --- | --- | --- | --- | --- |
-| I01 | itch.io 커버 | Sprite\_I01\_Cover.png | 630×500 | stylized cartoon hotel cross section at night, one warmly glowing room, dark blue background, no text | P0 |
-| I02 | 신문 배경 | Sprite\_I02\_Newspaper.png | 512×512 | blank vintage newspaper paper texture, no text | P1 |
-| I03 | 손님 카드 배경 | Sprite\_I03\_GuestCard.png | 256×384 | blank cream paper card with thin brass border, no text | P0 |
-| I04 | 유형 아이콘 5종 | Sprite\_I04\_Believer.png, Sprite\_I04\_Collector.png, Sprite\_I04\_Numerologist.png, Sprite\_I04\_Auditor.png, Sprite\_I04\_Skeptic.png | 128×128 | flat cartoon icon of heart, gem, open book, magnifying glass, question mark, no text | P1 |
-| I05 | 별 아이콘 | Sprite\_I05\_Star.png | 128×128 | small golden cartoon star, transparent background | P0 |
-| I06 | 할머니의 쪽지 배경 | Sprite\_I06\_Note.png | 512×256 | old folded paper note texture, no writing | P2 |
-| I07 | 타이틀 배경 | Sprite\_I07\_Title.png | 1280×720 | cartoon grand hotel at dusk, soft warm light, no text | P1 |
+| ID | 이미지 | 파일명 | 방식 | 생성 비율 → 최종 크기 | 프롬프트 본문 | 우선순위 |
+| --- | --- | --- | --- | --- | --- | --- |
+| I01 | itch.io 커버 | Sprite\_I01\_Cover.png | 3D 렌더 느낌 | 4:3 → 630×500 | High quality stylized cartoon 3D render, dollhouse cross-section view of a cozy luxurious four-story grand hotel at night, cream walls, walnut brown floors, polished brass details, red pitched roof with gold trim, rooms on the first three floors glowing warm amber with tiny cartoon guests inside, the fourth floor dark and dusty except one room whose door is opening and spilling warm orange light onto the hallway floor, small blank brass number plates above each door, deep navy night sky with soft stars, soft cinematic rim light, chunky exaggerated rounded shapes, bold clean colors, matte finish, empty space at the top for a title, no text, no numbers, no logo | P0 |
+| I02 | 신문 | Sprite\_I02\_Newspaper.png | 2D 손그림 | 1:1 → 512×512 | Detailed hand-drawn 2D cartoon illustration of a folded vintage broadsheet newspaper lying flat, front page facing the viewer, warm cream paper with sepia aged edges, subtle paper fibers and a faint coffee stain, slightly torn and curled corners, ink outlines with varied line weight, soft painterly shading, bold dark brown empty masthead band at the top, empty wide headline area below the masthead, three columns of thin gray placeholder lines like printed text, one empty photo box with a thin border, soft fold crease across the middle, playful luxurious grand hotel style, isolated on a plain solid dark navy background, the whole newspaper fully visible with margin around it, no readable text, no letters, no numbers, no logo | P1 |
+| I03 | 손님 카드 배경 | Sprite\_I03\_GuestCard.png | 2D UI | 3:4 → 256×384 | High quality 2D cartoon game UI card, vintage hotel guest registration card, warm cream paper with subtle grain, thin polished brass frame with rounded corners and small art deco corner ornaments, soft inner border line, wide empty center area, clean soft shading, crisp edges, front view, centered, isolated on a plain solid dark navy background, the whole card fully visible with margin around it, no text, no letters, no numbers, no logo | P0 |
+| I04 | 유형 아이콘 3종 | Sprite\_I04\_Believer.png, Sprite\_I04\_Collector.png, Sprite\_I04\_Skeptic.png | 2D 아이콘 | 1:1 → 128×128 | 공통: High quality 2D cartoon game icon, bold dark brown outline, soft gradient shading, small glossy white highlight, chunky rounded shape, centered, isolated on a plain solid dark navy background, no text. 믿는 손님: a glowing red heart with a tiny golden four-leaf clover charm. 수집가: two matching sparkling purple gems side by side. 회의론자: a brass magnifying glass over a curious question mark | P1 |
+| I05 | 별 아이콘 | Sprite\_I05\_Star.png | 2D 아이콘 | 1:1 → 128×128 | High quality 2D cartoon game icon of a plump golden star with soft rounded points, warm yellow to orange gradient, bold dark brown outline, small white glossy highlight, tiny sparkle, centered, isolated on a plain solid dark navy background, no text | P0 |
+| I06 | 할머니의 쪽지 | Sprite\_I06\_Note.png | 2D 손그림 | 16:9 → 512×256 | Detailed hand-drawn 2D cartoon illustration of an old folded letter from a grandmother, landscape orientation, warm cream paper with sepia aged edges, soft fold creases, a small pressed four-leaf clover tucked in one corner, empty lined writing area, ink outlines with varied line weight, soft painterly shading, isolated on a plain solid dark navy background, the whole note fully visible with margin around it, no readable text, no letters, no numbers, no logo | P2 |
+| I07 | 타이틀 배경 | Sprite\_I07\_Title.png | 선택. 권장은 그림 없이 게임 속 3D 호텔 사용 | 16:9 → 1280×720 | 만들 경우: High quality stylized cartoon 3D render of a grand four-story luxury hotel at dusk, cream walls, walnut brown trim, red pitched roof with gold trim, warm glowing windows on the first three floors, fourth floor windows dark and dusty, deep navy evening sky fading to warm orange at the horizon, soft cinematic rim light, chunky exaggerated rounded shapes, bold clean colors, matte finish, hotel on the right two thirds, empty sky on the upper left for a title, no people, no text, no numbers, no logo | P1 |
 
 ### 제작 규격
 
@@ -484,7 +493,7 @@ F층은 믿음에 따라 소품을 바꿉니다. 0\~2는 M27과 M28, 3\~5는 M27
 | S05 | 번호판 뒤집기 | AudioClip\_S05\_PlateFlip.wav | small brass plate flipping over, metallic flick | 0.4초 | P1 |
 | S06 | 행운 일치 | AudioClip\_S06\_LuckyMatch.wav | short bright wooden marimba tick | 0.3초 | P0 |
 | S07 | 공포 일치 | AudioClip\_S07\_FearMatch.wav | low soft wooden thud, slightly hollow | 0.4초 | P0 |
-| S08 | 의심 증가 | AudioClip\_S08\_Suspicion.wav | small polite human throat clearing, no words | 0.5초 | P1 |
+| S08 | 들킴 | AudioClip\_S08\_Suspicion.wav | small polite human throat clearing, no words | 0.5초 | P1 |
 | S09 | 경고 | AudioClip\_S09\_Warning.wav | small front desk bell rung twice quickly | 0.6초 | P1 |
 | S10 | Lights Out | AudioClip\_S10\_LightsOut.wav | old light switch click, then room tone drops | 0.8초 | P0 |
 | S11 | Calm 결과 | AudioClip\_S11\_Calm.wav | soft light bulb turning on, gentle hum | 0.5초 | P1 |
@@ -497,6 +506,10 @@ F층은 믿음에 따라 소품을 바꿉니다. 0\~2는 M27과 M28, 3\~5는 M27
 | S18 | F판 떼기 | AudioClip\_S18\_PlateRemove.wav | old metal plate unscrewed and dropped on wood | 1.5초 | P1 |
 | S19 | UI 클릭 | AudioClip\_S19\_UIClick.wav | soft paper click | 0.2초 | P2 |
 | S20 | 영사기 잡음 | AudioClip\_S20\_Projector.wav | old film projector rattle, short loop | 2초 | P1 |
+| S21 | 문 덜컹 | AudioClip\_S21\_DoorRattle.wav | old hotel room door knob rattling twice, muffled | 0.6초 | P0 |
+| S22 | 문 열림 | AudioClip\_S22\_DoorCreak.wav | short wooden door creak opening, cartoon | 0.6초 | P1 |
+| S23 | 전화 벨 | AudioClip\_S23\_PhoneRing.wav | vintage front desk telephone ringing twice | 1.5초 | P1 |
+| S24 | CLOSED 도장 | AudioClip\_S24\_Stamp.wav | heavy rubber stamp hitting paper on a desk, one thump | 0.4초 | P1 |
 
 S13에는 동전 소리를 넣지 않습니다. 도박처럼 들리는 표현을 피하기 위해서입니다.
 
@@ -589,16 +602,19 @@ docs/
       "Id": 4,
       "Floors": [1, 2, 3, 4],
       "Screws": 3,
-      "SuspicionLimit": 1,
-      "StarGoal": 15,
+      "StarGoal": 16,
       "FloorGoal": 2,
-      "FortuneCandidates": [2, 7, 8],
       "IsFloor4Locked": false,
+      "AwakeSeconds": 3.5,
+      "PeekIntervalSeconds": 6,
+      "PeekSeconds": 2,
+      "PeekWarningSeconds": 1,
+      "UnscrewSeconds": 1.2,
+      "StrikeLimit": 3,
       "Guests": [
         { "Type": "believer", "Lucky": 8, "Fear": 4 },
-        { "Type": "numerologist", "TargetSum": 9 },
         { "Type": "collector" },
-        { "Type": "believer", "Lucky": 2, "Fear": 9 }
+        { "Type": "skeptic" }
       ]
     }
   ]
@@ -615,9 +631,9 @@ JSON 키는 Convention의 public 필드 규칙에 맞춰 PascalCase로 씁니다
 | Room | Core | 실제 층, 문 위치, 현재 번호판, 초기 번호판 |
 | GuestDef | Core | 유형과 숫자 조건 |
 | NightDef | Core | 3장과 4장의 밤 데이터 |
-| HotelState | Core | 방, 배정, 남은 드라이버, 되돌리기 기록 |
+| HotelState | Core | 방, 체크인, 남은 드라이버, Jackpot 선물, 들킨 횟수 |
 | GuestScorer | Core | 손님 점수와 결과 등급 |
-| SuspicionEvaluator | Core | 의심 수치와 위반 목록 |
+| GuestWatch | Core | 방별 불빛, 층별 내다보기, 들킴 판정 |
 | NightResolver | Core | 판정 순서 실행, NightResult 반환 |
 | NightSolver | Tests | 밤 데이터의 해답 존재 검증 |
 | GameFlow | View | 화면 상태 전환 |
@@ -628,13 +644,15 @@ JSON 키는 Convention의 public 필드 규칙에 맞춰 PascalCase로 씁니다
 | AudioDirector | View | 믿음에 따른 음정과 믹서 제어 |
 
 ```csharp
-public int GuestScorer.Score(GuestDef guest, Plate plate, int? fortune);
+public int GuestScorer.Score(GuestDef guest, Plate plate);
 public ECellMark GuestScorer.GetCellMark(GuestDef guest, Plate plate, int position);
-public SuspicionReport SuspicionEvaluator.Evaluate(HotelState state);
+public bool HotelState.TryCheckIn(int roomIndex);
 public bool HotelState.TrySetDigit(int roomIndex, int position, char digit);
-public bool HotelState.TryAssign(int guestIndex, int roomIndex);
-public NightResult NightResolver.Resolve(HotelState state, int? fortune);
-public NightResult NightResolver.Evaluate(HotelState state, int? fortune);
+public void HotelState.AddStrike();
+public void GuestWatch.Tick(float seconds);
+public bool GuestWatch.IsAwake(int roomIndex);
+public bool GuestWatch.IsFloorWatched(int floor);
+public NightResult NightResolver.Evaluate(HotelState state);
 ```
 
 ### 화면 상태
@@ -670,13 +688,13 @@ Title, Opening, Planning, NightReveal, NightResult, Ending, Credits의 7개 상�
 | T01 | Unity 프로젝트, Git, 폴더, asmdef, 패키지, 싱글톤 베이스 구성 | 빈 씬이 itch.io 비공개 페이지에서 실행됨 |
 | T02 | Plate, Room, GuestDef, nights.json 읽기 | 7개 밤이 오류 없이 읽힘 |
 | T03 | GuestScorer, 등급 판정 | 3장의 점수 표와 407/F07 예시가 테스트 통과 |
-| T04 | SuspicionEvaluator | 위반 3종과 감사관 2배가 테스트 통과 |
-| T05 | HotelState, 드라이버 환급, 되돌리기 | 번호판 교체 규칙이 테스트 통과 |
+| T04 | GuestWatch | 불빛과 층별 내다보기 규칙이 테스트 통과 |
+| T05 | HotelState, 드라이버 환급, 체크인, Jackpot 선물 | 번호판 교체 규칙이 테스트 통과 |
 | T06 | NightResolver, NightSolver | 7개 밤이 후보 숫자 전체에서 풀림 |
 | T07 | 회색 상자 호텔, 번호판 표시 | 16개 방과 번호판이 720p에서 읽힘 |
-| T08 | 드래그 배정, 별 미리보기 | 마우스로 1일차를 끝낼 수 있음 |
-| T09 | 숫자 선택판, 의심 표시 | 104를 107로 바꾸면 모든 수치 갱신 |
-| T10 | Lights Out, 결과, 재도전, 다음 밤 | 1일차부터 7일차까지 이어서 플레이 가능 |
+| T08 | 프런트 손님 도착, 드래그 체크인, 별 미리보기 | 마우스로 1일차를 끝낼 수 있음 |
+| T09 | 숫자 선택판, 나사 풀기, 불빛과 내다보기 | 불 꺼진 방의 번호판을 바꾸고, 그 방 손님이 내다보면 들킴 |
+| T10 | 마감, 결과, 재도전, 다음 밤 | 1일차부터 7일차까지 이어서 플레이 가능 |
 | T11 | 오프닝 카운트다운, 엘리베이터 버튼, 대사, 신문, 튜토리얼 강조 | 처음 보는 사람이 안내 없이 1일차 통과 |
 | T12 | VARCO 모델과 이미지 교체, 손님 리깅과 동작, 툰 셰이딩 | P0 에셋이 들어가고 60fps 유지 |
 | T13 | AudioDirector, 숫자 음계, 믹서 | 믿음에 따라 4의 음정이 바뀜 |
@@ -706,16 +724,16 @@ Title, Opening, Planning, NightReveal, NightResult, Ending, Credits의 7개 상�
 ### 재미 확인 게이트
 
 1. 번호판을 고칠 때 "이렇게 하면 되겠다"는 순간이 있는가?
-2. 드라이버 한 개가 모자라서 고민하는 상황이 생기는가?
+2. 손님의 눈을 피해 번호판을 바꾸는 순간이 긴장되는가?
 3. 처음 보는 사람이 설명 없이 1일차를 끝내는가?
 
-하나라도 실패하면 에셋 작업을 늘리기 전에 규칙부터 고칩니다. 먼저 의심 규칙을 단순화하고, 그래도 어려우면 수비학자를 뺍니다.
+하나라도 실패하면 에셋 작업을 늘리기 전에 규칙부터 고칩니다. 먼저 내다보는 간격을 늘리고, 그래도 어려우면 수집가를 뺍니다.
 
 ### 일정이 밀릴 때 빼는 순서
 
 1. P2 에셋과 환경음
 2. 안락의자 같은 장식
-3. 수비학자
+3. 수집가
 4. 회의론자
 5. 밤 수를 7개에서 5개로 축소. 이때도 7일이라는 설정은 유지하고 일부 밤을 건너뜁니다.
 

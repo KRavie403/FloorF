@@ -1,1 +1,10 @@
 id,file,tool,prompt,date,used
+I01,Sprite_I01_Cover.png,VARCO,기획서 I01 프롬프트,2026-11-08,itch.io 커버 후보
+I02,Sprite_I02_Newspaper.png,VARCO,기획서 I02 프롬프트,2026-11-08,HUD 신문
+I03,Sprite_I03_GuestCard.png,VARCO,기획서 I03 프롬프트,2026-11-08,손님 카드 배경
+I04,Sprite_I04_Believer.png,VARCO,믿는 손님 초상,2026-11-08,손님 카드 초상
+I04,Sprite_I04_Collector.png,VARCO,수집가 초상,2026-11-08,손님 카드 초상
+I04,Sprite_I04_Skeptic.png,VARCO,회의론자 초상,2026-11-08,손님 카드 초상
+I05,Sprite_I05_Star.png,VARCO,기획서 I05 프롬프트,2026-11-08,방 별점
+I06,Sprite_I06_Note.png,VARCO,기획서 I06 프롬프트,2026-11-08,오프닝용(미사용)
+I07,Sprite_I07_Title.png,VARCO,기획서 I07 프롬프트,2026-11-08,미사용
