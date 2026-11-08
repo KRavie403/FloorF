@@ -7,8 +7,10 @@ using UnityEngine;
 public class NightSequence : MonoBehaviour
 {
     private const float DARK_SECONDS = 0.6f;
-    private const float ROOM_SECONDS = 0.35f;
+    private const float GROUP_SECONDS = 0.8f;
     private const float END_SECONDS = 0.8f;
+
+    private static readonly List<EStayResult> REVEAL_ORDER = new List<EStayResult> { EStayResult.Scared, EStayResult.Calm, EStayResult.Lucky, EStayResult.Jackpot };
 
     private readonly List<GuestStay> _stays = new List<GuestStay>();
     private HotelView _hotelView;
@@ -56,10 +58,25 @@ public class NightSequence : MonoBehaviour
 
         _hotelView.SetNightMode(true);
         await UniTask.Delay(TimeSpan.FromSeconds(DARK_SECONDS), cancellationToken: _destroyToken);
-        foreach (GuestStay stay in _stays)
+        foreach (EStayResult result in REVEAL_ORDER)
         {
-            _hotelView.ShowStayResult(stay);
-            await UniTask.Delay(TimeSpan.FromSeconds(ROOM_SECONDS), cancellationToken: _destroyToken);
+            bool hasGroup = false;
+            foreach (GuestStay stay in _stays)
+            {
+                if (stay.Result == result)
+                {
+                    _hotelView.ShowStayResult(stay);
+                    hasGroup = true;
+                }
+            }
+
+            if (!hasGroup)
+            {
+                continue;
+            }
+
+            AudioDirector.Instance.PlayResult(result);
+            await UniTask.Delay(TimeSpan.FromSeconds(GROUP_SECONDS), cancellationToken: _destroyToken);
         }
 
         await UniTask.Delay(TimeSpan.FromSeconds(END_SECONDS), cancellationToken: _destroyToken);

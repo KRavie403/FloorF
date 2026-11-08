@@ -119,6 +119,7 @@ public class HotelView : MonoBehaviour
         _previewGuest = guestIndex;
         _previewRoom = room;
         RefreshRooms();
+        PlayPreviewMatch();
     }
 
     public void PlayIntroCamera()
@@ -270,6 +271,21 @@ public class HotelView : MonoBehaviour
         await UniTask.Delay(TimeSpan.FromSeconds(CAUGHT_SECONDS), cancellationToken: _destroyToken);
         room.SetCaught(false);
         room.SetSwearing(false);
+    }
+
+    private void PlayPreviewMatch()
+    {
+        if (_previewGuest < 0 || _previewRoom == null)
+        {
+            return;
+        }
+
+        HotelState state = GameFlow.Instance.State;
+        FillMarks(state, _previewGuest, state.Rooms[_previewRoom.RoomIndex].CurrentPlate);
+        if (_marks.Contains(ECellMark.Fear))
+        {
+            AudioDirector.Instance.Play(ESound.FearMatch);
+        }
     }
 
     private void RefreshRoomIndexes()

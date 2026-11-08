@@ -149,7 +149,7 @@ public class UI_Opening : MonoBehaviour
         {
             int captured = floor;
             string label = floor == HotelConstants.FLOOR_COUNT ? F_LABEL : floor.ToString();
-            Button button = UIFactory.CreateButton(panel.transform, $"FloorButton{label}", label, 40f, () => ChooseFloor(captured));
+            Button button = UIFactory.CreateButton(panel.transform, $"FloorButton{label}", label, 40f, () => ChooseFloor(captured), false);
             RectTransform rect = (RectTransform)button.transform;
             float y = -FLOOR_BUTTON_GAP - (HotelConstants.FLOOR_COUNT - floor) * (FLOOR_BUTTON_SIZE + FLOOR_BUTTON_GAP);
             UIFactory.SetRect(rect, new Vector2(0.5f, 1f), new Vector2(0f, y), new Vector2(FLOOR_BUTTON_SIZE, FLOOR_BUTTON_SIZE));
@@ -174,7 +174,7 @@ public class UI_Opening : MonoBehaviour
         _note.pivot = new Vector2(0.5f, 0.5f);
         Button noteButton = note.gameObject.AddComponent<Button>();
         noteButton.transition = Selectable.Transition.None;
-        noteButton.onClick.AddListener(() => _noteClick?.TrySetResult());
+        noteButton.onClick.AddListener(ClickNote);
 
         string text = $"{StoryLines.NOTE_REQUEST}\n\n{StoryLines.NOTE_BACKGROUND}\n\n<align=right>{StoryLines.NOTE_SIGNATURE}</align>";
         TextMeshProUGUI body = UIFactory.CreateText(_note, "NoteText", text, 26f, TextAlignmentOptions.Center);
@@ -208,7 +208,9 @@ public class UI_Opening : MonoBehaviour
         ShowPart(_countdown);
         try
         {
+            AudioDirector.Instance.SetLoop(ESound.Projector, true);
             await PlayCountdownAsync(token);
+            AudioDirector.Instance.SetLoop(ESound.Projector, false);
             await PlayElevatorAsync(token);
             await PlayNoteAsync(token);
         }
@@ -229,6 +231,10 @@ public class UI_Opening : MonoBehaviour
         {
             bool isMissing = count == MISSING_COUNT;
             _number.text = isMissing ? "" : count.ToString();
+            if (!isMissing)
+            {
+                AudioDirector.Instance.PlayDigit(count, 0);
+            }
             _number.rectTransform.localScale = Vector3.one;
             _numberTween?.Kill();
             if (isMissing)
@@ -280,11 +286,13 @@ public class UI_Opening : MonoBehaviour
         if (floor != HotelConstants.FLOOR_COUNT)
         {
             image.color = FLOOR_LIT_COLOR;
+            AudioDirector.Instance.Play(ESound.ElevatorDing);
             _caption.text = $"Ding. Floor {floor}. Rooms {floor}01 to {floor}04. All quiet.";
             return;
         }
 
         _caption.text = "The lights flicker. The F door won't open.";
+        AudioDirector.Instance.Play(ESound.Scared);
         _flickerTween?.Kill();
         image.color = FLOOR_COLOR;
         _flickerTween = image.DOColor(F_DARK_COLOR, FLICKER_SECONDS).SetLoops(FLICKER_LOOPS, LoopType.Yoyo).OnComplete(() => image.color = F_DARK_COLOR);
@@ -310,6 +318,12 @@ public class UI_Opening : MonoBehaviour
         _cloverCloseUp.SetVisible(false);
     }
 
+    private void ClickNote()
+    {
+        AudioDirector.Instance.Play(ESound.UIClick);
+        _noteClick?.TrySetResult();
+    }
+
     private void Skip()
     {
         _skipSource?.Cancel();
@@ -317,6 +331,7 @@ public class UI_Opening : MonoBehaviour
 
     private void FinishOpening()
     {
+        AudioDirector.Instance.SetLoop(ESound.Projector, false);
         _irisTween?.Kill();
         HideIris();
         _fadeTween?.Kill();

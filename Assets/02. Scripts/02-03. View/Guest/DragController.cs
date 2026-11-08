@@ -34,6 +34,7 @@ public class DragController : MonoBehaviourSingleton<DragController>
         }
 
         _guestIndex = guestIndex;
+        AudioDirector.Instance.Play(ESound.GuestPick);
         GuestDef guest = flow.Night.Guests[guestIndex];
         _ghostLabel.text = GuestLabels.GetCardText(guest);
         _ghostPortrait.sprite = _portraits.Get(guest.GuestType);

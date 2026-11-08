@@ -74,6 +74,7 @@ public class UI_SuspensionCutscene : MonoBehaviour
     {
         _layer.SetActive(true);
         _phone.gameObject.SetActive(true);
+        AudioDirector.Instance.Play(ESound.PhoneRing);
         _notes.gameObject.SetActive(false);
         _stamp.gameObject.SetActive(false);
         _caption.gameObject.SetActive(false);
@@ -81,9 +82,11 @@ public class UI_SuspensionCutscene : MonoBehaviour
 
         await UniTask.Delay(TimeSpan.FromSeconds(LINE_SECONDS), cancellationToken: _destroyToken);
         _notes.gameObject.SetActive(true);
+        AudioDirector.Instance.Play(ESound.Warning);
         await UniTask.Delay(TimeSpan.FromSeconds(LINE_SECONDS), cancellationToken: _destroyToken);
 
         _stamp.gameObject.SetActive(true);
+        AudioDirector.Instance.Play(ESound.Stamp);
         _stamp.rectTransform.localScale = Vector3.one * STAMP_START_SCALE;
         _stampTween?.Kill();
         _stampTween = _stamp.rectTransform.DOScale(1f, STAMP_SECONDS).SetEase(Ease.InQuad);

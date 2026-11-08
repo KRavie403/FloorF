@@ -53,13 +53,26 @@ public static class UIFactory
         return label;
     }
 
-    public static Button CreateButton(Transform parent, string name, string label, float fontSize, UnityAction onClick)
+    public static Button CreateButton(Transform parent, string name, string label, float fontSize, UnityAction onClick, bool hasClickSound = true)
     {
         Image image = CreatePanel(parent, name, BUTTON_COLOR);
         Button button = image.gameObject.AddComponent<Button>();
+        if (hasClickSound)
+        {
+            button.onClick.AddListener(PlayClick);
+        }
+
         button.onClick.AddListener(onClick);
         CreateText(image.transform, "Label", label, fontSize, TextAlignmentOptions.Center);
         return button;
+    }
+
+    private static void PlayClick()
+    {
+        if (AudioDirector.HasInstance)
+        {
+            AudioDirector.Instance.Play(ESound.UIClick);
+        }
     }
 
     public static void SetButtonLabel(Button button, string label)

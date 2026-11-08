@@ -38,6 +38,7 @@ public class RoomView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     private const float WALK_SPEED = 4.5f;
     private const float ENTER_SPEED = 2.5f;
     private const float GUEST_HEIGHT = 0.72f;
+    private const float DOOR_CREAK_VOLUME = 0.5f;
     private const float FACE_CAMERA_YAW = 180f;
     private const float FACE_RIGHT_YAW = 90f;
     private const float FACE_ROOM_YAW = 0f;
@@ -82,6 +83,8 @@ public class RoomView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     private float _elevatorX;
     private bool _isArriving;
     private bool _isCaught;
+    private bool _wasRattling;
+    private bool _wasPeeking;
     private float _arrivalX;
     private float _warningTime;
     private float _peekTime;
@@ -233,6 +236,19 @@ public class RoomView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         _warningTime = light == ERoomLight.Warning ? _warningTime + seconds : 0f;
         _peekTime = light == ERoomLight.Peeking ? _peekTime + seconds : 0f;
         bool isRattling = light == ERoomLight.Warning && _warningTime > SQUARE_SECONDS;
+        bool isPeeking = light == ERoomLight.Peeking;
+        if (isRattling && !_wasRattling)
+        {
+            AudioDirector.Instance.Play(ESound.DoorRattle);
+        }
+
+        if (isPeeking && !_wasPeeking)
+        {
+            AudioDirector.Instance.Play(ESound.DoorCreak, 1f, DOOR_CREAK_VOLUME);
+        }
+
+        _wasRattling = isRattling;
+        _wasPeeking = isPeeking;
         float jiggle = isRattling ? Mathf.Sin(Time.time * JIGGLE_SPEED) * JIGGLE_ANGLE : 0f;
         ApplyDoor(_doorAngle + jiggle);
         SetLeak(light);

@@ -14,3 +14,27 @@ M38,Model_M38_StreetLamp.fbx,VARCO,기획서 M38 프롬프트,2026-11-08,밤 배
 M39,Model_M39_Balustrade.fbx,VARCO,기획서 M39 프롬프트,2026-11-08,밤 배경 난간
 M40,Model_M40_StoneUrn.fbx,VARCO,기획서 M40 프롬프트,2026-11-08,밤 배경 화분
 M41,Model_M41_Bench.fbx,VARCO,기획서 M41 프롬프트,2026-11-08,밤 배경 벤치
+S01,AudioClip_S01_BellTone.wav,VARCO Sound,기획서 S01 프롬프트,2026-11-09,효과음
+S02,AudioClip_S02_GuestPlace.wav,VARCO Sound,기획서 S02 프롬프트,2026-11-09,효과음
+S03,AudioClip_S03_GuestPick.wav,VARCO Sound,기획서 S03 프롬프트,2026-11-09,효과음
+S04,AudioClip_S04_Screw.wav,VARCO Sound,기획서 S04 프롬프트,2026-11-09,효과음
+S05,AudioClip_S05_PlateFlip.wav,VARCO Sound,기획서 S05 프롬프트,2026-11-09,효과음
+S06,AudioClip_S06_LuckyMatch.wav,VARCO Sound,기획서 S06 프롬프트,2026-11-09,효과음
+S07,AudioClip_S07_FearMatch.wav,VARCO Sound,기획서 S07 프롬프트,2026-11-09,효과음
+S08,AudioClip_S08_Suspicion.wav,VARCO Sound,기획서 S08 프롬프트,2026-11-09,효과음
+S09,AudioClip_S09_Warning.wav,VARCO Sound,기획서 S09 프롬프트,2026-11-09,효과음
+S10,AudioClip_S10_LightsOut.wav,VARCO Sound,기획서 S10 프롬프트,2026-11-09,효과음
+S11,AudioClip_S11_Calm.wav,VARCO Sound,기획서 S11 프롬프트,2026-11-09,효과음
+S12,AudioClip_S12_Lucky.wav,VARCO Sound,기획서 S12 프롬프트,2026-11-09,효과음
+S13,AudioClip_S13_Jackpot.wav,VARCO Sound,기획서 S13 프롬프트,2026-11-09,효과음
+S14,AudioClip_S14_Scared.wav,VARCO Sound,기획서 S14 프롬프트,2026-11-09,효과음
+S15,AudioClip_S15_NightSuccess.wav,VARCO Sound,기획서 S15 프롬프트,2026-11-09,효과음
+S16,AudioClip_S16_NightFail.wav,VARCO Sound,기획서 S16 프롬프트,2026-11-09,효과음
+S17,AudioClip_S17_ElevatorDing.wav,VARCO Sound,기획서 S17 프롬프트,2026-11-09,효과음
+S18,AudioClip_S18_PlateRemove.wav,VARCO Sound,기획서 S18 프롬프트,2026-11-09,효과음
+S19,AudioClip_S19_UIClick.wav,VARCO Sound,기획서 S19 프롬프트,2026-11-09,효과음
+S20,AudioClip_S20_Projector.wav,VARCO Sound,기획서 S20 프롬프트,2026-11-09,효과음
+S21,AudioClip_S21_DoorRattle.wav,VARCO Sound,기획서 S21 프롬프트,2026-11-09,효과음
+S22,AudioClip_S22_DoorCreak.wav,VARCO Sound,기획서 S22 프롬프트,2026-11-09,효과음
+S23,AudioClip_S23_PhoneRing.wav,VARCO Sound,기획서 S23 프롬프트,2026-11-09,효과음
+S24,AudioClip_S24_Stamp.wav,VARCO Sound,기획서 S24 프롬프트,2026-11-09,효과음

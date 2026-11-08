@@ -304,19 +304,19 @@ Jackpot을 받은 손님은 감사의 뜻으로 행운의 드라이버를 하나
 
 | 상황 | 시각 | 소리 |
 | --- | --- | --- |
-| 행운 숫자 일치 | 해당 칸 금빛 강조 | 밝은 틱 |
+| 행운 숫자 일치 | 해당 칸 금빛 강조 | 소리 없음 (체크인 소리와 겹쳐 S06은 쓰지 않음) |
 | 공포 숫자 일치 | 해당 칸 빨간 강조 | 낮은 둑 소리 |
 | 체크인 | 손님이 방 안에서 Idle 동작 | 톡 놓이는 소리 |
 | 번호판 교체 | 번호판이 한 바퀴 돌고 드라이버가 빠짐 | 나사 소리 |
 | 들킴 | 문을 연 손님 머리 위에 @#$%! 말풍선, 교체 취소, 불만 1건 | 작은 헛기침 |
 | 3번 들킴 | 영업 정지 컷신: 전화 벨, 불만 쪽지, CLOSED 도장 | 경고 벨 |
-| 밤 결과 | 방마다 차례로 불이 켜지고 손님이 동작 | 결과별 음계 상승 |
+| 밤 결과 | Scared, Calm, Lucky, Jackpot 순으로 같은 결과의 방이 한 번에 켜지고 손님이 동작 | 결과 종류마다 한 번, 음계 상승 |
 
 ### 카메라
 
 - 카메라는 정면에서 살짝 위로 놓인 원근 투영입니다. 시야각은 20\~25도입니다.
 - 플레이어가 카메라를 조작하지 않습니다.
-- 밤 결과에는 호텔 전체로 서서히 당긴 뒤 결과 방을 순서대로 비춥니다.
+- 밤 결과에는 호텔 전체로 서서히 당긴 뒤 결과 종류별로 방을 한꺼번에 비춥니다.
 - 엔딩에는 엘리베이터 버튼으로 클로즈업합니다.
 
 ### 화면 흐름
@@ -514,7 +514,7 @@ F층은 믿음에 따라 소품을 바꿉니다. 0\~2는 M27과 M28, 3\~5는 M27
 | S08 | 들킴 | AudioClip\_S08\_Suspicion.wav | small polite human throat clearing, no words | 0.5초 | P1 |
 | S09 | 경고 | AudioClip\_S09\_Warning.wav | small front desk bell rung twice quickly | 0.6초 | P1 |
 | S10 | Lights Out | AudioClip\_S10\_LightsOut.wav | old light switch click, then room tone drops | 0.8초 | P0 |
-| S11 | Calm 결과 | AudioClip\_S11\_Calm.wav | soft light bulb turning on, gentle hum | 0.5초 | P1 |
+| S11 | Calm 결과 | AudioClip\_S11\_Calm.wav | Soft sigh of relief with a gentle "Phew..." | 1초 | P1 |
 | S12 | Lucky 결과 | AudioClip\_S12\_Lucky.wav | warm glowing chime, two rising notes | 0.8초 | P0 |
 | S13 | Jackpot 결과 | AudioClip\_S13\_Jackpot.wav | sparkling music box flourish, joyful, no coins | 1.2초 | P1 |
 | S14 | Scared 결과 | AudioClip\_S14\_Scared.wav | light bulb flickering with a nervous buzz | 0.8초 | P0 |

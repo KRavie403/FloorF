@@ -10,6 +10,9 @@ public class GameFlow : MonoBehaviourSingleton<GameFlow>
     public Action<string> OnMessage;
     public Action<int, int, Vector2> OnDigitPickRequested;
     public Action<int> OnCaught;
+    public Action<int> OnCheckedIn;
+    public Action<int> OnUnscrewStarted;
+    public Action<int, int, char> OnDigitChanged;
 
     private const int FOURTH_FLOOR_NIGHT = 4;
     private const int NO_ROOM = -1;
@@ -77,6 +80,7 @@ public class GameFlow : MonoBehaviourSingleton<GameFlow>
         }
 
         Watch.OnCheckIn(roomIndex);
+        OnCheckedIn?.Invoke(roomIndex);
 
         if (State.JackpotCount > jackpots)
         {
@@ -147,6 +151,7 @@ public class GameFlow : MonoBehaviourSingleton<GameFlow>
         }
 
         UnscrewRoom = roomIndex;
+        OnUnscrewStarted?.Invoke(roomIndex);
         _unscrewPosition = position;
         _unscrewDigit = digit;
         _unscrewElapsed = 0f;
@@ -251,7 +256,11 @@ public class GameFlow : MonoBehaviourSingleton<GameFlow>
         }
 
         CancelUnscrew();
-        State.TrySetDigit(roomIndex, _unscrewPosition, _unscrewDigit);
+        if (State.TrySetDigit(roomIndex, _unscrewPosition, _unscrewDigit))
+        {
+            OnDigitChanged?.Invoke(roomIndex, _unscrewPosition, _unscrewDigit);
+        }
+
         OnHotelChanged?.Invoke();
     }
 
