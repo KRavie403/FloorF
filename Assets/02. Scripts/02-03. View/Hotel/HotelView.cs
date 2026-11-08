@@ -45,6 +45,10 @@ public class HotelView : MonoBehaviour
     [SerializeField]
     private Material _blockMaterial;
 
+    [Header("Project - Guests")]
+    [SerializeField]
+    private GuestModels _guestModels = new GuestModels();
+
     [Header("Project - Backdrop")]
     [SerializeField]
     private BackdropModels _backdropModels = new BackdropModels();
@@ -168,7 +172,7 @@ public class HotelView : MonoBehaviour
                 roomObject.transform.SetParent(transform, false);
                 roomObject.transform.localPosition = new Vector3((door - 2.5f) * ROOM_WIDTH, y + 0.05f, 0f);
                 RoomView room = roomObject.AddComponent<RoomView>();
-                room.Init(floor, door, GetElevatorX() - roomObject.transform.localPosition.x, star, _doorFrameModel, _doorPanelModel);
+                room.Init(floor, door, GetElevatorX() - roomObject.transform.localPosition.x, star, _doorFrameModel, _doorPanelModel, _guestModels.Controller);
                 _rooms.Add(room);
             }
         }
@@ -307,7 +311,8 @@ public class HotelView : MonoBehaviour
 
             Room room = state.Rooms[view.RoomIndex];
             int occupant = FindOccupant(state, view.RoomIndex);
-            view.SetOccupant(occupant, occupant >= 0 ? GuestLabels.GetBadge(state.Night.Guests[occupant]) : "");
+            GuestDef guest = occupant >= 0 ? state.Night.Guests[occupant] : null;
+            view.SetOccupant(occupant, guest is null ? "" : GuestLabels.GetBadge(guest), guest is null ? null : _guestModels.Get(guest, occupant));
 
             bool isPreview = _previewGuest >= 0 && view == _previewRoom;
             int reader = isPreview ? _previewGuest : occupant;
@@ -327,7 +332,7 @@ public class HotelView : MonoBehaviour
 
     private void RefreshClosedRoom(RoomView view)
     {
-        view.SetOccupant(-1, "");
+        view.SetOccupant(-1, "", null);
         Room preview = new Room(view.Floor, view.Door, false);
         FillMarks(GameFlow.Instance.State, -1, preview.InitialPlate);
         view.RefreshPlate(preview.InitialPlate, preview.InitialPlate, _marks, false);

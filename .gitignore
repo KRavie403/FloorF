@@ -35,6 +35,9 @@ Thumbs.db
 # DOTween originals. Import from the Unity Asset Store after cloning.
 /Assets/Plugins/
 /Assets/Plugins.meta
+# Toon Pro (INab Studio). Import from the Unity Asset Store after cloning.
+/Assets/INab Studio/
+/Assets/INab Studio.meta
 
 # VARCO generated assets. Back these folders up separately, with their .meta files.
 /Assets/05. Audio/*

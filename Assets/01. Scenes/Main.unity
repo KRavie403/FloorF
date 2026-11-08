@@ -564,6 +564,14 @@ MonoBehaviour:
   _doorFrameModel: {fileID: 919132149155446097, guid: 26618410abaca074196a35d1ea9ee119, type: 3}
   _doorPanelModel: {fileID: 919132149155446097, guid: 836d39d5e8e4b1f44a98612a2ee29ffa, type: 3}
   _blockMaterial: {fileID: 2100000, guid: aa6716210007a724d94643f827a3e22e, type: 2}
+  _guestModels:
+    Believers:
+    - {fileID: 919132149155446097, guid: bcdf5ecab9614e343aaf56324b0bb7f0, type: 3}
+    - {fileID: 919132149155446097, guid: 1a6a3b780ef275842bf5c4da2d1934fb, type: 3}
+    - {fileID: 919132149155446097, guid: d57d551c7aee0c040b4ea940c81854e9, type: 3}
+    Collector: {fileID: 919132149155446097, guid: 1c6b778bafa23ae4989e9b3a5c52d351, type: 3}
+    Skeptic: {fileID: 919132149155446097, guid: 1edd970072240ce4bb9465cb75ad34bc, type: 3}
+    Controller: {fileID: 9100000, guid: 4d18ba1869b52b947be8e54a618d0e4c, type: 2}
   _backdropModels:
     Tree: {fileID: 919132149155446097, guid: 46a66b17c3516094e871e507e545f4cf, type: 3}
     Cypress: {fileID: 919132149155446097, guid: e0bff19f32051ab42ad7816da0b5bf1c, type: 3}
