@@ -49,7 +49,7 @@ public class UI_GuestCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEnd
         _portrait = CreatePortrait(transform);
         _label = UIFactory.CreateText(transform, "GuestText", "", fontSize, TextAlignmentOptions.Center);
         _label.rectTransform.anchorMin = new Vector2(PORTRAIT_WIDTH_RATIO, 0f);
-        _label.margin = new Vector4(0f, 18f, 20f, 12f);
+        _label.margin = new Vector4(0f, 10f, 20f, 20f);
         _label.enableAutoSizing = true;
         _label.fontSizeMin = 10f;
         _label.fontSizeMax = fontSize;

@@ -73,6 +73,8 @@ public class RoomView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     private SpriteRenderer _lightFan;
     private Transform _guestRoot;
     private GuestFigure _figure;
+    private RoomInterior _interior;
+    private bool _isLoved;
     private RuntimeAnimatorController _guestController;
     private TextMeshPro _guestBadge;
     private TextMeshPro _statusLabel;
@@ -108,7 +110,7 @@ public class RoomView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         _plate.SetHover(false);
     }
 
-    public void Init(int floor, int door, float elevatorX, Sprite starSprite, GameObject doorFrameModel, GameObject doorPanelModel, RuntimeAnimatorController guestController)
+    public void Init(int floor, int door, float elevatorX, Sprite starSprite, GameObject doorFrameModel, GameObject doorPanelModel, RuntimeAnimatorController guestController, RoomProps props)
     {
         _guestController = guestController;
         Floor = floor;
@@ -121,6 +123,11 @@ public class RoomView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         _backWall = WorldFactory.CreateBlock(transform, "BackWall", PrimitiveType.Cube, new Vector3(0f, HEIGHT / 2f, DEPTH / 2f), new Vector3(WIDTH, HEIGHT, 0.1f), OPEN_COLOR, false);
         WorldFactory.CreateBlock(transform, "LeftWall", PrimitiveType.Cube, new Vector3(-WIDTH / 2f, HEIGHT / 2f, 0f), new Vector3(0.06f, HEIGHT, DEPTH), SIDE_COLOR, false);
         WorldFactory.CreateBlock(transform, "RightWall", PrimitiveType.Cube, new Vector3(WIDTH / 2f, HEIGHT / 2f, 0f), new Vector3(0.06f, HEIGHT, DEPTH), SIDE_COLOR, false);
+
+        GameObject interior = new GameObject("Interior");
+        interior.transform.SetParent(transform, false);
+        _interior = interior.AddComponent<RoomInterior>();
+        _interior.Init(props, floor * 7 + door);
 
         _guestRoot = new GameObject("Guest").transform;
         _guestRoot.SetParent(transform, false);
@@ -143,6 +150,7 @@ public class RoomView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         OccupantIndex = -1;
         _isArriving = false;
         _facade.SetActive(false);
+        _interior.SetState(IsOpen, _isLoved, false);
         ClearFigure();
         _guestRoot.gameObject.SetActive(false);
         _swearLabel.gameObject.SetActive(false);
@@ -185,8 +193,7 @@ public class RoomView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     public void SetStars(int count, bool isVisible)
     {
         _starRow.gameObject.SetActive(isVisible);
-        bool isScared = isVisible && count == 0;
-        SetStatus(isScared ? "Scared!" : "", ALERT_COLOR);
+        SetStatus("", Color.white);
         for (int i = 0; i < _stars.Count; i++)
         {
             _stars[i].color = i < count ? STAR_ON_COLOR : STAR_OFF_COLOR;
@@ -301,7 +308,7 @@ public class RoomView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         _lightFan.transform.localScale = new Vector3(FAN_WIDTH, FAN_HEIGHT, 1f);
         SetFacadeColor(Color.Lerp(FACADE_NIGHT_COLOR, color, 0.55f));
         SetStars(GuestScorer.GetStars(result), true);
-        SetStatus(result.ToString(), Color.white);
+        SetStatus("", Color.white);
         _doorAngle = DOOR_OPEN_ANGLE;
         ApplyDoor(DOOR_OPEN_ANGLE);
         _guestZ = GUEST_OUTSIDE_Z;
@@ -432,6 +439,25 @@ public class RoomView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
             _facade.SetActive(true);
             SetFigurePose(EGuestPose.Idle, FACE_CAMERA_YAW);
         }
+    }
+
+    public void SetLoved(bool isLoved)
+    {
+        _isLoved = isLoved;
+        _interior.SetState(IsOpen, _isLoved, false);
+    }
+
+    public void SetCelebrate()
+    {
+        if (!IsOpen)
+        {
+            return;
+        }
+
+        _interior.SetState(true, _isLoved, true);
+        _facade.SetActive(true);
+        SetResult(EStayResult.Lucky);
+        _starRow.gameObject.SetActive(false);
     }
 
     private void CreateFigure(GameObject model)

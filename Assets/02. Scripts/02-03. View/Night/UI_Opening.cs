@@ -13,11 +13,17 @@ public class UI_Opening : MonoBehaviour
     private const int MISSING_COUNT = 4;
     private const int FIRST_COUNT = 5;
     private const float NUMBER_PUNCH = 0.15f;
-    private const float IRIS_SIZE = 320f;
+    private const float IRIS_SIZE = 380f;
+    private const float RING_SIZE = IRIS_SIZE + 24f;
+    private const float SKIP_ICON_SIZE = 72f;
     private const float IRIS_FADE_SECONDS = 0.12f;
     private const float IRIS_HOLD_SECONDS = 0.5f;
     private const float FLOOR_BUTTON_SIZE = 76f;
     private const float FLOOR_BUTTON_GAP = 14f;
+    private const float PLATE_HEIGHT = 470f;
+    private const float PLATE_BUTTON_RATIO = 0.33f;
+    private const float PLATE_SOCKET_TOP = 0.209f;
+    private const float PLATE_SOCKET_STEP = 0.198f;
     private const float FLICKER_SECONDS = 0.08f;
     private const int FLICKER_LOOPS = 10;
     private const float F_WAIT_SECONDS = 1.4f;
@@ -25,19 +31,37 @@ public class UI_Opening : MonoBehaviour
     private const float NOTE_ASPECT = 591f / 762f;
     private const float NOTE_DROP_HEIGHT = 700f;
     private const float NOTE_DROP_SECONDS = 0.8f;
+    private const float NOTE_FLIP_SECONDS = 0.3f;
+    private const float NOTE_SLIDE_TILT = 6f;
+    private const float GUIDE_TILT = -3f;
+    private const float GUIDE_FONT_SIZE = 18f;
+    private const float GUIDE_TITLE_SIZE = 26f;
+    private const float NOTE_BACK_TILT = 4f;
+
+    private static readonly Vector4 NOTE_MARGIN = new Vector4(150f, 175f, 80f, 45f);
+    private static readonly List<float> GUIDE_LINE_GAPS = new List<float> { 32f, 33f, 57f, 31f };
+    private static readonly Vector4 GUIDE_MARGIN = new Vector4(134f, 195f, 94f, 0f);
+    private static readonly Vector4 GUIDE_TITLE_MARGIN = new Vector4(190f, 116f, 40f, 0f);
+    private static readonly Vector2 GUIDE_OFFSET = new Vector2(28f, -22f);
+    private static readonly Vector2 NOTE_BACK_OFFSET = new Vector2(-26f, 20f);
+    private static readonly Vector2 NOTE_SLIDE_POSITION = new Vector2(-300f, 30f);
     private const float FADE_SECONDS = 0.7f;
     private const string F_LABEL = "F";
 
     public static readonly Color BLACK = new Color(0.03f, 0.03f, 0.04f, 1f);
     private static readonly Color LEADER_COLOR = new Color(0.55f, 0.55f, 0.52f, 1f);
+    private static readonly Color SWEEP_COLOR = new Color(0.55f, 0.55f, 0.52f, 0.16f);
     private static readonly Color PANEL_COLOR = new Color(0.45f, 0.36f, 0.2f, 1f);
     private static readonly Color FLOOR_COLOR = new Color(0.86f, 0.78f, 0.58f, 1f);
+    private static readonly Color FLOOR_FACE_COLOR = new Color(1f, 0.95f, 0.82f, 1f);
     private static readonly Color FLOOR_LIT_COLOR = new Color(1f, 0.85f, 0.35f, 1f);
     private static readonly Color F_DARK_COLOR = new Color(0.35f, 0.12f, 0.1f, 1f);
     private static readonly Color INK_COLOR = new Color(0.22f, 0.14f, 0.08f, 1f);
+    private static readonly Color RING_GOLD_COLOR = new Color(0.72f, 0.52f, 0.2f, 1f);
     private static readonly Color CAPTION_COLOR = new Color(1f, 0.92f, 0.7f, 1f);
 
     private readonly List<Image> _floorImages = new List<Image>();
+    private Color _floorColor = FLOOR_COLOR;
     private HotelView _hotelView;
     private CloverCloseUp _cloverCloseUp;
     private GameObject _layer;
@@ -48,12 +72,17 @@ public class UI_Opening : MonoBehaviour
     private CanvasGroup _irisGroup;
     private GameObject _elevator;
     private TextMeshProUGUI _caption;
+    private RectTransform _letters;
     private RectTransform _note;
+    private GameObject _noteText;
+    private bool _isGuideShown;
     private TextMeshProUGUI _notePrompt;
     private UniTaskCompletionSource _floorChoice;
     private UniTaskCompletionSource _noteClick;
     private CancellationTokenSource _skipSource;
     private Tween _numberTween;
+    private Tween _sweepTween;
+    private Image _sweep;
     private Tween _irisTween;
     private Tween _flickerTween;
     private Tween _noteTween;
@@ -68,6 +97,7 @@ public class UI_Opening : MonoBehaviour
     private void OnDisable()
     {
         _numberTween?.Kill();
+        _sweepTween?.Kill();
         _irisTween?.Kill();
         _flickerTween?.Kill();
         _noteTween?.Kill();
@@ -84,7 +114,7 @@ public class UI_Opening : MonoBehaviour
         _skipSource?.Dispose();
     }
 
-    public void Init(HotelView hotelView, Sprite noteSprite, CloverCloseUp cloverCloseUp)
+    public void Init(HotelView hotelView, Sprite noteSprite, Sprite elevatorPanelSprite, Sprite skipIcon, CloverCloseUp cloverCloseUp)
     {
         _hotelView = hotelView;
         _cloverCloseUp = cloverCloseUp;
@@ -95,11 +125,19 @@ public class UI_Opening : MonoBehaviour
         _group = _layer.AddComponent<CanvasGroup>();
 
         InitCountdown(blocker.transform);
-        InitElevator(blocker.transform);
+        InitElevator(blocker.transform, elevatorPanelSprite);
         InitNote(blocker.transform, noteSprite);
 
-        Button skip = UIFactory.CreateButton(blocker.transform, "SkipButton", "Skip >", 20f, Skip);
-        UIFactory.SetRect((RectTransform)skip.transform, new Vector2(1f, 0f), new Vector2(-16f, 16f), new Vector2(110f, 40f));
+        Button skip = UIFactory.CreateButton(blocker.transform, "SkipButton", skipIcon == null ? "Skip" : "", 20f, Skip);
+        UIFactory.SetRect((RectTransform)skip.transform, new Vector2(1f, 0f), new Vector2(-16f, 16f), skipIcon == null ? new Vector2(140f, 56f) : new Vector2(SKIP_ICON_SIZE, SKIP_ICON_SIZE));
+        if (skipIcon != null)
+        {
+            Image skipImage = skip.GetComponent<Image>();
+            skipImage.sprite = skipIcon;
+            skipImage.type = Image.Type.Simple;
+            skipImage.preserveAspect = true;
+            skipImage.color = Color.white;
+        }
         ShowPart(_countdown);
     }
 
@@ -108,10 +146,25 @@ public class UI_Opening : MonoBehaviour
         RectTransform root = UIFactory.CreateRect(parent, "Countdown");
         UIFactory.Stretch(root);
         _countdown = root.gameObject;
-        CreateLine(root, "LeaderLineH", new Vector2(900f, 3f));
-        CreateLine(root, "LeaderLineV", new Vector2(3f, 600f));
-        _number = UIFactory.CreateText(root, "CountdownNumber", "", 260f, TextAlignmentOptions.Center);
+        _sweep = UIFactory.CreatePanel(root, "LeaderSweep", SWEEP_COLOR);
+        _sweep.sprite = TempCircleSprite.Get();
+        _sweep.type = Image.Type.Filled;
+        _sweep.fillMethod = Image.FillMethod.Radial360;
+        _sweep.fillOrigin = (int)Image.Origin360.Top;
+        _sweep.fillClockwise = true;
+        _sweep.raycastTarget = false;
+        UIFactory.SetRect(_sweep.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(IRIS_SIZE, IRIS_SIZE));
+        _sweep.rectTransform.pivot = new Vector2(0.5f, 0.5f);
+
+        Image ring = UIFactory.CreatePanel(root, "LeaderRing", LEADER_COLOR);
+        ring.sprite = TempRingSprite.Get();
+        ring.raycastTarget = false;
+        UIFactory.SetRect(ring.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(RING_SIZE, RING_SIZE));
+        ring.rectTransform.pivot = new Vector2(0.5f, 0.5f);
+
+        _number = UIFactory.CreateText(root, "CountdownNumber", "", 200f, TextAlignmentOptions.Center);
         _number.color = LEADER_COLOR;
+        UIFactory.SetDisplayFont(_number);
 
         _iris = UIFactory.CreateRect(root, "CloverIris");
         UIFactory.SetRect(_iris, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(IRIS_SIZE, IRIS_SIZE));
@@ -130,8 +183,14 @@ public class UI_Opening : MonoBehaviour
         HideIris();
     }
 
-    private void InitElevator(Transform parent)
+    private void InitElevator(Transform parent, Sprite panelSprite)
     {
+        if (panelSprite != null)
+        {
+            InitElevatorPlate(parent, panelSprite);
+            return;
+        }
+
         RectTransform root = UIFactory.CreateRect(parent, "ElevatorPanel");
         UIFactory.Stretch(root);
         _elevator = root.gameObject;
@@ -154,7 +213,7 @@ public class UI_Opening : MonoBehaviour
             float y = -FLOOR_BUTTON_GAP - (HotelConstants.FLOOR_COUNT - floor) * (FLOOR_BUTTON_SIZE + FLOOR_BUTTON_GAP);
             UIFactory.SetRect(rect, new Vector2(0.5f, 1f), new Vector2(0f, y), new Vector2(FLOOR_BUTTON_SIZE, FLOOR_BUTTON_SIZE));
             Image image = button.GetComponent<Image>();
-            image.color = FLOOR_COLOR;
+            image.color = _floorColor;
             button.GetComponentInChildren<TextMeshProUGUI>().color = INK_COLOR;
             _floorImages.Add(image);
         }
@@ -165,29 +224,131 @@ public class UI_Opening : MonoBehaviour
         _caption.color = CAPTION_COLOR;
     }
 
+    private void InitElevatorPlate(Transform parent, Sprite panelSprite)
+    {
+        RectTransform root = UIFactory.CreateRect(parent, "ElevatorPanel");
+        UIFactory.Stretch(root);
+        _elevator = root.gameObject;
+
+        TextMeshProUGUI question = UIFactory.CreateText(root, "WhichFloorText", "Which floor?", 40f, TextAlignmentOptions.Center);
+        UIFactory.SetRect(question.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0f, 290f), new Vector2(600f, 60f));
+        question.rectTransform.pivot = new Vector2(0.5f, 0.5f);
+        UIFactory.SetDisplayFont(question);
+
+        float plateWidth = PLATE_HEIGHT * panelSprite.rect.width / panelSprite.rect.height;
+        Image plate = UIFactory.CreatePanel(root, "ButtonPlate", Color.white);
+        plate.sprite = panelSprite;
+        UIFactory.SetRect(plate.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0f, 20f), new Vector2(plateWidth, PLATE_HEIGHT));
+        plate.rectTransform.pivot = new Vector2(0.5f, 0.5f);
+
+        _floorColor = Color.white;
+        float buttonSize = plateWidth * PLATE_BUTTON_RATIO;
+        for (int floor = HotelConstants.FLOOR_COUNT; floor >= 1; floor--)
+        {
+            int captured = floor;
+            int slot = HotelConstants.FLOOR_COUNT - floor;
+            string label = floor == HotelConstants.FLOOR_COUNT ? F_LABEL : floor.ToString();
+            Button button = UIFactory.CreateButton(plate.transform, $"FloorButton{label}", label, 36f, () => ChooseFloor(captured), false);
+            SetThinRing(button);
+            RectTransform rect = (RectTransform)button.transform;
+            float y = -PLATE_SOCKET_TOP - slot * PLATE_SOCKET_STEP;
+            UIFactory.SetRect(rect, new Vector2(0.5f, 1f), Vector2.zero, new Vector2(buttonSize, buttonSize));
+            rect.anchorMin = new Vector2(0.5f, 1f + y);
+            rect.anchorMax = rect.anchorMin;
+            rect.pivot = new Vector2(0.5f, 0.5f);
+            _floorImages.Add(button.GetComponent<Image>());
+        }
+
+        _floorColor = FLOOR_FACE_COLOR;
+        _caption = UIFactory.CreateText(root, "FloorCaption", "", 26f, TextAlignmentOptions.Center);
+        UIFactory.SetRect(_caption.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0f, -270f), new Vector2(800f, 50f));
+        _caption.rectTransform.pivot = new Vector2(0.5f, 0.5f);
+        _caption.color = CAPTION_COLOR;
+    }
+
+    private static void SetThinRing(Button button)
+    {
+        Image face = button.GetComponent<Image>();
+        face.sprite = TempCircleSprite.Get();
+        face.color = Color.white;
+        face.type = Image.Type.Simple;
+        Image ring = UIFactory.CreatePanel(button.transform, "Ring", RING_GOLD_COLOR);
+        ring.sprite = TempRingSprite.Get();
+        ring.raycastTarget = false;
+        UIFactory.Stretch(ring.rectTransform);
+        ring.transform.SetAsFirstSibling();
+        TextMeshProUGUI label = button.GetComponentInChildren<TextMeshProUGUI>();
+        label.color = INK_COLOR;
+        label.margin = Vector4.zero;
+        UIFactory.SetDigitFont(label);
+    }
+
     private void InitNote(Transform parent, Sprite noteSprite)
     {
-        Image note = UIFactory.CreatePanel(parent, "GrandmaNote", Color.white);
-        note.sprite = noteSprite;
-        _note = note.rectTransform;
-        UIFactory.SetRect(_note, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(NOTE_WIDTH, NOTE_WIDTH * NOTE_ASPECT));
-        _note.pivot = new Vector2(0.5f, 0.5f);
-        Button noteButton = note.gameObject.AddComponent<Button>();
-        noteButton.transition = Selectable.Transition.None;
-        noteButton.onClick.AddListener(ClickNote);
+        _letters = UIFactory.CreateRect(parent, "GrandmaLetters");
+        UIFactory.SetRect(_letters, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(NOTE_WIDTH, NOTE_WIDTH * NOTE_ASPECT));
+        _letters.pivot = new Vector2(0.5f, 0.5f);
 
-        string text = $"{StoryLines.NOTE_REQUEST}\n\n{StoryLines.NOTE_BACKGROUND}\n\n<align=right>{StoryLines.NOTE_SIGNATURE}</align>";
-        TextMeshProUGUI body = UIFactory.CreateText(_note, "NoteText", text, 26f, TextAlignmentOptions.Center);
-        body.margin = new Vector4(150f, 175f, 80f, 45f);
-        body.enableAutoSizing = true;
-        body.fontSizeMin = 14f;
-        body.fontSizeMax = 26f;
-        body.fontStyle = FontStyles.Italic;
-        body.color = INK_COLOR;
+        string guide = BuildGuideBody();
+        RectTransform guidePage = CreateLetterPage("GrandmaGuide", noteSprite, guide, GUIDE_FONT_SIZE, GUIDE_MARGIN);
+        guidePage.anchoredPosition = GUIDE_OFFSET;
+        guidePage.localEulerAngles = new Vector3(0f, 0f, GUIDE_TILT);
+        TextMeshProUGUI guideBody = guidePage.GetChild(0).GetComponent<TextMeshProUGUI>();
+        guideBody.enableAutoSizing = false;
+        guideBody.alignment = TextAlignmentOptions.Top;
+        TextMeshProUGUI guideTitle = UIFactory.CreateText(guidePage, "GrandmaGuideTitle", $"<b>{StoryLines.GUIDE_TITLE}</b>", GUIDE_TITLE_SIZE, TextAlignmentOptions.Top);
+        guideTitle.margin = GUIDE_TITLE_MARGIN;
+        guideTitle.fontStyle = FontStyles.Italic;
+        guideTitle.color = INK_COLOR;
+
+        string letter = $"{StoryLines.NOTE_REQUEST}\n\n{StoryLines.NOTE_BACKGROUND}\n\n<align=right>{StoryLines.NOTE_SIGNATURE}</align>";
+        _note = CreateLetterPage("GrandmaNote", noteSprite, letter, 26f, NOTE_MARGIN);
+        _noteText = _note.GetChild(0).gameObject;
 
         _notePrompt = UIFactory.CreateText(parent, "NotePrompt", "Click the note to open the hotel", 22f, TextAlignmentOptions.Center);
         UIFactory.SetRect(_notePrompt.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, 30f), new Vector2(600f, 40f));
         _notePrompt.color = CAPTION_COLOR;
+    }
+
+    private static string BuildGuideBody()
+    {
+        string[] lines = StoryLines.GUIDE_BODY.Split('\n');
+        System.Text.StringBuilder builder = new System.Text.StringBuilder();
+        for (int i = 0; i < lines.Length; i++)
+        {
+            if (i < GUIDE_LINE_GAPS.Count)
+            {
+                builder.Append("<line-height=").Append((GUIDE_LINE_GAPS[i] / GUIDE_FONT_SIZE).ToString("F2", System.Globalization.CultureInfo.InvariantCulture)).Append("em>");
+            }
+
+            builder.Append(lines[i]);
+            if (i < lines.Length - 1)
+            {
+                builder.Append('\n');
+            }
+        }
+
+        return builder.ToString();
+    }
+
+    private RectTransform CreateLetterPage(string name, Sprite noteSprite, string text, float fontSize, Vector4 margin)
+    {
+        Image page = UIFactory.CreatePanel(_letters, name, Color.white);
+        page.sprite = noteSprite;
+        RectTransform rect = page.rectTransform;
+        UIFactory.Stretch(rect);
+        Button button = page.gameObject.AddComponent<Button>();
+        button.transition = Selectable.Transition.None;
+        button.onClick.AddListener(ClickNote);
+
+        TextMeshProUGUI body = UIFactory.CreateText(rect, $"{name}Text", text, fontSize, TextAlignmentOptions.Center);
+        body.margin = margin;
+        body.enableAutoSizing = true;
+        body.fontSizeMin = 12f;
+        body.fontSizeMax = fontSize;
+        body.fontStyle = FontStyles.Italic;
+        body.color = INK_COLOR;
+        return rect;
     }
 
     private void HandleState(EGameState state)
@@ -237,6 +398,14 @@ public class UI_Opening : MonoBehaviour
             }
             _number.rectTransform.localScale = Vector3.one;
             _numberTween?.Kill();
+            _sweepTween?.Kill();
+            _sweep.fillAmount = 0f;
+            _sweep.gameObject.SetActive(!isMissing);
+            if (!isMissing)
+            {
+                _sweepTween = _sweep.DOFillAmount(1f, COUNT_SECONDS).SetEase(Ease.Linear);
+            }
+
             if (isMissing)
             {
                 PlayIris();
@@ -256,7 +425,7 @@ public class UI_Opening : MonoBehaviour
         _caption.text = "";
         foreach (Image image in _floorImages)
         {
-            image.color = FLOOR_COLOR;
+            image.color = _floorColor;
         }
 
         _floorChoice = new UniTaskCompletionSource();
@@ -266,11 +435,18 @@ public class UI_Opening : MonoBehaviour
 
     private async UniTask PlayNoteAsync(CancellationToken token)
     {
-        ShowPart(_note.gameObject);
+        ShowPart(_letters.gameObject);
         _notePrompt.gameObject.SetActive(true);
-        _note.anchoredPosition = new Vector2(0f, NOTE_DROP_HEIGHT);
+        _notePrompt.text = "Click the letter to read on";
+        _isGuideShown = false;
+        _note.SetAsLastSibling();
+        _note.anchoredPosition = Vector2.zero;
+        _note.localEulerAngles = Vector3.zero;
+        _note.localScale = Vector3.one;
+        _noteText.SetActive(true);
+        _letters.anchoredPosition = new Vector2(0f, NOTE_DROP_HEIGHT);
         _noteTween?.Kill();
-        _noteTween = _note.DOAnchorPos(Vector2.zero, NOTE_DROP_SECONDS).SetEase(Ease.OutBack);
+        _noteTween = _letters.DOAnchorPos(Vector2.zero, NOTE_DROP_SECONDS).SetEase(Ease.OutBack);
         _noteClick = new UniTaskCompletionSource();
         await _noteClick.Task.AttachExternalCancellation(token);
     }
@@ -294,7 +470,7 @@ public class UI_Opening : MonoBehaviour
         _caption.text = "The lights flicker. The F door won't open.";
         AudioDirector.Instance.Play(ESound.Scared);
         _flickerTween?.Kill();
-        image.color = FLOOR_COLOR;
+        image.color = _floorColor;
         _flickerTween = image.DOColor(F_DARK_COLOR, FLICKER_SECONDS).SetLoops(FLICKER_LOOPS, LoopType.Yoyo).OnComplete(() => image.color = F_DARK_COLOR);
         _floorChoice.TrySetResult();
     }
@@ -321,7 +497,27 @@ public class UI_Opening : MonoBehaviour
     private void ClickNote()
     {
         AudioDirector.Instance.Play(ESound.UIClick);
+        if (!_isGuideShown)
+        {
+            _isGuideShown = true;
+            _notePrompt.text = "Click the guide to open the hotel";
+            _noteTween?.Kill();
+            _noteTween = DOTween.Sequence()
+                .Append(_note.DOAnchorPos(NOTE_SLIDE_POSITION, NOTE_FLIP_SECONDS).SetEase(Ease.OutQuad))
+                .Join(_note.DORotate(new Vector3(0f, 0f, NOTE_SLIDE_TILT), NOTE_FLIP_SECONDS))
+                .AppendCallback(SendNoteBehind)
+                .Append(_note.DOAnchorPos(NOTE_BACK_OFFSET, NOTE_FLIP_SECONDS).SetEase(Ease.InOutQuad))
+                .Join(_note.DORotate(new Vector3(0f, 0f, NOTE_BACK_TILT), NOTE_FLIP_SECONDS));
+            return;
+        }
+
         _noteClick?.TrySetResult();
+    }
+
+    private void SendNoteBehind()
+    {
+        _note.SetAsFirstSibling();
+        _noteText.SetActive(false);
     }
 
     private void Skip()
@@ -346,16 +542,8 @@ public class UI_Opening : MonoBehaviour
         _group.blocksRaycasts = true;
         _countdown.SetActive(part == _countdown);
         _elevator.SetActive(part == _elevator);
-        _note.gameObject.SetActive(part == _note.gameObject);
+        _letters.gameObject.SetActive(part == _letters.gameObject);
         _notePrompt.gameObject.SetActive(false);
-    }
-
-    private static void CreateLine(Transform parent, string name, Vector2 size)
-    {
-        Image line = UIFactory.CreatePanel(parent, name, LEADER_COLOR);
-        UIFactory.SetRect(line.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, size);
-        line.rectTransform.pivot = new Vector2(0.5f, 0.5f);
-        line.raycastTarget = false;
     }
 
     private void UnsubscribeFlow()

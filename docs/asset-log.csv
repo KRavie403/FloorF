@@ -38,3 +38,18 @@ S21,AudioClip_S21_DoorRattle.wav,VARCO Sound,기획서 S21 프롬프트,2026-11-
 S22,AudioClip_S22_DoorCreak.wav,VARCO Sound,기획서 S22 프롬프트,2026-11-09,효과음
 S23,AudioClip_S23_PhoneRing.wav,VARCO Sound,기획서 S23 프롬프트,2026-11-09,효과음
 S24,AudioClip_S24_Stamp.wav,VARCO Sound,기획서 S24 프롬프트,2026-11-09,효과음
+I08,Sprite_I08_TitleLogo.png,VARCO,기획서 I08 프롬프트,2026-11-09,타이틀 로고
+I09,Sprite_I09_BellPull.png,VARCO,기획서 I09 프롬프트,2026-11-09,설정 종 줄
+I10,Sprite_I10_ElevatorPanel.png,VARCO,기획서 I10 프롬프트,2026-11-09,오프닝 엘리베이터 버튼판
+I11,Sprite_I11_ElevatorButton.png,VARCO,기획서 I11 프롬프트,2026-11-09,엘리베이터·숫자 버튼
+I12,Sprite_I12_Button.png,VARCO,기획서 I12 프롬프트,2026-11-09,UI 버튼
+I13,Sprite_I13_Panel.png,VARCO,기획서 I13 프롬프트,2026-11-09,HUD·설정 패널
+I14,Sprite_I14_IconResume.png,VARCO,기획서 I14 프롬프트,2026-11-09,설정 계속하기 아이콘
+I15,Sprite_I15_IconTitle.png,VARCO,기획서 I15 프롬프트,2026-11-09,설정 타이틀 아이콘
+I16,Sprite_I16_Banner.png,VARCO,기획서 I16 프롬프트,2026-11-09,첫 밤 안내 띠
+B01,AudioClip_B01_Day.mp3,VARCO Sound,기획서 B01 프롬프트,2026-11-09,낮 배경음
+B02,AudioClip_B02_Night.mp3,VARCO Sound,기획서 B02 프롬프트,2026-11-09,밤 배경음
+B03,AudioClip_B03_Ending.mp3,VARCO Sound,기획서 B03 프롬프트,2026-11-09,엔딩 배경음
+A01,AudioClip_A01_DayAmbience.wav,VARCO Sound,기획서 A01 프롬프트,2026-11-09,낮 환경음
+A02,AudioClip_A02_NightAmbience.wav,VARCO Sound,기획서 A02 프롬프트,2026-11-09,밤 환경음
+M42,Model_M42_Pillar.fbx,VARCO,기획서 M42 프롬프트,2026-11-09,호텔 양옆 기둥

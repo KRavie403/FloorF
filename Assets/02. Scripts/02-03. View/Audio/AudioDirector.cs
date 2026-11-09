@@ -15,6 +15,8 @@ public class AudioDirector : MonoBehaviourSingleton<AudioDirector>
     private const float DETUNE_MID = -0.5f;
     private const float DETUNE_HIGH = -0.2f;
     private const float MUSIC_FADE_SECONDS = 1f;
+    private const string EFFECT_KEY = "FloorF.EffectVolume";
+    private const string MUSIC_KEY = "FloorF.MusicVolume";
     private const float CHECK_IN_VOLUME = 0.45f;
     private const float CHECK_IN_DING_VOLUME = 0.25f;
     private const float LUCKY_VOLUME = 0.55f;
@@ -42,16 +44,35 @@ public class AudioDirector : MonoBehaviourSingleton<AudioDirector>
     [SerializeField]
     private float _musicVolume = 0.45f;
 
+    [Header("Project - Ambience")]
+    [SerializeField]
+    private AudioClip _dayAmbience;
+
+    [SerializeField]
+    private AudioClip _nightAmbience;
+
+    [SerializeField]
+    private float _ambienceVolume = 0.3f;
+
     private readonly List<AudioSource> _voices = new List<AudioSource>();
     private AudioSource _loop;
     private AudioSource _music;
+    private AudioSource _ambience;
+    private float _effectSetting = 1f;
+    private float _musicSetting = 1f;
     private Tween _musicTween;
+    private Tween _ambienceTween;
     private int _nextVoice;
     private int _revealCount;
+
+    public float EffectSetting => _effectSetting;
+    public float MusicSetting => _musicSetting;
 
     protected override void Awake()
     {
         base.Awake();
+        _effectSetting = PlayerPrefs.GetFloat(EFFECT_KEY, 1f);
+        _musicSetting = PlayerPrefs.GetFloat(MUSIC_KEY, 1f);
         for (int i = 0; i < VOICE_COUNT; i++)
         {
             _voices.Add(CreateSource(false));
@@ -59,6 +80,7 @@ public class AudioDirector : MonoBehaviourSingleton<AudioDirector>
 
         _loop = CreateSource(true);
         _music = CreateSource(true);
+        _ambience = CreateSource(true);
     }
 
     private void OnEnable()
@@ -73,6 +95,7 @@ public class AudioDirector : MonoBehaviourSingleton<AudioDirector>
     private void OnDisable()
     {
         _musicTween?.Kill();
+        _ambienceTween?.Kill();
         if (GameFlow.HasInstance)
         {
             UnsubscribeFlow();
@@ -97,8 +120,25 @@ public class AudioDirector : MonoBehaviourSingleton<AudioDirector>
         voice.Stop();
         voice.clip = _clips[index];
         voice.pitch = pitch;
-        voice.volume = _effectVolume * volume;
+        voice.volume = _effectVolume * _effectSetting * volume;
         voice.Play();
+    }
+
+    public void SetEffectSetting(float setting)
+    {
+        _effectSetting = Mathf.Clamp01(setting);
+        PlayerPrefs.SetFloat(EFFECT_KEY, _effectSetting);
+        _loop.volume = _effectVolume * _effectSetting;
+    }
+
+    public void SetMusicSetting(float setting)
+    {
+        _musicSetting = Mathf.Clamp01(setting);
+        PlayerPrefs.SetFloat(MUSIC_KEY, _musicSetting);
+        _musicTween?.Kill();
+        _ambienceTween?.Kill();
+        _music.volume = _musicVolume * _musicSetting;
+        _ambience.volume = _ambienceVolume * _musicSetting;
     }
 
     public void PlayDigit(int digit, int belief)
@@ -124,7 +164,7 @@ public class AudioDirector : MonoBehaviourSingleton<AudioDirector>
         }
 
         _loop.clip = _clips[index];
-        _loop.volume = _effectVolume;
+        _loop.volume = _effectVolume * _effectSetting;
         _loop.Play();
     }
 
@@ -165,6 +205,7 @@ public class AudioDirector : MonoBehaviourSingleton<AudioDirector>
     private void PlayState(EGameState state)
     {
         SetMusic(GetMusic(state));
+        SetAmbience(GetAmbience(state));
         switch (state)
         {
             case EGameState.NightReveal:
@@ -186,6 +227,7 @@ public class AudioDirector : MonoBehaviourSingleton<AudioDirector>
     {
         switch (state)
         {
+            case EGameState.Title:
             case EGameState.Planning:
                 return _dayMusic;
             case EGameState.NightReveal:
@@ -198,26 +240,69 @@ public class AudioDirector : MonoBehaviourSingleton<AudioDirector>
         }
     }
 
+    private AudioClip GetAmbience(EGameState state)
+    {
+        switch (state)
+        {
+            case EGameState.Title:
+            case EGameState.Planning:
+                return _dayAmbience;
+            case EGameState.NightReveal:
+            case EGameState.NightResult:
+                return _nightAmbience;
+            default:
+                return null;
+        }
+    }
+
     private void SetMusic(AudioClip clip)
     {
-        if (_music.clip == clip && (_music.isPlaying || clip == null))
+        if (IsSameClip(_music, clip))
         {
             return;
         }
 
         _musicTween?.Kill();
-        _musicTween = _music.DOFade(0f, MUSIC_FADE_SECONDS).OnComplete(() =>
+        _musicTween = Crossfade(_music, clip, _musicVolume * _musicSetting);
+    }
+
+    private void SetAmbience(AudioClip clip)
+    {
+        if (IsSameClip(_ambience, clip))
         {
-            _music.clip = clip;
+            return;
+        }
+
+        _ambienceTween?.Kill();
+        _ambienceTween = Crossfade(_ambience, clip, _ambienceVolume * _musicSetting);
+    }
+
+    private static bool IsSameClip(AudioSource source, AudioClip clip)
+    {
+        return source.clip == clip && (source.isPlaying || clip == null);
+    }
+
+    private static Tween Crossfade(AudioSource source, AudioClip clip, float volume)
+    {
+        Sequence sequence = DOTween.Sequence();
+        sequence.Append(source.DOFade(0f, MUSIC_FADE_SECONDS));
+        sequence.AppendCallback(() =>
+        {
+            source.clip = clip;
             if (clip == null)
             {
-                _music.Stop();
+                source.Stop();
                 return;
             }
 
-            _music.Play();
-            _musicTween = _music.DOFade(_musicVolume, MUSIC_FADE_SECONDS);
+            source.Play();
         });
+        if (clip != null)
+        {
+            sequence.Append(source.DOFade(volume, MUSIC_FADE_SECONDS));
+        }
+
+        return sequence;
     }
 
     private static float GetFourDetune(int belief)

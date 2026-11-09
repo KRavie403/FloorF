@@ -60,12 +60,12 @@ Nov 6, 2026 · @jump
 | 0\~6초 | 검은 화면에 옛날 영화 카운트다운 `5, 3, 2, 1`. 4의 자리는 숫자 대신 테두리 없는 원이 잠깐 나타나 네잎클로버 화분(M30)의 잎 일부를 아주 가까이 보여준 뒤 사라짐. 무엇인지 알아보기 어렵게 하고, 소리는 끊김 | 지켜봄 |
 | 6\~12초 | 엘리베이터 버튼판만 보임. "Which floor?" | 1, 2, 3, F 중 선택 |
 | 12\~22초 | 1, 2, 3은 평범한 층이 열림. F는 조명이 깜빡이고 문이 열리지 않음 | 직접 눌러봄 |
-| 22\~30초 | 할머니의 쪽지와 열쇠가 떨어지고 배경 문장이 나옴 | 쪽지 클릭 |
+| 22\~30초 | 할머니의 편지 두 장이 겹쳐 떨어짐. 첫 장은 부탁과 배경 문장, 클릭하면 첫 장이 뒤로 넘겨져 지침서 아래로 들어가고, 둘째 장 지침서가 나옴 | 편지와 지침서 클릭 |
 | 이후 | 카메라가 뒤로 빠지며 호텔 전체가 나타나고 1일차 시작 | 바로 플레이 |
 
 할머니의 쪽지에는 "일주일만 호텔을 맡아 달라"는 부탁을 넣습니다. 밤이 7개라는 것을 화면의 진행 숫자 대신 이야기로 알려줍니다.
 
-엔딩은 같은 카운트다운을 `5, 4, 3, 2, 1`로 다시 보여줍니다. 이번에는 4에서 오프닝과 같은 원이 열린 뒤 화면 전체로 넓어지며 네잎클로버 화분 전체가 드러나고, 4가 온전한 화음으로 울립니다. 그 뒤 F 버튼이 4로 바뀝니다. 오프닝의 원은 이 장면의 떡밥입니다. 표현은 "세상에서 4가 사라졌다"가 아니라 "이 호텔이 4를 피한다"로 유지합니다. 104호처럼 4가 든 방은 그대로 있기 때문입니다.
+엔딩은 7일차 결과 뒤 호텔이 어두워지고, 1층부터 F층까지 층마다 방 불이 켜지며 손님들이 문 앞에서 환호하는 장면으로 시작합니다. F층에서는 리본 장식(M34)이 걸리고 잠시 머뭅니다. 카메라가 엘리베이터 F 버튼으로 다가가고, F판이 떨어지며 버튼이 금색 4로 바뀐 뒤 호텔 전체로 물러납니다. 이어서 다음 날 아침 책상 위 신문 컷신이 나옵니다. 책상에는 호출 벨(M16), 복주머니(M32), 열쇠(M18), 드라이버(M17)가 놓여 있고, 카메라가 신문으로 다가가 "Floor 4 opens at last" 헤드라인을 보여줍니다. 마지막으로 같은 카운트다운을 `5, 4, 3, 2, 1`로 다시 보여주고, 4에서 오프닝과 같은 원이 열린 뒤 화면 전체로 넓어지며 네잎클로버 화분 전체가 드러나고 4가 온전한 화음으로 울립니다. 엔딩 대사와 기록이 검은 화면에 나온 뒤 크레딧이 서서히 나타납니다. 오프닝의 원은 이 장면의 떡밥입니다. 표현은 "세상에서 4가 사라졌다"가 아니라 "이 호텔이 4를 피한다"로 유지합니다. 104호처럼 4가 든 방은 그대로 있기 때문입니다.
 
 ### 한 밤의 흐름
 
@@ -108,6 +108,7 @@ F층 복도에는 처음부터 작은 네잎클로버가 놓여 있습니다. �
 - 번호판은 세 칸입니다. 첫 칸은 층, 둘째와 셋째 칸은 문 번호입니다.
 - 1\~3층 초기 번호판은 101\~104, 201\~204, 301\~304입니다.
 - 4층 초기 번호판은 F01\~F04입니다. 7일차에는 401\~404로 시작합니다.
+- 같은 층에서는 왼쪽 방의 문 번호(둘째와 셋째 칸)가 오른쪽 방보다 항상 작아야 합니다. 이 순서를 깨는 교체는 할 수 없습니다. 첫 칸(층)은 이 규칙과 상관없습니다.
 - 번호판은 매일 밤 초기값으로 돌아갑니다. 손님이 떠나면 들키지 않게 되돌린다는 설정입니다.
 
 ### 손님 점수
@@ -258,17 +259,22 @@ Jackpot을 받은 손님은 감사의 뜻으로 행운의 드라이버를 하나
 | --- | --- |
 | 오프닝 쪽지 | "Please look after my hotel for one week. Just seven nights." |
 | 오프닝 | "In parts of Asia, 4 sounds like the word for death. So this building has no fourth floor. Only F." |
+| 지침서 제목 | "A few hotel secrets" |
+| 지침서 | "Love and fear live in numbers." / "A plate is only a plate." / "Numbers climb the hall." / "Mind the lit rooms." / "Be kind to F." (규칙을 직접 설명하지 않고 힌트만 줌) |
+| F층 목표 표기 | "Good nights on F" (F층의 Lucky와 Jackpot 손님 수. 할머니의 소원으로 연결) |
 | 1일차 힌트 | "Guests don't read rooms. They read numbers." 보조 문장: "Drag the guest card onto a room." |
 | 번호판 힌트 | "Same room. New number." 보조 문장: "Click a digit on an empty room's plate to change it." 맞는 빈 방이 없을 때 나옴 |
 | 1일차 불빛 | "Guests sleep with one eye open. Work in the dark." 보조 문장: "Lit rooms are awake. Change plates only when the light is out." |
 | 1일차 마감 | "Everyone is in. Close for the night when the stars look right." |
-| 4일차 시작 | "We are out of rooms. Grandma's key opens F." |
+| 4일차 시작 | "We are out of rooms. Grandma's key opens F. If one guest sleeps well up there, people will start talking." |
 | 5일차 시작 | "Word got around. Tonight they peek more often." |
 | 6일차 시작 | "Someone asked for F. By name." |
 | 7일차 시작 | "Tonight we take the F down." |
 | 영업 정지 다음 신문 | "Hotel closed after complaints. Reopens tonight." |
 | 실패 | "Bad night. The numbers go back at dawn. Try again." |
 | 엔딩 | "No number is unlucky. Only unloved." |
+| 엔딩 신문 헤드라인 | "Floor 4 opens at last" / "The hotel that hid a number now has a fourth floor." |
+| 타이틀 | "Floor F" / "A grand hotel with no fourth floor." / 시작 버튼 "Open the hotel" |
 
 ## 5. UI/UX와 카메라
 
@@ -321,7 +327,7 @@ Jackpot을 받은 손님은 감사의 뜻으로 행운의 드라이버를 하나
 
 ### 화면 흐름
 
-타이틀, 오프닝, 밤 플레이, 밤 결과, 엔딩, 크레딧 순서입니다. 모든 화면이 한 씨에서 이어지므로 로딩이 없습니다. 타이틀에는 음량 슬라이더를 두고, 크레딧에는 상표 고지문을 넣습니다.
+타이틀, 오프닝, 밤 플레이, 밤 결과, 엔딩, 크레딧 순서입니다. 모든 화면이 한 씬에서 이어지므로 로딩이 없습니다. 화면 맨 오른쪽 위, 목표 표시 오른쪽에 매달린 종 줄을 당기면 딸랑 소리와 함께 설정창이 열립니다. 종 줄은 오프닝과 엔딩 동안 숨깁니다. 설정창은 게임을 멈추고 전체, 음악, 효과음 음량과 밤 다시 하기, 타이틀로 가기를 제공합니다. 방 결과에는 Lucky, Scared 같은 글자를 쓰지 않고 별, 불빛 색, 손님 동작으로만 보여줍니다. 7일차 결과창은 버튼 없이 3초 뒤 엔딩으로 넘어가고, 크레딧의 Play again은 타이틀로 돌아갑니다.
 
 ## 6. 아트 디렉션과 VARCO 3D 에셋
 
@@ -414,6 +420,20 @@ P0는 없으면 게임을 출시할 수 없는 에셋입니다. P2는 일정이 
 
 M01의 리깅과 Humanoid 설정은 성공했습니다. 다른 모델의 자동 리깅이 실패하면 2D 카툰 손님으로 대체하고, 표정 이미지 3종과 DOTween 동작을 씁니다. Mixamo를 쓰면 이용 조건을 확인하고 크레딧에 넣습니다.
 
+### 글꼴
+
+글꼴은 Google Fonts의 SIL Open Font License 글꼴을 씁니다. 상업 사용과 게임 포함이 허용되고, 크레딧에 이름과 라이선스를 적습니다.
+
+| 용도 | 글꼴 | 이유 |
+| --- | --- | --- |
+| 제목, 신문 헤드라인, 엔딩 | Limelight | 1920년대 아르데코 호텔 간판 느낌 |
+| 번호판 숫자 | Oswald (Bold) | 좁고 굵어 세 자리 숫자가 작은 화면에서도 잘 읽힘 |
+| 손님 카드, 안내, 설정 | Lora | 손글씨에 가까운 세리프로 편지와 신문 분위기에 맞음 |
+
+Lora를 TMP 기본 글꼴로 지정하고(굵게는 Lora Bold), Limelight와 Oswald는 필요한 글자에만 지정합니다. 글꼴 에셋은 동적 SDF로 만들어 ASCII를 미리 넣었습니다.
+
+2D UI 이미지는 버튼(I12)과 패널(I13)을 9분할로 늘려 씁니다. 버튼은 높이에 맞춰 테두리 크기를 자동으로 맞춥니다. 작은 숫자 버튼과 엘리베이터 버튼은 I11, 설정창 아이콘은 I14·I15, 첫 밤 안내 띠는 I16, 설정 종 줄은 I09입니다.
+
 ### 렌더링
 
 카툰 느낌은 VARCO 모델 텍스처에 그려진 음영으로 냅니다. 별도의 툰 셰이더와 외곽선은 쓰지 않고 URP 기본 Lit 재질만 사용합니다. Toon Pro를 시험했으나 손님과 소품이 화면에서 작게 보여 차이가 거의 없었고, 내장 그래픽 성능과 관리 부담을 고려해 쓰지 않기로 했습니다.
@@ -437,7 +457,7 @@ M01의 리깅과 Humanoid 설정은 성공했습니다. 다른 모델의 자동 
 | M33 | 호텔 간판 틀 | Model\_M33\_HotelSign.fbx | blank grand hotel sign board with gold frame, empty surface | 지붕 위, 글자는 Unity 텍스트 | P1 |
 | M34 | 리본과 꽃 장식 | Model\_M34\_Garland.fbx | small ribbon and flower garland | 엔딩의 4층 복도 | P1 |
 
-F층은 믿음에 따라 소품을 바꿉니다. 0\~2는 M27과 M28, 3\~5는 M27 제거와 복도 조명, 6 이상은 M29와 M19, 엔딩은 M34를 표시합니다.
+방 안에는 침대(M07, M23), 협탁(M08), 스탠드(M09), 안락의자(M10), 액자(M26)를 방마다 조합을 바꿔 둡니다. 닫힌 방은 먼지 덮개(M28)를 씌운 침대만 보입니다. F층은 믿음 6 이상이면 화분(M19)을 두고, 엔딩에는 리본 장식(M34)을 겁니다. 판자 댄 문(M27)과 카펫(M29)은 아직 쓰지 않습니다. 엘리베이터 각 층에는 엘리베이터 문(M13)을 달고 층 버튼은 문 위에 둡니다. 지붕은 방 칸마다 지붕 모델(M20)을 하나씩 이어 올립니다. 호텔 간판(M33)과 말굽(M31)은 쓰지 않습니다.
 
 ### 밤 배경 에셋
 
@@ -451,6 +471,7 @@ F층은 믿음에 따라 소품을 바꿉니다. 0\~2는 M27과 M28, 3\~5는 M27
 | M39 | 돌 난간 | Model\_M39\_Balustrade.fbx | short stone garden balustrade fence section, cream stone balusters between a flat top rail and base, two square end posts with ball caps | 호텔 앞 보도 바깥선, 이어 붙여 사용 | P1 |
 | M40 | 돌 화분 | Model\_M40\_StoneUrn.fbx | classic cream stone garden urn planter on a short pedestal, filled with a round trimmed dark green shrub | 정문 쪽 난간 끝 장식 | P2 |
 | M41 | 공원 벤치 | Model\_M41\_Bench.fbx | small park bench with dark green wooden slats and black curled cast-iron legs and armrests | 나무 아래 장식 | P2 |
+| M42 | 정면 기둥 | Model\_M42\_Pillar.fbx | tall slender cream stone hotel column with a gold corinthian capital and a square gold base, smooth fluted shaft, full column visible, no ground | 호텔 양 끝, 층마다 하나씩 4단으로 쌓음 | P1 |
 
 배경 모델은 삼각형 5천 개 이하로 줄여서 내보냅니다. 지면이나 받침판은 넣지 않습니다. Unity에서 높이를 맞추므로 크기는 상관없습니다.
 
@@ -465,6 +486,19 @@ F층은 믿음에 따라 소품을 바꿉니다. 0\~2는 M27과 M28, 3\~5는 M27
 | I05 | 별 아이콘 | Sprite\_I05\_Star.png | 2D 아이콘 | 1:1 → 128×128 | High quality 2D cartoon game icon of a plump golden star with soft rounded points, warm yellow to orange gradient, bold dark brown outline, small white glossy highlight, tiny sparkle, centered, isolated on a plain solid dark navy background, no text | P0 |
 | I06 | 할머니의 쪽지 | Sprite\_I06\_Note.png | 2D 손그림 | 16:9 → 512×256 | Detailed hand-drawn 2D cartoon illustration of an old folded letter from a grandmother, landscape orientation, warm cream paper with sepia aged edges, soft fold creases, a small pressed four-leaf clover tucked in one corner, empty lined writing area, ink outlines with varied line weight, soft painterly shading, isolated on a plain solid dark navy background, the whole note fully visible with margin around it, no readable text, no letters, no numbers, no logo | P2 |
 | I07 | 타이틀 배경 | Sprite\_I07\_Title.png | 선택. 권장은 그림 없이 게임 속 3D 호텔 사용 | 16:9 → 1280×720 | 만들 경우: High quality stylized cartoon 3D render of a grand four-story luxury hotel at dusk, cream walls, walnut brown trim, red pitched roof with gold trim, warm glowing windows on the first three floors, fourth floor windows dark and dusty, deep navy evening sky fading to warm orange at the horizon, soft cinematic rim light, chunky exaggerated rounded shapes, bold clean colors, matte finish, hotel on the right two thirds, empty sky on the upper left for a title, no people, no text, no numbers, no logo | P1 |
+| I08 | 타이틀 로고 | Sprite\_I08\_TitleLogo.png | 2D 타이포그래피 | 16:9 → 1024×576 | Elegant vintage grand hotel logo lettering that reads "Floor F", hand-lettered gold serif letters with a soft warm glow, art deco ornaments and thin brass flourishes, a small four-leaf clover tucked into the letter F, subtle dark brown outline, centered, isolated on a plain solid dark navy background, the whole logo fully visible with margin, no other text | P0 |
+| I09 | 설정용 종 줄 | Sprite\_I09\_BellPull.png | 2D 아이콘 | 9:16 → 256×455 | High quality 2D cartoon game UI icon of an old grand hotel servant bell pull, a long thick red velvet rope hanging straight down from a small brass ceiling bracket, ending in a gold tassel and a small polished brass bell, soft shading, bold dark brown outline, front view, centered, isolated on a plain solid dark navy background, the whole object fully visible with margin, no text | P1 |
+| I10 | 엘리베이터 버튼판 | Sprite\_I10\_ElevatorPanel.png | 2D UI | 9:16 → 256×455 | High quality 2D cartoon game UI element, playful luxurious grand hotel style, polished brass and warm cream paper, soft shading, bold dark brown outline, front view, centered, isolated on a plain solid dark navy background, the whole element fully visible with margin, no text, no letters, no numbers, tall art deco elevator button plate, brass frame with engraved corners, four empty round sockets stacked vertically | P1 |
+| I11 | 엘리베이터 버튼 | Sprite\_I11\_ElevatorButton.png | 2D UI | 1:1 → 128×128 | High quality 2D cartoon game UI element, playful luxurious grand hotel style, polished brass and warm cream paper, soft shading, bold dark brown outline, front view, centered, isolated on a plain solid dark navy background, the whole element fully visible with margin, no text, no letters, no numbers, single round polished brass elevator call button with a cream glass center, blank face | P1 |
+| I12 | UI 버튼 | Sprite\_I12\_Button.png | 2D UI | 16:9 → 512×288 | High quality 2D cartoon game UI element, playful luxurious grand hotel style, polished brass and warm cream paper, soft shading, bold dark brown outline, front view, centered, isolated on a plain solid dark navy background, the whole element fully visible with margin, no text, no letters, no numbers, wide rounded brass plaque button with a dark walnut center panel, empty surface | P1 |
+| I13 | HUD 패널 | Sprite\_I13\_Panel.png | 2D UI | 4:3 → 512×384 | High quality 2D cartoon game UI element, playful luxurious grand hotel style, polished brass and warm cream paper, soft shading, bold dark brown outline, front view, centered, isolated on a plain solid dark navy background, the whole element fully visible with margin, no text, no letters, no numbers, dark walnut wood panel with a thin brass frame and small corner screws, empty surface | P1 |
+| I14 | 계속하기 아이콘 | Sprite\_I14\_IconResume.png | 2D 아이콘 | 1:1 → 128×128 | High quality 2D cartoon game UI element, playful luxurious grand hotel style, polished brass and warm cream paper, soft shading, bold dark brown outline, front view, centered, isolated on a plain solid dark navy background, the whole element fully visible with margin, no text, no letters, no numbers, round brass button with a cream play triangle symbol | P1 |
+| I15 | 타이틀로 아이콘 | Sprite\_I15\_IconTitle.png | 2D 아이콘 | 1:1 → 128×128 | High quality 2D cartoon game UI element, playful luxurious grand hotel style, polished brass and warm cream paper, soft shading, bold dark brown outline, front view, centered, isolated on a plain solid dark navy background, the whole element fully visible with margin, no text, no letters, no numbers, round brass button with a small cream hotel building symbol | P1 |
+| I16 | 안내 띠 | Sprite\_I16\_Banner.png | 2D UI | 16:9 → 1024×256 | High quality 2D cartoon game UI element, playful luxurious grand hotel style, polished brass and warm cream paper, soft shading, bold dark brown outline, front view, centered, isolated on a plain solid dark navy background, the whole element fully visible with margin, no text, no letters, no numbers, long cream paper ribbon banner with folded ends and a thin brass edge, empty center | P2 |
+| I17 | 건너뛰기 아이콘 | Sprite\_I17\_IconSkip.png | 2D 아이콘 | 1:1 → 128×128 | High quality 2D cartoon game UI element, playful luxurious grand hotel style, polished brass and warm cream paper, soft shading, bold dark brown outline, front view, centered, isolated on a plain solid dark navy background, the whole element fully visible with margin, no text, no letters, no numbers, round brass button with a cream double arrow fast forward symbol pointing right | P2 |
+| I18 | 시작 버튼 열쇠패 | Sprite\_I18\_KeyTag.png | 2D UI | 16:9 → 512×288 | High quality 2D cartoon game UI element, playful luxurious grand hotel style, polished brass and warm cream paper, soft shading, bold dark brown outline, front view, centered, isolated on a plain solid dark navy background, the whole element fully visible with margin, no text, no letters, no numbers, antique hotel room key with a large oval brass key tag attached by a short chain, the tag lying horizontal with an empty cream enamel center, the key hanging slightly to the left | P2 |
+| I19 | 프런트 데스크 띠 | Sprite\_I19\_DeskCounter.png | 2D UI | 4:1 → 1024×256 | High quality 2D cartoon game UI element, playful luxurious grand hotel style, polished brass and warm cream paper, soft shading, bold dark brown outline, front view, centered, isolated on a plain solid dark navy background, the whole element fully visible with margin, no text, no letters, no numbers, long polished walnut hotel reception counter top seen from the front, thin brass trim along the top edge and small brass corner caps, empty surface, seamless horizontal middle | P2 |
+| I20 | 숫자 고르기 나무판 | Sprite\_I20\_Board.png | 2D UI | 4:3 → 512×384 | High quality 2D cartoon game UI element, playful luxurious grand hotel style, polished brass, soft shading, bold dark brown outline, front view, centered, isolated on a plain solid dark navy background, the whole element fully visible with margin, no text, no letters, no numbers, same style as the walnut panel with a thin brass frame and four small corner screws, but the inside is one clean smooth dark walnut wood board with soft grain, no paper, no ornaments, empty surface | P1 |
 
 ### 제작 규격
 
@@ -531,17 +565,21 @@ F층은 믿음에 따라 소품을 바꿉니다. 0\~2는 M27과 M28, 3\~5는 M27
 
 S13에는 동전 소리를 넣지 않습니다. 도박처럼 들리는 표현을 피하기 위해서입니다.
 
+오프닝 카운트다운은 십자선 대신 클로버 원보다 조금 큰 회색 원 테두리를 쓰고, 숫자마다 원 안을 시계 방향으로 채우는 회색 부채꼴이 1초 동안 돕니다. 4에서는 부채꼴과 숫자를 숨기고 원 안에 네잎클로버가 보입니다. 엔딩 카운트다운도 같은 원을 씁니다.
+
 오프닝 카운트다운은 S01 종소리의 숫자 음계를 그대로 씁니다. 4의 자리는 소리를 끊고, 엔딩에서는 4의 음을 넣어 화음으로 마무리합니다. 영사기 잡음은 S20으로 추가했습니다.
 
 ### 음악과 환경음
 
 | ID | 용도 | 파일명 | 프롬프트 | 길이 | 우선순위 |
 | --- | --- | --- | --- | --- | --- |
-| B01 | 낮 배정 BGM | AudioClip\_B01\_Day.wav | gentle music box and soft upright piano, elegant grand hotel lobby, slow waltz, seamless loop, instrumental | 60\~90초 | P0 |
-| B02 | 밤 결과 BGM | AudioClip\_B02\_Night.wav | quiet music box with soft strings, sleepy, mysterious, slow, instrumental | 30\~45초 | P1 |
-| B03 | 엔딩 BGM | AudioClip\_B03\_Ending.wav | same music box melody, warm full harmony, hopeful, instrumental | 45\~60초 | P1 |
+| B01 | 낮 배정 BGM | AudioClip\_B01\_Day.mp3 | gentle music box and soft upright piano, elegant grand hotel lobby, slow waltz, seamless loop, instrumental | 60\~90초 | P0 |
+| B02 | 밤 결과 BGM | AudioClip\_B02\_Night.mp3 | quiet music box with soft strings, sleepy, mysterious, slow, instrumental | 30\~45초 | P1 |
+| B03 | 엔딩 BGM | AudioClip\_B03\_Ending.mp3 | same music box melody, warm full harmony, hopeful, instrumental | 45\~60초 | P1 |
 | A01 | 낮 환경음 | AudioClip\_A01\_DayAmbience.wav | quiet grand hotel lobby room tone, distant clock ticking, no voices | 30초 루프 | P2 |
 | A02 | 밤 환경음 | AudioClip\_A02\_NightAmbience.wav | soft night crickets outside a window, quiet building creaks | 30초 루프 | P2 |
+
+배경음은 mp3로 받아도 됩니다. Unity가 Web 빌드에서 Vorbis로 다시 압축하므로 wav로 바꿀 필요가 없습니다. 환경음(A01, A02)은 배경음 아래에 깔리며 설정창의 Music 음량을 따릅니다. 타이틀과 배정 중에는 B01과 A01, 밤 공개와 결과에는 B02와 A02, 엔딩에는 B03만 재생합니다.
 
 B03은 B01과 같은 선율로 들려야 엔딩이 살아납니다. 생성 시 B01을 참조 입력으로 쓸 수 있는지 확인하고, 안 되면 B01에 저음과 리버브를 더해 대체합니다.
 
@@ -793,7 +831,7 @@ Title, Opening, Planning, NightReveal, NightResult, Ending, Credits의 7개 상�
 - [ ] 모든 외부 에셋과 폰트의 출처가 있습니다.
 - [ ] 팀원 이름이 있습니다.
 - [ ] 생성형 AI 공개문이 있습니다.
-- [ ] 상표 고지문이 게임 크레딧과 페이지 하단에 있습니다.
+- [ ] 상표 고지문이 제출 페이지 하단에 있습니다. (공식 규칙상 필수는 아니고, AI 공개와 외부 에셋 출처는 규칙 7장에 따라 제출 페이지에 둡니다. 게임 안 크레딧은 제목, 제작자 RimCore, 감사 문구만 둡니다.)
 
 ### 생성형 AI 공개문 초안
 

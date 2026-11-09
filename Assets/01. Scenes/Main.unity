@@ -487,6 +487,13 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 5ac635309f1353143af3c81fd5a7c1cf, type: 3}
   - {fileID: 8300000, guid: d12f2b1171983034a9a1334a3fdea0b9, type: 3}
   _effectVolume: 0.8
+  _dayMusic: {fileID: 8300000, guid: b2e4556b1d993fd4f9019f4cdd384fdd, type: 3}
+  _nightMusic: {fileID: 8300000, guid: 381cc45fecbe6e7428f6983990ba089b, type: 3}
+  _endingMusic: {fileID: 8300000, guid: 09064ac8c0192a6489bdd2f71ca50943, type: 3}
+  _musicVolume: 0.45
+  _dayAmbience: {fileID: 8300000, guid: 903408c45f0b9b541ad972f2c7bf532d, type: 3}
+  _nightAmbience: {fileID: 8300000, guid: ec6f92d292098f74f9b4299370cf77ec, type: 3}
+  _ambienceVolume: 0.3
 --- !u!4 &1122470570
 Transform:
   m_ObjectHideFlags: 0
@@ -538,7 +545,26 @@ MonoBehaviour:
   _skepticSprite: {fileID: 21300000, guid: ac15c8edebc1930458cfca69a6410445, type: 3}
   _newspaperSprite: {fileID: 21300000, guid: 23895a7069215bb43b8428c3f593767b, type: 3}
   _noteSprite: {fileID: 21300000, guid: 209c855916b572b4bbdf38c54212c3e6, type: 3}
+  _titleSprite: {fileID: 21300000, guid: 3c615ae0e8fc0c447974a865f021c0c6, type: 3}
+  _bellPullSprite: {fileID: 21300000, guid: 85756c70e395db8488c306beaf8bf79c, type: 3}
+  _resumeIcon: {fileID: 21300000, guid: 651fd18b6c471d143bce37c7b82ee1a9, type: 3}
+  _titleIcon: {fileID: 21300000, guid: 38b9a0033b5121a468424359053d78ba, type: 3}
+  _logoSprite: {fileID: 21300000, guid: a5588adc4c62c0a4ab3d2d65236b76c0, type: 3}
+  _buttonSprite: {fileID: 21300000, guid: ed6ba8783ebbb30488c47430c19932ce, type: 3}
+  _panelSprite: {fileID: 21300000, guid: e643060a64d16884086bf35fedc6fc0e, type: 3}
+  _roundButtonSprite: {fileID: 21300000, guid: 850199c10212a0f469a59895f3400137, type: 3}
+  _elevatorPanelSprite: {fileID: 21300000, guid: 4edeceb72a673b94eae96873932d1ccb, type: 3}
+  _bannerSprite: {fileID: 21300000, guid: 7ca99b70259228a46b3121d2a5678f71, type: 3}
+  _skipIcon: {fileID: 0}
+  _boardSprite: {fileID: 0}
+  _displayFont: {fileID: 11400000, guid: 88c40124b3ed04248a2303f557ec6b97, type: 2}
+  _digitFont: {fileID: 11400000, guid: a16a27f5f7d62324695361b1de31e527, type: 2}
   _cloverModel: {fileID: 919132149155446097, guid: 938c254e245f1934593ad3349de576e0, type: 3}
+  _deskModels:
+    Desk: {fileID: 919132149155446097, guid: c085d8898725dfc4fac1879ca25c6eba, type: 3}
+    Bell: {fileID: 919132149155446097, guid: 5df4d15e3185e2a40bd7bbde83c98660, type: 3}
+    Key: {fileID: 919132149155446097, guid: 575d266d221251a4b92f1fcb7a0bbce0, type: 3}
+    Pouch: {fileID: 919132149155446097, guid: c159eedc860b8b14fb64f6aa1d66f52b, type: 3}
 --- !u!4 &1368734763
 Transform:
   m_ObjectHideFlags: 0
@@ -634,6 +660,7 @@ MonoBehaviour:
   _doorFrameModel: {fileID: 919132149155446097, guid: 26618410abaca074196a35d1ea9ee119, type: 3}
   _doorPanelModel: {fileID: 919132149155446097, guid: 836d39d5e8e4b1f44a98612a2ee29ffa, type: 3}
   _blockMaterial: {fileID: 2100000, guid: aa6716210007a724d94643f827a3e22e, type: 2}
+  _digitFont: {fileID: 11400000, guid: a16a27f5f7d62324695361b1de31e527, type: 2}
   _guestModels:
     Believers:
     - {fileID: 919132149155446097, guid: bcdf5ecab9614e343aaf56324b0bb7f0, type: 3}
@@ -642,6 +669,20 @@ MonoBehaviour:
     Collector: {fileID: 919132149155446097, guid: 1c6b778bafa23ae4989e9b3a5c52d351, type: 3}
     Skeptic: {fileID: 919132149155446097, guid: 1edd970072240ce4bb9465cb75ad34bc, type: 3}
     Controller: {fileID: 9100000, guid: 4d18ba1869b52b947be8e54a618d0e4c, type: 2}
+  _roomProps:
+    Bed: {fileID: 919132149155446097, guid: fd7b70f82f4e1c74982c7c3998c76780, type: 3}
+    Bed2: {fileID: 919132149155446097, guid: e4812cc883e003f46a7b47135abac822, type: 3}
+    Nightstand: {fileID: 919132149155446097, guid: 6cdb38e3fa678be4296d41c3c1b43827, type: 3}
+    Lamp: {fileID: 919132149155446097, guid: e1a1b3ab251ee77438bea9f6a9001190, type: 3}
+    Armchair: {fileID: 919132149155446097, guid: 0c165a36a4f067946a12eec713a3d383, type: 3}
+    Frame: {fileID: 919132149155446097, guid: b7bca40829975b243ab9dec22235aa08, type: 3}
+    DustSheet: {fileID: 919132149155446097, guid: 45509787901335f479f06a847526218f, type: 3}
+    Vase: {fileID: 919132149155446097, guid: 426125241d41f5947b33952669c0922e, type: 3}
+    Garland: {fileID: 919132149155446097, guid: 706b2e2dd2410614d85079f9717ac6a7, type: 3}
+  _exteriorModels:
+    ElevatorDoor: {fileID: 919132149155446097, guid: ccd4c17d939ff5a46a5957980665c689, type: 3}
+    Roof: {fileID: 919132149155446097, guid: 6a1909c9684a7754a9ca7de802467110, type: 3}
+    Pillar: {fileID: 919132149155446097, guid: 80f59e8eed72e624582754838e4456c3, type: 3}
   _backdropModels:
     Tree: {fileID: 919132149155446097, guid: 46a66b17c3516094e871e507e545f4cf, type: 3}
     Cypress: {fileID: 919132149155446097, guid: e0bff19f32051ab42ad7816da0b5bf1c, type: 3}

@@ -13,6 +13,12 @@ public class UI_StoryHint : MonoBehaviour
     private const float PULSE_SCALE = 1.08f;
     private const float PULSE_SECONDS = 0.45f;
 
+    private const float BANNER_WIDTH = 620f;
+    private const float BANNER_HEIGHT = 100f;
+    private const float BANNER_TOP = -30f;
+    private const float BANNER_TEXT_BOTTOM = 0.34f;
+    private const float BANNER_TEXT_SIDE = 120f;
+
     private static readonly Color BANNER_COLOR = new Color(0.96f, 0.91f, 0.78f, 0.96f);
     private static readonly Color INK_COLOR = new Color(0.22f, 0.14f, 0.08f, 1f);
 
@@ -41,7 +47,7 @@ public class UI_StoryHint : MonoBehaviour
         }
     }
 
-    public void Init(UI_FrontDesk frontDesk, UI_Hud hud)
+    public void Init(UI_FrontDesk frontDesk, UI_Hud hud, Sprite bannerSprite)
     {
         _frontDesk = frontDesk;
         _hud = hud;
@@ -49,12 +55,26 @@ public class UI_StoryHint : MonoBehaviour
         Image banner = UIFactory.CreatePanel(transform, "HintBanner", BANNER_COLOR);
         UIFactory.SetRect(banner.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -64f), new Vector2(720f, 68f));
         banner.raycastTarget = false;
+        if (bannerSprite != null)
+        {
+            banner.sprite = bannerSprite;
+            banner.type = Image.Type.Sliced;
+            banner.pixelsPerUnitMultiplier = bannerSprite.rect.height / BANNER_HEIGHT;
+            banner.color = Color.white;
+            banner.rectTransform.sizeDelta = new Vector2(BANNER_WIDTH, BANNER_HEIGHT);
+            banner.rectTransform.anchoredPosition = new Vector2(0f, BANNER_TOP);
+        }
         _banner = banner.gameObject;
         _text = UIFactory.CreateText(banner.transform, "HintText", "", 22f, TextAlignmentOptions.Center);
         _text.margin = new Vector4(14f, 6f, 14f, 6f);
+        if (bannerSprite != null)
+        {
+            _text.rectTransform.anchorMin = new Vector2(0f, BANNER_TEXT_BOTTOM);
+            _text.margin = new Vector4(BANNER_TEXT_SIDE, 4f, BANNER_TEXT_SIDE, 2f);
+        }
         _text.enableAutoSizing = true;
         _text.fontSizeMin = 12f;
-        _text.fontSizeMax = 22f;
+        _text.fontSizeMax = 13f;
         _text.color = INK_COLOR;
         _banner.SetActive(false);
     }
@@ -115,6 +135,7 @@ public class UI_StoryHint : MonoBehaviour
     {
         if (state == EGameState.Planning)
         {
+            RefreshTutorial();
             return;
         }
 

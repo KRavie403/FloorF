@@ -49,7 +49,7 @@ public class GameFlow : MonoBehaviourSingleton<GameFlow>
 
     private void Start()
     {
-        StartNight(0, EGameState.Opening);
+        StartNight(0, EGameState.Title);
     }
 
     private void Update()
@@ -144,6 +144,12 @@ public class GameFlow : MonoBehaviourSingleton<GameFlow>
             return;
         }
 
+        if (!State.IsInOrder(roomIndex, position, digit))
+        {
+            OnMessage?.Invoke("Room numbers must go up from left to right.");
+            return;
+        }
+
         if (!State.CanSetDigit(roomIndex, position, digit))
         {
             OnMessage?.Invoke("No screwdrivers left. Put a digit back to get one.");
@@ -179,6 +185,14 @@ public class GameFlow : MonoBehaviourSingleton<GameFlow>
         SetState(EGameState.NightResult);
     }
 
+    public void StartOpening()
+    {
+        if (CurrentState == EGameState.Title)
+        {
+            SetState(EGameState.Opening);
+        }
+    }
+
     public void FinishOpening()
     {
         if (CurrentState == EGameState.Opening)
@@ -202,6 +216,13 @@ public class GameFlow : MonoBehaviourSingleton<GameFlow>
         }
 
         StartNight(_nightIndex + 1, EGameState.Planning);
+    }
+
+    public void ReturnToTitle()
+    {
+        Belief = 0;
+        Suspensions = 0;
+        StartNight(0, EGameState.Title);
     }
 
     public void Restart()

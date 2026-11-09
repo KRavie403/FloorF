@@ -4,6 +4,7 @@ using UnityEngine.UI;
 
 public class DragController : MonoBehaviourSingleton<DragController>
 {
+    private const float PICK_VOLUME = 0.45f;
     private const float RAY_DISTANCE = 100f;
 
     private HotelView _hotelView;
@@ -34,7 +35,7 @@ public class DragController : MonoBehaviourSingleton<DragController>
         }
 
         _guestIndex = guestIndex;
-        AudioDirector.Instance.Play(ESound.GuestPick);
+        AudioDirector.Instance.Play(ESound.GuestPick, 1f, PICK_VOLUME);
         GuestDef guest = flow.Night.Guests[guestIndex];
         _ghostLabel.text = GuestLabels.GetCardText(guest);
         _ghostPortrait.sprite = _portraits.Get(guest.GuestType);

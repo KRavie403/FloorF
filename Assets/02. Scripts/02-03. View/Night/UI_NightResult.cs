@@ -1,11 +1,13 @@
+using System;
+using Cysharp.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class UI_NightResult : MonoBehaviour
 {
+    private const float ENDING_DELAY_SECONDS = 3f;
     private const string FAIL_LINE = "Bad night. The numbers go back at dawn. Try again.";
-    private const string ENDING_LINE = "No number is unlucky. Only unloved.";
 
     private GameObject _layer;
     private TextMeshProUGUI _title;
@@ -13,6 +15,7 @@ public class UI_NightResult : MonoBehaviour
     private Button _nextButton;
     private Button _retryButton;
     private Button _restartButton;
+    private System.Threading.CancellationToken _destroyToken;
 
     private void OnEnable()
     {
@@ -29,6 +32,7 @@ public class UI_NightResult : MonoBehaviour
 
     public void Init()
     {
+        _destroyToken = this.GetCancellationTokenOnDestroy();
         Image blocker = UIFactory.CreatePanel(transform, "ResultBlocker", new Color(0f, 0f, 0f, 0.45f));
         UIFactory.Stretch(blocker.rectTransform);
         _layer = blocker.gameObject;
@@ -56,13 +60,6 @@ public class UI_NightResult : MonoBehaviour
             return;
         }
 
-        if (state == EGameState.Ending)
-        {
-            GameFlow flow = GameFlow.Instance;
-            ShowPanel("Floor F is full", $"{ENDING_LINE}\n\nHappy guests on F: {flow.Belief}\nTimes closed by complaints: {flow.Suspensions}", _restartButton);
-            return;
-        }
-
         _layer.SetActive(false);
     }
 
@@ -79,14 +76,21 @@ public class UI_NightResult : MonoBehaviour
         string goals = $"Stars {result.Stars} / {night.StarGoal}";
         if (night.FloorGoal > 0)
         {
-            goals += $"\nLucky guests on F {result.FloorLuckyCount} / {night.FloorGoal}";
+            goals += $"\nGood nights on F {result.FloorLuckyCount} / {night.FloorGoal}";
         }
 
         goals += $"\nComplaints {flow.State.Strikes} / {night.StrikeLimit}";
 
         if (result.IsSuccess)
         {
-            UIFactory.SetButtonLabel(_nextButton, flow.IsLastNight ? "See the ending" : "Next night");
+            if (flow.IsLastNight)
+            {
+                ShowPanel($"Night {flow.NightLabel} - Lucky night!", goals, null);
+                GoToEndingAsync().Forget();
+                return;
+            }
+
+            UIFactory.SetButtonLabel(_nextButton, "Next night");
             ShowPanel($"Night {flow.NightLabel} - Lucky night!", goals, _nextButton);
             return;
         }
@@ -99,10 +103,19 @@ public class UI_NightResult : MonoBehaviour
 
         if (result.FloorLuckyCount < night.FloorGoal)
         {
-            reasons += "\nNot enough lucky guests on F.";
+            reasons += "\nFloor F needs more good nights.";
         }
 
         ShowPanel($"Night {flow.NightLabel} - Bad night", $"{goals}\n<color=#FF6A5A>{reasons.TrimStart()}</color>\n<size=18>{FAIL_LINE}</size>", _retryButton);
+    }
+
+    private async UniTaskVoid GoToEndingAsync()
+    {
+        await UniTask.Delay(TimeSpan.FromSeconds(ENDING_DELAY_SECONDS), cancellationToken: _destroyToken);
+        if (GameFlow.Instance.CurrentState == EGameState.NightResult)
+        {
+            GameFlow.Instance.NextNight();
+        }
     }
 
     private void ShowPanel(string title, string body, Button action)

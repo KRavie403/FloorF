@@ -14,9 +14,8 @@ public class UI_Hud : MonoBehaviour
     private const float NEWSPAPER_TILT = 3f;
     private const float HEADLINE_TILT = 8f;
 
-    private static readonly Color GOOD_COLOR = new Color(0.55f, 1f, 0.55f);
-    private static readonly Color BAD_COLOR = new Color(1f, 0.4f, 0.35f);
-    private static readonly Color CLOSE_COLOR = new Color(0.85f, 0.65f, 0.15f, 1f);
+    private static readonly Color GOOD_COLOR = new Color(0.16f, 0.5f, 0.16f);
+    private static readonly Color BAD_COLOR = new Color(0.72f, 0.16f, 0.1f);
     private static readonly Vector2 HEADLINE_MIN = new Vector2(0.11f, 0.53f);
     private static readonly Vector2 HEADLINE_MAX = new Vector2(0.89f, 0.79f);
 
@@ -66,24 +65,41 @@ public class UI_Hud : MonoBehaviour
         _newspaper.margin = new Vector4(4f, 2f, 4f, 2f);
         _newspaper.enableAutoSizing = true;
         _newspaper.fontSizeMin = 9f;
-        _newspaper.fontSizeMax = 22f;
+        _newspaper.fontSizeMax = 17f;
+        UIFactory.SetDisplayFont(_newspaper);
 
         Image goals = UIFactory.CreatePanel(transform, "Goals", UIFactory.PANEL_COLOR);
-        UIFactory.SetRect(goals.rectTransform, new Vector2(1f, 1f), new Vector2(-12f, -12f), new Vector2(250f, 96f));
+        UIFactory.SetRect(goals.rectTransform, new Vector2(1f, 1f), new Vector2(-74f, -10f), new Vector2(236f, 124f));
         _goals = UIFactory.CreateText(goals.transform, "GoalsText", "", 20f, TextAlignmentOptions.TopLeft);
         _goals.margin = new Vector4(10f, 8f, 10f, 8f);
+        if (UIFactory.SetPanelSkin(goals))
+        {
+            _goals.margin = new Vector4(34f, 32f, 30f, 14f);
+            _goals.color = UIFactory.INK_COLOR;
+            _goals.enableAutoSizing = true;
+            _goals.fontSizeMin = 12f;
+            _goals.fontSizeMax = 18f;
+        }
 
         Image screws = UIFactory.CreatePanel(transform, "Screwdrivers", UIFactory.PANEL_COLOR);
         UIFactory.SetRect(screws.rectTransform, new Vector2(1f, 0.5f), new Vector2(-12f, 40f), new Vector2(170f, 64f));
         _screwPanel = screws.rectTransform;
         _screws = UIFactory.CreateText(screws.transform, "ScrewdriversText", "", 20f, TextAlignmentOptions.Center);
+        if (UIFactory.SetPanelSkin(screws))
+        {
+            screws.rectTransform.sizeDelta = new Vector2(190f, 110f);
+            _screws.margin = new Vector4(26f, 22f, 26f, 18f);
+            _screws.color = UIFactory.INK_COLOR;
+            _screws.enableAutoSizing = true;
+            _screws.fontSizeMin = 12f;
+            _screws.fontSizeMax = 20f;
+        }
 
         _restart = UIFactory.CreateButton(transform, "RestartNightButton", "Restart night", 20f, () => GameFlow.Instance.Retry());
-        UIFactory.SetRect((RectTransform)_restart.transform, new Vector2(0f, 0f), new Vector2(12f, 14f), new Vector2(150f, 44f));
+        UIFactory.SetRect((RectTransform)_restart.transform, new Vector2(0f, 0f), new Vector2(12f, 14f), new Vector2(200f, 64f));
 
         _close = UIFactory.CreateButton(transform, "CloseNightButton", "Close for\nthe night", 22f, () => GameFlow.Instance.CloseNight());
         UIFactory.SetRect((RectTransform)_close.transform, new Vector2(1f, 0f), new Vector2(-12f, 14f), new Vector2(150f, 96f));
-        _close.GetComponent<Image>().color = CLOSE_COLOR;
 
         _message = UIFactory.CreateText(transform, "MessageText", "", 24f, TextAlignmentOptions.Center);
         UIFactory.SetRect(_message.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -16f), new Vector2(700f, 40f));
@@ -113,7 +129,7 @@ public class UI_Hud : MonoBehaviour
         AppendGoal("Stars", preview.Stars, night.StarGoal, preview.Stars >= night.StarGoal);
         if (night.FloorGoal > 0)
         {
-            AppendGoal("Lucky guests on F", preview.FloorLuckyCount, night.FloorGoal, preview.FloorLuckyCount >= night.FloorGoal);
+            AppendGoal("Good nights on F", preview.FloorLuckyCount, night.FloorGoal, preview.FloorLuckyCount >= night.FloorGoal);
         }
 
         _builder.Append("Complaints: <color=#").Append(ColorUtility.ToHtmlStringRGB(state.Strikes > 0 ? BAD_COLOR : GOOD_COLOR)).Append("><b>")

@@ -19,6 +19,16 @@ public class HotelView : MonoBehaviour
     private const float INTRO_CAMERA_DISTANCE = 14f;
     private const float INTRO_CAMERA_SECONDS = 1.8f;
     private const int NO_ROOM = -1;
+    private const int LOVED_BELIEF = 6;
+    private const float ELEVATOR_DOOR_HEIGHT = 0.95f;
+    private const float ELEVATOR_LABEL_HEIGHT = 1.22f;
+    private const float EXTERIOR_YAW = 180f;
+    private const float ROOF_HEIGHT = 1.5f;
+    private const float ROOF_DEPTH = 1.2f;
+    private const float ROOF_OVERHANG = 0.4f;
+    private const float PILLAR_GAP = 0.12f;
+    private const float PILLAR_Z = -0.42f;
+    private static readonly Vector3 ROOF_ROTATION = new Vector3(-90f, 0f, 0f);
 
     private static readonly Color SLAB_COLOR = new Color(0.36f, 0.3f, 0.27f);
     private static readonly Color ELEVATOR_COLOR = new Color(0.6f, 0.52f, 0.36f);
@@ -45,9 +55,20 @@ public class HotelView : MonoBehaviour
     [SerializeField]
     private Material _blockMaterial;
 
+    [SerializeField]
+    private TMP_FontAsset _digitFont;
+
     [Header("Project - Guests")]
     [SerializeField]
     private GuestModels _guestModels = new GuestModels();
+
+    [Header("Project - Rooms")]
+    [SerializeField]
+    private RoomProps _roomProps = new RoomProps();
+
+    [Header("Project - Exterior")]
+    [SerializeField]
+    private ExteriorModels _exteriorModels = new ExteriorModels();
 
     [Header("Project - Backdrop")]
     [SerializeField]
@@ -69,7 +90,7 @@ public class HotelView : MonoBehaviour
     private void Awake()
     {
         _destroyToken = this.GetCancellationTokenOnDestroy();
-        WorldFactory.Init(_blockMaterial);
+        WorldFactory.Init(_blockMaterial, _digitFont);
         InitCamera();
         InitBuilding();
         _backdrop = gameObject.AddComponent<NightBackdrop>();
@@ -130,6 +151,51 @@ public class HotelView : MonoBehaviour
         _cameraTween = cameraTransform.DOMove(_cameraHome, INTRO_CAMERA_SECONDS).SetEase(Ease.InOutSine);
     }
 
+    public Transform GetElevatorButton(int floor)
+    {
+        return _elevatorButtons[floor - 1].transform;
+    }
+
+    public void SetElevatorLabel(int floor, string label)
+    {
+        _elevatorButtons[floor - 1].text = label;
+    }
+
+    public void SetElevatorColor(int floor, Color color)
+    {
+        _elevatorButtons[floor - 1].color = color;
+    }
+
+    public void CelebrateFloor(int floor)
+    {
+        foreach (RoomView room in _rooms)
+        {
+            if (room.Floor == floor)
+            {
+                room.SetCelebrate();
+            }
+        }
+    }
+
+    public void FocusCamera(Transform target, float distance, float seconds)
+    {
+        Transform cameraTransform = _mainCamera.transform;
+        _cameraTween?.Kill();
+        _cameraTween = cameraTransform.DOMove(target.position - cameraTransform.forward * distance, seconds).SetEase(Ease.InOutSine);
+    }
+
+    public void ResetCamera(float seconds)
+    {
+        _cameraTween?.Kill();
+        if (seconds <= 0f)
+        {
+            _mainCamera.transform.position = _cameraHome;
+            return;
+        }
+
+        _cameraTween = _mainCamera.transform.DOMove(_cameraHome, seconds).SetEase(Ease.InOutSine);
+    }
+
     public void SetNightMode(bool isNight)
     {
         _backdrop.SetNightMode(isNight);
@@ -173,19 +239,59 @@ public class HotelView : MonoBehaviour
                 roomObject.transform.SetParent(transform, false);
                 roomObject.transform.localPosition = new Vector3((door - 2.5f) * ROOM_WIDTH, y + 0.05f, 0f);
                 RoomView room = roomObject.AddComponent<RoomView>();
-                room.Init(floor, door, GetElevatorX() - roomObject.transform.localPosition.x, star, _doorFrameModel, _doorPanelModel, _guestModels.Controller);
+                room.Init(floor, door, GetElevatorX() - roomObject.transform.localPosition.x, star, _doorFrameModel, _doorPanelModel, _guestModels.Controller, _roomProps);
                 _rooms.Add(room);
             }
         }
 
         float elevatorX = GetElevatorX();
         WorldFactory.CreateBlock(transform, "ElevatorShaft", PrimitiveType.Cube, new Vector3(elevatorX, hotelHeight / 2f, 0.2f), new Vector3(ELEVATOR_WIDTH - 0.1f, hotelHeight, 0.8f), ELEVATOR_COLOR, false);
-        WorldFactory.CreateBlock(transform, "Roof", PrimitiveType.Cube, new Vector3(-ELEVATOR_WIDTH / 2f, hotelHeight + 0.3f, 0f), new Vector3(hotelWidth + ELEVATOR_WIDTH + 0.4f, 0.5f, 1.3f), ROOF_COLOR, false);
+        InitRoof(hotelWidth, hotelHeight);
+        InitPillars(hotelWidth);
         for (int floor = 1; floor <= HotelConstants.FLOOR_COUNT; floor++)
         {
             string label = floor == HotelConstants.FLOOR_COUNT ? "F" : floor.ToString();
-            Vector3 position = new Vector3(elevatorX, (floor - 0.5f) * FLOOR_HEIGHT, -0.25f);
-            _elevatorButtons.Add(WorldFactory.CreateText(transform, $"ElevatorButton{floor}", label, 6f, position, new Vector2(1f, 1f)));
+            float floorY = (floor - 1) * FLOOR_HEIGHT;
+            bool hasDoor = _exteriorModels.ElevatorDoor != null;
+            Vector3 position = new Vector3(elevatorX, hasDoor ? floorY + ELEVATOR_LABEL_HEIGHT : floorY + FLOOR_HEIGHT / 2f, -0.25f);
+            TextMeshPro elevatorLabel = WorldFactory.CreateText(transform, $"ElevatorButton{floor}", label, hasDoor ? 4f : 6f, position, new Vector2(1f, 1f));
+            WorldFactory.SetDigitFont(elevatorLabel);
+            _elevatorButtons.Add(elevatorLabel);
+            if (hasDoor)
+            {
+                WorldFactory.CreateModel(transform, $"ElevatorDoor{floor}", _exteriorModels.ElevatorDoor, new Vector3(elevatorX, floorY + 0.05f, -0.22f), ELEVATOR_DOOR_HEIGHT, EXTERIOR_YAW);
+            }
+        }
+
+    }
+
+    private void InitRoof(float hotelWidth, float hotelHeight)
+    {
+        float width = hotelWidth + ELEVATOR_WIDTH + 0.4f;
+        WorldFactory.CreateBlock(transform, "Roof", PrimitiveType.Cube, new Vector3(-ELEVATOR_WIDTH / 2f, hotelHeight + 0.15f, 0f), new Vector3(width, 0.2f, 1.3f), ROOF_COLOR, false);
+        if (_exteriorModels.Roof == null)
+        {
+            return;
+        }
+
+        Vector3 bottom = new Vector3(-ELEVATOR_WIDTH / 2f, hotelHeight + 0.2f, 0f);
+        WorldFactory.CreateModelFitted(transform, "RoofModel", _exteriorModels.Roof, bottom, new Vector3(width + ROOF_OVERHANG, ROOF_HEIGHT, ROOF_DEPTH), ROOF_ROTATION);
+    }
+
+    private void InitPillars(float hotelWidth)
+    {
+        if (_exteriorModels.Pillar == null)
+        {
+            return;
+        }
+
+        float leftX = GetElevatorX() - ELEVATOR_WIDTH / 2f - PILLAR_GAP;
+        float rightX = hotelWidth / 2f + PILLAR_GAP;
+        for (int floor = 1; floor <= HotelConstants.FLOOR_COUNT; floor++)
+        {
+            float y = (floor - 1) * FLOOR_HEIGHT;
+            WorldFactory.CreateModel(transform, $"PillarLeft{floor}", _exteriorModels.Pillar, new Vector3(leftX, y, PILLAR_Z), FLOOR_HEIGHT, 0f);
+            WorldFactory.CreateModel(transform, $"PillarRight{floor}", _exteriorModels.Pillar, new Vector3(rightX, y, PILLAR_Z), FLOOR_HEIGHT, 0f);
         }
     }
 
@@ -304,6 +410,7 @@ public class HotelView : MonoBehaviour
             }
 
             view.SetRoomIndex(index);
+            view.SetLoved(view.Floor == HotelConstants.FLOOR_COUNT && GameFlow.Instance.Belief >= LOVED_BELIEF);
             view.SetUnscrew(-1f);
             view.SetCaught(false);
         }

@@ -8,3 +8,6 @@
 | UniTask | Cysharp | 비동기 처리 | https://github.com/Cysharp/UniTask |
 | Mixamo | Adobe | 캐릭터 리깅과 동작 | https://www.mixamo.com |
 | TextMesh Pro Essential Resources (LiberationSans) | Unity, Liberation Fonts | UI 글꼴 | Unity uGUI 패키지, SIL Open Font License |
+| Limelight | Eben Sorkin | 제목, 신문 헤드라인 글꼴 | Google Fonts, SIL Open Font License 1.1 |
+| Oswald | Vernon Adams, Kalapi Gajjar, Cyreal | 번호판 숫자 글꼴 | Google Fonts, SIL Open Font License 1.1 |
+| Lora | Cyreal | 본문 글꼴 | Google Fonts, SIL Open Font License 1.1 |

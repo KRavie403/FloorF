@@ -3,9 +3,10 @@ using UnityEngine;
 
 public class CloverCloseUp : MonoBehaviour
 {
-    private const int TEXTURE_SIZE = 384;
+    private const int TEXTURE_SIZE = 1024;
     private const int DEPTH_BITS = 16;
     private const float MODEL_HEIGHT = 1f;
+    private const float MODEL_YAW = 180f;
     private const float CAMERA_FOV = 20f;
     private const float FOCUS_HEIGHT = 0.86f;
     private const float FOCUS_SIDE = 0.06f;
@@ -48,7 +49,7 @@ public class CloverCloseUp : MonoBehaviour
         transform.position = RIG_POSITION;
         if (cloverModel != null)
         {
-            Transform model = WorldFactory.CreateModel(transform, "CloverModel", cloverModel, Vector3.zero, MODEL_HEIGHT, 0f);
+            Transform model = WorldFactory.CreateModel(transform, "CloverModel", cloverModel, Vector3.zero, MODEL_HEIGHT, MODEL_YAW);
             foreach (Renderer renderer in model.GetComponentsInChildren<Renderer>())
             {
                 WorldFactory.SetColor(renderer, MODEL_BOOST);

@@ -34,12 +34,59 @@ public class UI_GameScreen : MonoBehaviour
     [SerializeField]
     private Sprite _noteSprite;
 
+    [SerializeField]
+    private Sprite _titleSprite;
+
+    [SerializeField]
+    private Sprite _bellPullSprite;
+
+    [SerializeField]
+    private Sprite _resumeIcon;
+
+    [SerializeField]
+    private Sprite _titleIcon;
+
+    [SerializeField]
+    private Sprite _logoSprite;
+
+    [SerializeField]
+    private Sprite _buttonSprite;
+
+    [SerializeField]
+    private Sprite _panelSprite;
+
+    [SerializeField]
+    private Sprite _roundButtonSprite;
+
+    [SerializeField]
+    private Sprite _elevatorPanelSprite;
+
+    [SerializeField]
+    private Sprite _bannerSprite;
+
+    [SerializeField]
+    private Sprite _skipIcon;
+
+    [SerializeField]
+    private Sprite _boardSprite;
+
+    [Header("Project - Fonts")]
+    [SerializeField]
+    private TMP_FontAsset _displayFont;
+
+    [SerializeField]
+    private TMP_FontAsset _digitFont;
+
     [Header("Project - Models")]
     [SerializeField]
     private GameObject _cloverModel;
 
+    [SerializeField]
+    private DeskModels _deskModels = new DeskModels();
+
     private void Awake()
     {
+        UIFactory.InitSkin(_buttonSprite, _panelSprite, _roundButtonSprite, _displayFont, _digitFont);
         InitEventSystem();
         RectTransform canvas = InitCanvas();
         GuestPortraits portraits = new GuestPortraits(_believerSprite, _collectorSprite, _skepticSprite);
@@ -61,7 +108,7 @@ public class UI_GameScreen : MonoBehaviour
 
         UI_StoryHint hint = UIFactory.CreateRect(canvas, "StoryHint").gameObject.AddComponent<UI_StoryHint>();
         UIFactory.Stretch((RectTransform)hint.transform);
-        hint.Init(frontDesk, hud);
+        hint.Init(frontDesk, hud, _bannerSprite);
 
         RectTransform ghost = InitDragGhost(canvas, _guestCardSprite);
         DragController drag = gameObject.AddComponent<DragController>();
@@ -69,7 +116,7 @@ public class UI_GameScreen : MonoBehaviour
 
         UI_DigitPicker picker = UIFactory.CreateRect(canvas, "DigitPicker").gameObject.AddComponent<UI_DigitPicker>();
         UIFactory.Stretch((RectTransform)picker.transform);
-        picker.Init();
+        picker.Init(_boardSprite);
 
         UI_NightResult result = UIFactory.CreateRect(canvas, "NightResult").gameObject.AddComponent<UI_NightResult>();
         UIFactory.Stretch((RectTransform)result.transform);
@@ -84,7 +131,27 @@ public class UI_GameScreen : MonoBehaviour
         CloverCloseUp cloverCloseUp = new GameObject("CloverCloseUp").AddComponent<CloverCloseUp>();
         cloverCloseUp.transform.SetParent(transform, false);
         cloverCloseUp.Init(_cloverModel, UI_Opening.BLACK);
-        opening.Init(_hotelView, _noteSprite, cloverCloseUp);
+        opening.Init(_hotelView, _noteSprite, _elevatorPanelSprite, _skipIcon, cloverCloseUp);
+
+        UI_Ending ending = UIFactory.CreateRect(canvas, "Ending").gameObject.AddComponent<UI_Ending>();
+        UIFactory.Stretch((RectTransform)ending.transform);
+        EndingDesk endingDesk = new GameObject("EndingDesk").AddComponent<EndingDesk>();
+        endingDesk.transform.SetParent(transform, false);
+        endingDesk.Init(_deskModels, _newspaperSprite, StoryLines.ENDING_HEADLINE, _displayFont);
+        ending.Init(_hotelView, cloverCloseUp, endingDesk);
+
+        UI_Title title = UIFactory.CreateRect(canvas, "Title").gameObject.AddComponent<UI_Title>();
+        UIFactory.Stretch((RectTransform)title.transform);
+        title.Init(_titleSprite, _logoSprite);
+
+        UI_Settings settings = UIFactory.CreateRect(canvas, "Settings").gameObject.AddComponent<UI_Settings>();
+        UIFactory.Stretch((RectTransform)settings.transform);
+        settings.Init(_bellPullSprite, _resumeIcon, _titleIcon);
+
+        ending.AddScreenPart(deskArea.gameObject);
+        ending.AddScreenPart(hud.gameObject);
+        ending.AddScreenPart(hint.gameObject);
+        ending.AddScreenPart(settings.gameObject);
     }
 
     private void InitEventSystem()

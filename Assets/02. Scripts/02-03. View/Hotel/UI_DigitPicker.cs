@@ -7,11 +7,16 @@ public class UI_DigitPicker : MonoBehaviour
 {
     private const int DIGIT_COUNT = 10;
     private const int COLUMNS = 5;
-    private const float BUTTON_SIZE = 48f;
-    private const float GAP = 6f;
-    private const float PANEL_WIDTH = COLUMNS * (BUTTON_SIZE + GAP) + GAP;
-    private const float TITLE_HEIGHT = 62f;
-    private const float PANEL_HEIGHT = 3 * (BUTTON_SIZE + GAP) + TITLE_HEIGHT;
+    private const float BUTTON_SIZE = 36f;
+    private const float GAP = 5f;
+    private const float PADDING = 22f;
+    private const float PANEL_WIDTH = COLUMNS * (BUTTON_SIZE + GAP) - GAP + PADDING * 2f;
+    private const float TITLE_HEIGHT = 74f;
+    private const float PANEL_HEIGHT = 3 * (BUTTON_SIZE + GAP) - GAP + TITLE_HEIGHT + PADDING;
+
+    private const float BOARD_SLICE_SCALE = 3.4f;
+    private const string PAPER_MARK_COLOR = "#B8321E";
+    private const string BOARD_MARK_COLOR = "#FFC832";
 
     private static readonly Color CURRENT_COLOR = new Color(0.85f, 0.65f, 0.15f, 1f);
 
@@ -23,6 +28,7 @@ public class UI_DigitPicker : MonoBehaviour
     private Button _restoreButton;
     private int _roomIndex;
     private int _position;
+    private string _markColor = PAPER_MARK_COLOR;
 
     private void OnEnable()
     {
@@ -38,7 +44,7 @@ public class UI_DigitPicker : MonoBehaviour
         }
     }
 
-    public void Init()
+    public void Init(Sprite boardSprite)
     {
         Image blocker = UIFactory.CreatePanel(transform, "PickerBlocker", new Color(0f, 0f, 0f, 0.25f));
         UIFactory.Stretch(blocker.rectTransform);
@@ -56,17 +62,32 @@ public class UI_DigitPicker : MonoBehaviour
         _panel.sizeDelta = new Vector2(PANEL_WIDTH, PANEL_HEIGHT);
 
         _title = UIFactory.CreateText(_panel, "DigitTitle", "", 18f, TextAlignmentOptions.Top);
-        _title.margin = new Vector4(6f, 6f, 6f, 0f);
+        _title.margin = new Vector4(PADDING, PADDING - 4f, PADDING, 0f);
+        if (boardSprite != null)
+        {
+            panel.sprite = boardSprite;
+            panel.type = Image.Type.Sliced;
+            panel.pixelsPerUnitMultiplier = BOARD_SLICE_SCALE;
+            panel.color = Color.white;
+            _title.color = UIFactory.CREAM_COLOR;
+            _markColor = BOARD_MARK_COLOR;
+        }
+        else if (UIFactory.SetPanelSkin(panel))
+        {
+            _title.color = UIFactory.INK_COLOR;
+        }
 
         for (int digit = 0; digit < DIGIT_COUNT; digit++)
         {
             char value = (char)('0' + digit);
-            Button button = UIFactory.CreateButton(_panel, $"Digit{digit}", value.ToString(), 26f, () => Pick(value));
+            Button button = UIFactory.CreateButton(_panel, $"Digit{digit}", value.ToString(), 20f, () => Pick(value));
+            UIFactory.SetRoundSkin(button);
             PlaceButton(button, digit % COLUMNS, digit / COLUMNS);
             _digitButtons.Add(button);
         }
 
-        _restoreButton = UIFactory.CreateButton(_panel, "DigitF", Plate.FLOOR_F.ToString(), 26f, () => Pick(Plate.FLOOR_F));
+        _restoreButton = UIFactory.CreateButton(_panel, "DigitF", Plate.FLOOR_F.ToString(), 20f, () => Pick(Plate.FLOOR_F));
+        UIFactory.SetRoundSkin(_restoreButton);
         PlaceButton(_restoreButton, 2, 2);
         _layer.SetActive(false);
     }
@@ -83,13 +104,13 @@ public class UI_DigitPicker : MonoBehaviour
         for (int i = 0; i < _digitButtons.Count; i++)
         {
             bool isCurrent = current == (char)('0' + i);
-            _digitButtons[i].GetComponent<Image>().color = isCurrent ? CURRENT_COLOR : UIFactory.BUTTON_COLOR;
+            _digitButtons[i].GetComponent<Image>().color = isCurrent ? CURRENT_COLOR : UIFactory.ButtonColor;
         }
 
         _restoreButton.gameObject.SetActive(isInitialF);
         float height = isInitialF ? PANEL_HEIGHT : PANEL_HEIGHT - BUTTON_SIZE - GAP;
         _panel.sizeDelta = new Vector2(PANEL_WIDTH, height);
-        _restoreButton.GetComponent<Image>().color = current == Plate.FLOOR_F ? CURRENT_COLOR : UIFactory.BUTTON_COLOR;
+        _restoreButton.GetComponent<Image>().color = current == Plate.FLOOR_F ? CURRENT_COLOR : UIFactory.ButtonColor;
 
         _layer.SetActive(true);
         RectTransformUtility.ScreenPointToLocalPointInRectangle(_root, screenPosition, null, out Vector2 local);
@@ -116,16 +137,16 @@ public class UI_DigitPicker : MonoBehaviour
         Close();
     }
 
-    private static string BuildTitle(Plate plate, int position)
+    private string BuildTitle(Plate plate, int position)
     {
         string digits = "";
         for (int i = 0; i < Plate.LENGTH; i++)
         {
             char value = plate.GetChar(i);
-            digits += i == position ? $"<color=#FFC832><u>{value}</u></color>" : value.ToString();
+            digits += i == position ? $"<color={_markColor}><u>{value}</u></color>" : value.ToString();
         }
 
-        return $"<size=30><b>{digits}</b></size>\n<size=16>Replace the underlined digit</size>";
+        return $"<size=28><b>{digits}</b></size>\n<size=14>Pick a new digit</size>";
     }
 
     private static void PlaceButton(Button button, int column, int row)
@@ -135,7 +156,7 @@ public class UI_DigitPicker : MonoBehaviour
         rect.anchorMax = new Vector2(0f, 1f);
         rect.pivot = new Vector2(0f, 1f);
         rect.sizeDelta = new Vector2(BUTTON_SIZE, BUTTON_SIZE);
-        rect.anchoredPosition = new Vector2(GAP + column * (BUTTON_SIZE + GAP), -TITLE_HEIGHT - row * (BUTTON_SIZE + GAP));
+        rect.anchoredPosition = new Vector2(PADDING + column * (BUTTON_SIZE + GAP), -TITLE_HEIGHT - row * (BUTTON_SIZE + GAP));
     }
 
     private void UnsubscribeFlow()
