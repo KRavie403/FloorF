@@ -1,0 +1,6 @@
+<linker>
+  <!-- GameObject.CreatePrimitive(Quad) adds a MeshCollider at runtime. Keep it from being stripped in Web builds. -->
+  <assembly fullname="UnityEngine.PhysicsModule">
+    <type fullname="UnityEngine.MeshCollider" preserve="all" />
+  </assembly>
+</linker>
