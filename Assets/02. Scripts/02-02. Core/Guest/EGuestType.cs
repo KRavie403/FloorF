@@ -2,5 +2,6 @@ public enum EGuestType
 {
     Believer,
     Collector,
-    Skeptic
+    Skeptic,
+    Sleeper
 }

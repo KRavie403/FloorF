@@ -23,6 +23,11 @@ public class UI_Ending : MonoBehaviour
     private const float BUTTON_PUNCH = 0.6f;
     private const float BUTTON_PUNCH_SECONDS = 0.6f;
     private const float AFTER_BUTTON_SECONDS = 2f;
+    private const float AGAIN_BOTTOM = 50f;
+    private const float AGAIN_WIDTH = 240f;
+    private const float AGAIN_HEIGHT = 84f;
+    private const float AGAIN_FONT_SIZE = 22f;
+    private const float AGAIN_BORDER_SCALE = 1.9f;
     private const float CARD_SECONDS = 5f;
     private const float CREDITS_FADE_SECONDS = 2f;
     private const float DARK_SECONDS = 1.2f;
@@ -32,9 +37,12 @@ public class UI_Ending : MonoBehaviour
     private const float FOCUS_DISTANCE = 7f;
     private const float FOCUS_SECONDS = 2.2f;
     private const float PULL_BACK_SECONDS = 3f;
+    private const float NOTE_DROP_HEIGHT = 700f;
+    private const float NOTE_DROP_SECONDS = 0.8f;
+    private const float NOTE_HOLD_SECONDS = 5f;
+    private const float NOTE_TILT = -2f;
     private const string FOUR_LABEL = "4";
     private const string F_LABEL = "F";
-    private const string ENDING_LINE = "No number is unlucky. Only unloved.";
 
     // Do, mi and sol of the digit scale make the full chord on 4.
     private static readonly List<int> CHORD_DIGITS = new List<int> { 0, 2, 4 };
@@ -50,19 +58,25 @@ public class UI_Ending : MonoBehaviour
     private GameObject _countdown;
     private TextMeshProUGUI _number;
     private RectTransform _iris;
+    private Image _ring;
     private CanvasGroup _irisGroup;
+    private RectTransform _note;
+    private CanvasGroup _noteGroup;
     private GameObject _card;
     private TextMeshProUGUI _cardBody;
     private GameObject _credits;
+    private TextMeshProUGUI _creditsText;
     private Tween _fadeTween;
     private Sequence _irisSequence;
     private Tween _buttonTween;
+    private Sequence _noteSequence;
     private CancellationTokenSource _playSource;
     private CancellationToken _destroyToken;
 
     private void OnEnable()
     {
         GameFlow.Instance.OnStateChanged += HandleState;
+        Localization.Instance.OnLanguageChanged += RefreshTexts;
     }
 
     private void OnDisable()
@@ -71,6 +85,11 @@ public class UI_Ending : MonoBehaviour
         if (GameFlow.HasInstance)
         {
             UnsubscribeFlow();
+        }
+
+        if (Localization.HasInstance)
+        {
+            UnsubscribeLanguage();
         }
     }
 
@@ -91,7 +110,7 @@ public class UI_Ending : MonoBehaviour
         _screenGroups.Add(group);
     }
 
-    public void Init(HotelView hotelView, CloverCloseUp cloverCloseUp, EndingDesk endingDesk)
+    public void Init(HotelView hotelView, CloverCloseUp cloverCloseUp, EndingDesk endingDesk, Sprite noteSprite)
     {
         _hotelView = hotelView;
         _cloverCloseUp = cloverCloseUp;
@@ -104,6 +123,7 @@ public class UI_Ending : MonoBehaviour
         _group = _layer.AddComponent<CanvasGroup>();
 
         InitCountdown(_layer.transform);
+        InitNote(_layer.transform, noteSprite);
         InitCard(_layer.transform);
         InitCredits(_layer.transform);
         _layer.SetActive(false);
@@ -129,6 +149,7 @@ public class UI_Ending : MonoBehaviour
         view.raycastTarget = false;
 
         Image ring = UIFactory.CreatePanel(root, "EndingRing", LEADER_COLOR);
+        _ring = ring;
         ring.sprite = TempRingSprite.Get();
         ring.raycastTarget = false;
         UIFactory.SetRect(ring.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(RING_SIZE, RING_SIZE));
@@ -136,6 +157,14 @@ public class UI_Ending : MonoBehaviour
         _number = UIFactory.CreateText(root, "EndingNumber", "", 200f, TextAlignmentOptions.Center);
         _number.color = LEADER_COLOR;
         UIFactory.SetDisplayFont(_number);
+    }
+
+    private void InitNote(Transform parent, Sprite noteSprite)
+    {
+        _note = UI_Opening.CreateStandaloneNote(parent, "EndingNote", noteSprite, StoryLines.EndingNoteLines);
+        _note.localEulerAngles = new Vector3(0f, 0f, NOTE_TILT);
+        _noteGroup = _note.gameObject.AddComponent<CanvasGroup>();
+        _note.gameObject.SetActive(false);
     }
 
     private void InitCard(Transform parent)
@@ -152,11 +181,13 @@ public class UI_Ending : MonoBehaviour
         UIFactory.Stretch(panel);
         _credits = panel.gameObject;
 
-        TextMeshProUGUI text = UIFactory.CreateText(panel, "CreditsText", CreditsText.BODY, 28f, TextAlignmentOptions.Center);
-        text.margin = new Vector4(40f, 40f, 40f, 140f);
+        _creditsText = UIFactory.CreateText(panel, "CreditsText", CreditsText.GetBody(), 28f, TextAlignmentOptions.Center);
+        _creditsText.margin = new Vector4(40f, 40f, 40f, 140f);
 
-        Button again = UIFactory.CreateButton(panel, "PlayAgainButton", "Play again", 24f, () => GameFlow.Instance.ReturnToTitle());
-        UIFactory.SetRect((RectTransform)again.transform, new Vector2(0.5f, 0f), new Vector2(0f, 60f), new Vector2(220f, 54f));
+        Button again = UIFactory.CreateButton(panel, "PlayAgainButton", "", AGAIN_FONT_SIZE, () => GameFlow.Instance.ReturnToTitle());
+        LocalizedText.Attach(again.GetComponentInChildren<TextMeshProUGUI>(), "ending.play_again");
+        UIFactory.SetRect((RectTransform)again.transform, new Vector2(0.5f, 0f), new Vector2(0f, AGAIN_BOTTOM), new Vector2(AGAIN_WIDTH, AGAIN_HEIGHT));
+        UIFactory.ScaleButtonBorder(again, AGAIN_BORDER_SCALE);
         ((RectTransform)again.transform).pivot = new Vector2(0.5f, 0f);
         _credits.SetActive(false);
     }
@@ -190,6 +221,7 @@ public class UI_Ending : MonoBehaviour
     {
         _layer.SetActive(true);
         _card.SetActive(false);
+        _note.gameObject.SetActive(false);
         _credits.SetActive(false);
         _iris.gameObject.SetActive(false);
         _number.text = "";
@@ -201,9 +233,9 @@ public class UI_Ending : MonoBehaviour
         await PlayFourButtonAsync(token);
         await PlayNewspaperAsync(token);
         await PlayCountdownAsync(token);
+        await PlayNoteAsync(token);
 
-        GameFlow flow = GameFlow.Instance;
-        _cardBody.text = $"<i>{ENDING_LINE}</i>\n\n<size=80%>Good nights on F: {flow.Belief}\nTimes closed by complaints: {flow.Suspensions}</size>";
+        RefreshTexts();
         _card.SetActive(true);
         await UniTask.Delay(TimeSpan.FromSeconds(CARD_SECONDS), cancellationToken: token);
         await FadeAsync(0f, token);
@@ -213,12 +245,30 @@ public class UI_Ending : MonoBehaviour
         _fadeTween = _group.DOFade(1f, CREDITS_FADE_SECONDS);
     }
 
+    private async UniTask PlayNoteAsync(CancellationToken token)
+    {
+        UI_Opening.SetNoteText(_note.GetComponentInChildren<TextMeshProUGUI>(), StoryLines.EndingNoteLines);
+        _note.gameObject.SetActive(true);
+        _note.anchoredPosition = new Vector2(0f, NOTE_DROP_HEIGHT);
+        _noteGroup.alpha = 1f;
+        AudioDirector audio = AudioDirector.Instance;
+        audio.Play(audio.HasClip(ESound.PaperFlip) ? ESound.PaperFlip : ESound.UIClick);
+        _noteSequence?.Kill();
+        _noteSequence = DOTween.Sequence()
+            .Append(_note.DOAnchorPos(Vector2.zero, NOTE_DROP_SECONDS).SetEase(Ease.OutBack))
+            .AppendInterval(NOTE_HOLD_SECONDS)
+            .Append(_noteGroup.DOFade(0f, FADE_SECONDS));
+        await UniTask.Delay(TimeSpan.FromSeconds(NOTE_DROP_SECONDS + NOTE_HOLD_SECONDS + FADE_SECONDS), cancellationToken: token);
+        _note.gameObject.SetActive(false);
+    }
+
     private async UniTask PlayFourButtonAsync(CancellationToken token)
     {
         AudioDirector.Instance.Play(ESound.PlateRemove);
         await UniTask.Delay(TimeSpan.FromSeconds(BUTTON_PUNCH_SECONDS), cancellationToken: token);
         _hotelView.SetElevatorLabel(HotelConstants.FLOOR_COUNT, FOUR_LABEL);
         _hotelView.SetElevatorColor(HotelConstants.FLOOR_COUNT, FOUR_COLOR);
+        _hotelView.ShineFourSpot();
         Transform button = _hotelView.GetElevatorButton(HotelConstants.FLOOR_COUNT);
         button.localScale = Vector3.one;
         _buttonTween?.Kill();
@@ -286,12 +336,14 @@ public class UI_Ending : MonoBehaviour
         _iris.gameObject.SetActive(true);
         _iris.localScale = Vector3.one;
         _irisGroup.alpha = 0f;
+        _cloverCloseUp.SetRisingShot(true);
         _cloverCloseUp.SetZoom(0f);
         _cloverCloseUp.SetVisible(true);
         _irisSequence?.Kill();
         _irisSequence = DOTween.Sequence()
             .Append(_irisGroup.DOFade(1f, IRIS_FADE_SECONDS))
             .Append(_iris.DOScale(IRIS_FULL_SCALE, IRIS_OPEN_SECONDS).SetEase(Ease.InOutSine))
+            .Join(_ring.DOFade(0f, IRIS_FADE_SECONDS))
             .Join(DOTween.To(() => 0f, _cloverCloseUp.SetZoom, 1f, IRIS_OPEN_SECONDS).SetEase(Ease.InOutSine))
             .AppendInterval(IRIS_HOLD_SECONDS)
             .Append(_irisGroup.DOFade(0f, FADE_SECONDS));
@@ -299,7 +351,9 @@ public class UI_Ending : MonoBehaviour
         await UniTask.Delay(TimeSpan.FromSeconds(total), cancellationToken: token);
         _iris.gameObject.SetActive(false);
         _cloverCloseUp.SetVisible(false);
+        _cloverCloseUp.SetRisingShot(false);
         _cloverCloseUp.SetZoom(0f);
+        _ring.color = LEADER_COLOR;
     }
 
     private async UniTask FadeAsync(float alpha, CancellationToken token)
@@ -324,6 +378,19 @@ public class UI_Ending : MonoBehaviour
         _fadeTween?.Kill();
         _irisSequence?.Kill();
         _buttonTween?.Kill();
+        _noteSequence?.Kill();
+    }
+
+    private void RefreshTexts()
+    {
+        GameFlow flow = GameFlow.Instance;
+        _cardBody.text = $"<i>{Localization.Get("ending.line")}</i>\n\n<size=80%>{Localization.Format("ending.stats", flow.Belief, flow.Suspensions)}</size>";
+        _creditsText.text = CreditsText.GetBody();
+    }
+
+    private void UnsubscribeLanguage()
+    {
+        Localization.Instance.OnLanguageChanged -= RefreshTexts;
     }
 
     private void UnsubscribeFlow()

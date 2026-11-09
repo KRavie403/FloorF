@@ -562,6 +562,9 @@ MonoBehaviour:
   _deskBellSprite: {fileID: 21300000, guid: af3174c3a4c3930458cc52a4edd515fb, type: 3}
   _displayFont: {fileID: 11400000, guid: 88c40124b3ed04248a2303f557ec6b97, type: 2}
   _digitFont: {fileID: 11400000, guid: a16a27f5f7d62324695361b1de31e527, type: 2}
+  _newspaperFont: {fileID: 11400000, guid: 4db0cba4a99dd994f83605ac5c1c2791, type: 2}
+  _englishStrings: {fileID: 4900000, guid: eaeab3ee97a5a354ab40708a02f6ab9c, type: 3}
+  _koreanStrings: {fileID: 4900000, guid: cb321f1734625a5488a39c4cc9c56b7a, type: 3}
   _cloverModel: {fileID: 919132149155446097, guid: 938c254e245f1934593ad3349de576e0, type: 3}
   _deskModels:
     Desk: {fileID: 919132149155446097, guid: c085d8898725dfc4fac1879ca25c6eba, type: 3}
@@ -682,10 +685,19 @@ MonoBehaviour:
     DustSheet: {fileID: 919132149155446097, guid: 45509787901335f479f06a847526218f, type: 3}
     Vase: {fileID: 919132149155446097, guid: 426125241d41f5947b33952669c0922e, type: 3}
     Garland: {fileID: 919132149155446097, guid: 706b2e2dd2410614d85079f9717ac6a7, type: 3}
+    Desk: {fileID: 919132149155446097, guid: 27836ce6632b8e04ca56563b608785ec, type: 3}
+    Rug: {fileID: 919132149155446097, guid: 8965fa79f6ef9d5418b625eb9019a717, type: 3}
+    BoardedDoor: {fileID: 919132149155446097, guid: 86a403e3266037b448608ee86bf241d5, type: 3}
+    Carpet: {fileID: 919132149155446097, guid: 01c20eae17878ab4fb2b6a7a3eb1b590, type: 3}
   _exteriorModels:
     ElevatorDoor: {fileID: 919132149155446097, guid: ccd4c17d939ff5a46a5957980665c689, type: 3}
     Roof: {fileID: 919132149155446097, guid: 6a1909c9684a7754a9ca7de802467110, type: 3}
     Pillar: {fileID: 919132149155446097, guid: 80f59e8eed72e624582754838e4456c3, type: 3}
+    Clover: {fileID: 919132149155446097, guid: 938c254e245f1934593ad3349de576e0, type: 3}
+    CloverPot: {fileID: 919132149155446097, guid: 8826bd60e5ad583459fbfd8e4630323b, type: 3}
+    CloverSprout: {fileID: 919132149155446097, guid: 5ebedbdf62727c340b690f09fde44707, type: 3}
+    CloverTwoLeaves: {fileID: 919132149155446097, guid: 1eedf4eea7e05a6438fbc958cd5ae93f, type: 3}
+    CloverThreeLeaves: {fileID: 919132149155446097, guid: b3ade36fcaa26564ca52bb0706332800, type: 3}
   _backdropModels:
     Tree: {fileID: 919132149155446097, guid: 46a66b17c3516094e871e507e545f4cf, type: 3}
     Cypress: {fileID: 919132149155446097, guid: e0bff19f32051ab42ad7816da0b5bf1c, type: 3}

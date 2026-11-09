@@ -83,6 +83,16 @@ public class UI_GameScreen : MonoBehaviour
     [SerializeField]
     private TMP_FontAsset _digitFont;
 
+    [SerializeField]
+    private TMP_FontAsset _newspaperFont;
+
+    [Header("Project - Data")]
+    [SerializeField]
+    private TextAsset _englishStrings;
+
+    [SerializeField]
+    private TextAsset _koreanStrings;
+
     [Header("Project - Models")]
     [SerializeField]
     private GameObject _cloverModel;
@@ -92,6 +102,7 @@ public class UI_GameScreen : MonoBehaviour
 
     private void Awake()
     {
+        Localization.Instance.Init(_englishStrings, _koreanStrings);
         UIFactory.InitSkin(_buttonSprite, _panelSprite, _roundButtonSprite, _displayFont, _digitFont);
         InitEventSystem();
         RectTransform canvas = InitCanvas();
@@ -150,8 +161,8 @@ public class UI_GameScreen : MonoBehaviour
         UIFactory.Stretch((RectTransform)ending.transform);
         EndingDesk endingDesk = new GameObject("EndingDesk").AddComponent<EndingDesk>();
         endingDesk.transform.SetParent(transform, false);
-        endingDesk.Init(_deskModels, _newspaperSprite, StoryLines.ENDING_HEADLINE, _displayFont);
-        ending.Init(_hotelView, cloverCloseUp, endingDesk);
+        endingDesk.Init(_deskModels, _newspaperSprite, _newspaperFont);
+        ending.Init(_hotelView, cloverCloseUp, endingDesk, _noteSprite);
 
         UI_Title title = UIFactory.CreateRect(canvas, "Title").gameObject.AddComponent<UI_Title>();
         UIFactory.Stretch((RectTransform)title.transform);
@@ -210,10 +221,10 @@ public class UI_GameScreen : MonoBehaviour
         UI_GuestCard.CreatePortrait(rect);
         TextMeshProUGUI label = UIFactory.CreateText(rect, "DragGhostText", "", 16f, TextAlignmentOptions.Center);
         label.rectTransform.anchorMin = new Vector2(UI_GuestCard.PORTRAIT_WIDTH_RATIO, 0f);
-        label.margin = new Vector4(0f, 6f, 8f, 6f);
+        label.margin = new Vector4(2f, 10f, 14f, 10f);
         label.enableAutoSizing = true;
-        label.fontSizeMin = 10f;
-        label.fontSizeMax = 16f;
+        label.fontSizeMin = 9f;
+        label.fontSizeMax = 13f;
         label.color = UI_GuestCard.TEXT_COLOR;
         return rect;
     }

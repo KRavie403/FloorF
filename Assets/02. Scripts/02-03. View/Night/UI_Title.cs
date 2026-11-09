@@ -20,7 +20,6 @@ public class UI_Title : MonoBehaviour
     private const float DOOR_LIGHT_SIZE = 260f;
     private const float START_DELAY_SECONDS = 0.6f;
     private const float PROMPT_BOTTOM = 36f;
-    private const string PROMPT_TEXT = "—   Click the hotel to open   —";
 
     private static readonly Color PROMPT_SHADE_COLOR = new Color(0f, 0f, 0f, 0.75f);
     private static readonly Color TITLE_COLOR = new Color(1f, 0.93f, 0.75f);
@@ -98,7 +97,8 @@ public class UI_Title : MonoBehaviour
         }
 
         float subtitleY = -40f - logoHeight - 10f;
-        TextMeshProUGUI subtitle = UIFactory.CreateText(content, "SubtitleText", "A grand hotel with no fourth floor.", 24f, TextAlignmentOptions.Left);
+        TextMeshProUGUI subtitle = UIFactory.CreateText(content, "SubtitleText", "", 24f, TextAlignmentOptions.Left);
+        LocalizedText.Attach(subtitle, "title.subtitle");
         UIFactory.SetRect(subtitle.rectTransform, new Vector2(0f, 1f), new Vector2(96f, subtitleY), new Vector2(700f, 50f));
         subtitle.fontStyle = FontStyles.Italic;
         subtitle.color = TITLE_COLOR;
@@ -109,7 +109,8 @@ public class UI_Title : MonoBehaviour
         UIFactory.SetRect(promptShade.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, PROMPT_BOTTOM - 28f), new Vector2(820f, 100f));
         promptShade.rectTransform.pivot = new Vector2(0.5f, 0f);
 
-        _prompt = UIFactory.CreateText(content, "TitlePrompt", PROMPT_TEXT, 24f, TextAlignmentOptions.Center);
+        _prompt = UIFactory.CreateText(content, "TitlePrompt", "", 24f, TextAlignmentOptions.Center);
+        LocalizedText.Attach(_prompt, "title.prompt");
         UIFactory.SetRect(_prompt.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, PROMPT_BOTTOM), new Vector2(700f, 44f));
         _prompt.rectTransform.pivot = new Vector2(0.5f, 0f);
         _prompt.color = TITLE_COLOR;

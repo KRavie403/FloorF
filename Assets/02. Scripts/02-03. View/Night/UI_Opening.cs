@@ -78,6 +78,9 @@ public class UI_Opening : MonoBehaviour
     private RectTransform _letters;
     private RectTransform _note;
     private GameObject _noteText;
+    private TextMeshProUGUI _noteBody;
+    private TextMeshProUGUI _guideBody;
+    private TextMeshProUGUI _guideTitle;
     private bool _isGuideShown;
     private TextMeshProUGUI _notePrompt;
     private UniTaskCompletionSource _floorChoice;
@@ -86,6 +89,7 @@ public class UI_Opening : MonoBehaviour
     private Tween _numberTween;
     private Tween _sweepTween;
     private Image _sweep;
+    private GameObject _skipButton;
     private Tween _irisTween;
     private Tween _flickerTween;
     private Tween _noteTween;
@@ -133,11 +137,14 @@ public class UI_Opening : MonoBehaviour
 
         InitSkip(blocker.transform, skipIcon);
         ShowPart(_countdown);
+        _layer.SetActive(false);
     }
 
     private void InitSkip(Transform parent, Sprite arrowSprite)
     {
-        Button skip = UIFactory.CreateButton(parent, "SkipButton", arrowSprite == null ? "Skip >" : "Skip", 24f, Skip);
+        Button skip = UIFactory.CreateButton(parent, "SkipButton", "", 24f, Skip);
+        LocalizedText.Attach(skip.GetComponentInChildren<TextMeshProUGUI>(), arrowSprite == null ? "opening.skip_arrow" : "opening.skip");
+        _skipButton = skip.gameObject;
         RectTransform rect = (RectTransform)skip.transform;
         UIFactory.SetRect(rect, new Vector2(1f, 0f), new Vector2(-20f, 18f), new Vector2(SKIP_WIDTH, SKIP_HEIGHT));
         Image hitArea = skip.GetComponent<Image>();
@@ -216,7 +223,8 @@ public class UI_Opening : MonoBehaviour
         UIFactory.Stretch(root);
         _elevator = root.gameObject;
 
-        TextMeshProUGUI question = UIFactory.CreateText(root, "WhichFloorText", "Which floor?", 40f, TextAlignmentOptions.Center);
+        TextMeshProUGUI question = UIFactory.CreateText(root, "WhichFloorText", "", 40f, TextAlignmentOptions.Center);
+        LocalizedText.Attach(question, "opening.which_floor");
         UIFactory.SetRect(question.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0f, 250f), new Vector2(600f, 60f));
         question.rectTransform.pivot = new Vector2(0.5f, 0.5f);
 
@@ -251,7 +259,8 @@ public class UI_Opening : MonoBehaviour
         UIFactory.Stretch(root);
         _elevator = root.gameObject;
 
-        TextMeshProUGUI question = UIFactory.CreateText(root, "WhichFloorText", "Which floor?", 40f, TextAlignmentOptions.Center);
+        TextMeshProUGUI question = UIFactory.CreateText(root, "WhichFloorText", "", 40f, TextAlignmentOptions.Center);
+        LocalizedText.Attach(question, "opening.which_floor");
         UIFactory.SetRect(question.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0f, 290f), new Vector2(600f, 60f));
         question.rectTransform.pivot = new Vector2(0.5f, 0.5f);
         UIFactory.SetDisplayFont(question);
@@ -310,28 +319,56 @@ public class UI_Opening : MonoBehaviour
         UIFactory.SetRect(_letters, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(NOTE_WIDTH, NOTE_WIDTH * NOTE_ASPECT));
         _letters.pivot = new Vector2(0.5f, 0.5f);
 
-        string guide = BuildRuledText(StoryLines.GUIDE_BODY, GUIDE_LINE_GAPS, GUIDE_FONT_SIZE);
-        RectTransform guidePage = CreateLetterPage("GrandmaGuide", noteSprite, guide, GUIDE_FONT_SIZE, GUIDE_MARGIN);
+        RectTransform guidePage = CreateLetterPage("GrandmaGuide", noteSprite, "", GUIDE_FONT_SIZE, GUIDE_MARGIN);
         guidePage.anchoredPosition = GUIDE_OFFSET;
         guidePage.localEulerAngles = new Vector3(0f, 0f, GUIDE_TILT);
-        TextMeshProUGUI guideBody = guidePage.GetChild(0).GetComponent<TextMeshProUGUI>();
-        guideBody.enableAutoSizing = false;
-        guideBody.alignment = TextAlignmentOptions.Top;
-        TextMeshProUGUI guideTitle = UIFactory.CreateText(guidePage, "GrandmaGuideTitle", $"<b>{StoryLines.GUIDE_TITLE}</b>", GUIDE_TITLE_SIZE, TextAlignmentOptions.Top);
-        guideTitle.margin = GUIDE_TITLE_MARGIN;
-        guideTitle.fontStyle = FontStyles.Italic;
-        guideTitle.color = INK_COLOR;
+        _guideBody = guidePage.GetChild(0).GetComponent<TextMeshProUGUI>();
+        _guideBody.enableAutoSizing = false;
+        _guideBody.alignment = TextAlignmentOptions.Top;
+        _guideTitle = UIFactory.CreateText(guidePage, "GrandmaGuideTitle", "", GUIDE_TITLE_SIZE, TextAlignmentOptions.Top);
+        _guideTitle.margin = GUIDE_TITLE_MARGIN;
+        _guideTitle.fontStyle = FontStyles.Italic;
+        _guideTitle.color = INK_COLOR;
 
-        string letter = BuildRuledText(StoryLines.NOTE_LINES, NOTE_LINE_GAPS, NOTE_FONT_SIZE);
-        _note = CreateLetterPage("GrandmaNote", noteSprite, letter, NOTE_FONT_SIZE, NOTE_MARGIN);
+        _note = CreateLetterPage("GrandmaNote", noteSprite, "", NOTE_FONT_SIZE, NOTE_MARGIN);
         _noteText = _note.GetChild(0).gameObject;
-        TextMeshProUGUI noteBody = _noteText.GetComponent<TextMeshProUGUI>();
-        noteBody.enableAutoSizing = false;
-        noteBody.alignment = TextAlignmentOptions.TopLeft;
+        _noteBody = _noteText.GetComponent<TextMeshProUGUI>();
+        _noteBody.enableAutoSizing = false;
+        _noteBody.alignment = TextAlignmentOptions.TopLeft;
+        RefreshLetters();
 
-        _notePrompt = UIFactory.CreateText(parent, "NotePrompt", "Click the note to open the hotel", 22f, TextAlignmentOptions.Center);
+        _notePrompt = UIFactory.CreateText(parent, "NotePrompt", Localization.Get("opening.prompt_note"), 22f, TextAlignmentOptions.Center);
         UIFactory.SetRect(_notePrompt.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, 30f), new Vector2(600f, 40f));
         _notePrompt.color = CAPTION_COLOR;
+    }
+
+    public static void SetNoteText(TMP_Text body, string lines)
+    {
+        body.text = BuildRuledText(lines, NOTE_LINE_GAPS, NOTE_FONT_SIZE);
+    }
+
+    private void RefreshLetters()
+    {
+        SetNoteText(_noteBody, StoryLines.NoteLines);
+        _guideBody.text = BuildRuledText(StoryLines.GuideBody, GUIDE_LINE_GAPS, GUIDE_FONT_SIZE);
+        _guideTitle.text = $"<b>{StoryLines.GuideTitle}</b>";
+    }
+
+    public static RectTransform CreateStandaloneNote(Transform parent, string name, Sprite noteSprite, string lines)
+    {
+        Image page = UIFactory.CreatePanel(parent, name, Color.white);
+        page.sprite = noteSprite;
+        page.raycastTarget = false;
+        RectTransform rect = page.rectTransform;
+        UIFactory.SetRect(rect, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(NOTE_WIDTH, NOTE_WIDTH * NOTE_ASPECT));
+        rect.pivot = new Vector2(0.5f, 0.5f);
+
+        string text = BuildRuledText(lines, NOTE_LINE_GAPS, NOTE_FONT_SIZE);
+        TextMeshProUGUI body = UIFactory.CreateText(rect, $"{name}Text", text, NOTE_FONT_SIZE, TextAlignmentOptions.TopLeft);
+        body.margin = NOTE_MARGIN;
+        body.fontStyle = FontStyles.Italic;
+        body.color = INK_COLOR;
+        return rect;
     }
 
     private static string BuildRuledText(string body, List<float> gaps, float fontSize)
@@ -393,9 +430,11 @@ public class UI_Opening : MonoBehaviour
         ShowPart(_countdown);
         try
         {
+            _skipButton.SetActive(false);
             AudioDirector.Instance.SetLoop(ESound.Projector, true);
             await PlayCountdownAsync(token);
             AudioDirector.Instance.SetLoop(ESound.Projector, false);
+            _skipButton.SetActive(true);
             await PlayElevatorAsync(token);
             await PlayNoteAsync(token);
         }
@@ -461,7 +500,8 @@ public class UI_Opening : MonoBehaviour
     {
         ShowPart(_letters.gameObject);
         _notePrompt.gameObject.SetActive(true);
-        _notePrompt.text = "Click the letter to read on";
+        RefreshLetters();
+        _notePrompt.text = Localization.Get("opening.prompt_letter");
         _isGuideShown = false;
         _note.SetAsLastSibling();
         _note.anchoredPosition = Vector2.zero;
@@ -487,11 +527,11 @@ public class UI_Opening : MonoBehaviour
         {
             image.color = FLOOR_LIT_COLOR;
             AudioDirector.Instance.Play(ESound.ElevatorDing);
-            _caption.text = $"Ding. Floor {floor}. Rooms {floor}01 to {floor}04. All quiet.";
+            _caption.text = Localization.Format("opening.caption_floor", floor);
             return;
         }
 
-        _caption.text = "The lights flicker. The F door won't open.";
+        _caption.text = Localization.Get("opening.caption_f");
         AudioDirector.Instance.Play(ESound.Scared);
         _flickerTween?.Kill();
         image.color = _floorColor;
@@ -525,7 +565,7 @@ public class UI_Opening : MonoBehaviour
         if (!_isGuideShown)
         {
             _isGuideShown = true;
-            _notePrompt.text = "Click the guide to open the hotel";
+            _notePrompt.text = Localization.Get("opening.prompt_guide");
             _noteTween?.Kill();
             _noteTween = DOTween.Sequence()
                 .Append(_note.DOAnchorPos(NOTE_SLIDE_POSITION, NOTE_FLIP_SECONDS).SetEase(Ease.OutQuad))

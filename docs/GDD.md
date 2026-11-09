@@ -47,9 +47,9 @@ Nov 6, 2026 · @jump
 
 ### 스토리
 
-플레이어는 할머니의 오래된 호텔을 물려받습니다. 엘리베이터에는 4 대신 F가 적혀 있고, 그 층은 아무도 들어가지 않습니다. 할머니의 쪽지에는 "No number is unlucky. Only unloved."라고 적혀 있습니다.
+플레이어는 할머니의 오래된 호텔을 물려받습니다. 엘리베이터에는 4 대신 F가 적혀 있고, 그 층은 아무도 들어가지 않습니다. 엔딩에서 할머니의 답장이 그 층을 40년 동안 두려워했다고 고백하고, 마지막 문장 "No number is unlucky. Only unloved."로 이어집니다.
 
-오프닝의 쪽지가 한 줄로 배경을 설명합니다. "In parts of Asia, 4 sounds like the word for death. So this building has no fourth floor. Only F." 이 문장 덕분에 미신을 모르는 심사위원도 설정을 바로 이해합니다.
+오프닝의 쪽지가 4의 두 얼굴을 함께 보여줍니다. "Here, 4 sounds like death, so we call that floor F. Yet my clover has four leaves. F isn't cursed. Just lonely." 미신을 모르는 심사위원도 설정을 바로 이해하고, 같은 4가 네잎클로버에서는 행운이라는 복선과 엔딩의 "unloved"로 이어지는 "lonely"가 처음부터 깔립니다.
 
 ### 오프닝: 4가 없는 카운트다운
 
@@ -65,7 +65,7 @@ Nov 6, 2026 · @jump
 
 할머니의 쪽지에는 "일주일만 호텔을 맡아 달라"는 부탁을 넣습니다. 밤이 7개라는 것을 화면의 진행 숫자 대신 이야기로 알려줍니다.
 
-엔딩은 7일차 결과 뒤 호텔이 어두워지고, 1층부터 F층까지 층마다 방 불이 켜지며 손님들이 문 앞에서 환호하는 장면으로 시작합니다. F층에서는 리본 장식(M34)이 걸리고 잠시 머뭅니다. 카메라가 엘리베이터 F 버튼으로 다가가고, F판이 떨어지며 버튼이 금색 4로 바뀐 뒤 호텔 전체로 물러납니다. 이어서 다음 날 아침 책상 위 신문 컷신이 나옵니다. 책상에는 호출 벨(M16), 복주머니(M32), 열쇠(M18)가 놓여 있고, 책상만 스포트라이트로 비춘 채 카메라가 신문으로 다가가 "Floor 4 opens at last" 헤드라인을 보여줍니다. 마지막으로 같은 카운트다운을 `5, 4, 3, 2, 1`로 다시 보여주고, 4에서 오프닝과 같은 원이 열린 뒤 화면 전체로 넓어지며 네잎클로버 화분 전체가 드러나고 4가 온전한 화음으로 울립니다. 엔딩 대사와 기록이 검은 화면에 나온 뒤 크레딧이 서서히 나타납니다. 오프닝의 원은 이 장면의 떡밥입니다. 표현은 "세상에서 4가 사라졌다"가 아니라 "이 호텔이 4를 피한다"로 유지합니다. 104호처럼 4가 든 방은 그대로 있기 때문입니다.
+엔딩은 7일차 결과 뒤 호텔이 어두워지고, 1층부터 F층까지 층마다 방 불이 켜지며 손님들이 문 앞에서 환호하는 장면으로 시작합니다. F층에서는 리본 장식(M34)이 걸리고 잠시 머뭅니다. 카메라가 엘리베이터 F 버튼으로 다가가고, F판이 떨어지며 버튼이 금색 4로 바뀐 뒤 호텔 전체로 물러납니다. 이어서 다음 날 아침 책상 위 신문 컷신이 나옵니다. 책상에는 호출 벨(M16), 복주머니(M32), 열쇠(M18)가 놓여 있고, 책상만 스포트라이트로 비춘 채 카메라가 신문으로 다가가 "Floor 4 opens at last" 헤드라인을 보여줍니다. 마지막으로 같은 카운트다운을 `5, 4, 3, 2, 1`로 다시 보여주고, 4에서 오프닝과 같은 원이 열린 뒤 화면 전체로 넓어지며 카메라가 화분 아래에서 위로 물러나 네잎클로버 화분 전체가 드러나고 4가 온전한 화음으로 울립니다. 이어서 오프닝과 같은 쪽지에 쓴 할머니의 답장이 떨어져 5초 머뭅니다. 엔딩 대사와 기록이 검은 화면에 나온 뒤 크레딧이 서서히 나타납니다. 오프닝의 원은 이 장면의 떡밥입니다. 표현은 "세상에서 4가 사라졌다"가 아니라 "이 호텔이 4를 피한다"로 유지합니다. 104호처럼 4가 든 방은 그대로 있기 때문입니다.
 
 ### 한 밤의 흐름
 
@@ -86,7 +86,7 @@ Nov 6, 2026 · @jump
 
 일주일의 전반부는 F층을 빼고 쉬운 손님으로 규칙을 가르칩니다. 4일차에 손님이 늘어 F층을 열어야 하고, 플레이어는 숙박 후기로 4의 소문을 바꿉니다. 7일차에는 F판을 떼고 마침내 401\~404호를 달고 만실을 맞습니다. 마지막 장면은 온전한 카운트다운 뒤에 엘리베이터 F 버튼이 4로 바뀌는 것입니다.
 
-F층 복도에는 처음부터 작은 네잎클로버가 놓여 있습니다. 잎이 네 장이라서 행운이 되는 물건이므로, 4가 원래 행운일 수 있다는 복선입니다. 엔딩에서 카메라가 이 클로버를 비추며 설명 없이 주제를 전달합니다.
+층마다 엘리베이터 옆에 작은 협탁이 있고, 1~3층 협탁에는 꽃병이, F층 협탁에는 클로버 화분이 놓여 있습니다. F층 화분(M43)에는 처음엔 작은 싹(M44)만 있고, F층의 좋은 밤이 3번 쌓일 때마다 잎 두 장(M45), 잎 세 장(M46)으로 식물만 바뀌며 자랍니다. 9번째에는 화분째 온전한 네잎클로버(M30)로 바뀝니다. 단계가 오르는 밤에는 식물이 통통 튀며 자란 것을 보여줍니다. 클로버는 4라서 특별한 것이 아니라 아껴 준 만큼 자라는 물건이며, 손님마다 무서워하는 숫자가 다르듯 어떤 숫자든 의미는 사람이 붙인다는 주제를 보여줍니다. 오프닝 편지가 "Yet my clover has four leaves."로 이 클로버를 짚고, 2일차 시작 문구가 다시 떠올리게 하며, 엔딩에서 카메라가 이 클로버를 비춥니다.
 
 ### 첫 1분
 
@@ -152,7 +152,7 @@ F는 숫자가 아니므로 행운이나 공포로 세지 않고, 자릿수 합�
 | 나사를 푸는 동안 그 방 손님이 내다봄 | 들킴. 교체가 취소되고 드라이버는 그대로 |
 | 3번 들킴 | 불만 3건, 영업 정지 컷신 뒤 그 밤을 다시 함 |
 
-손님이 든 방은 외벽과 문이 생겨 안이 보이지 않습니다. 깨어 있으면 문 아래로 빛이 새고, 잠들면 빛이 꺼집니다. 내다보기 1초 전에 문틈에 작은 네모 불빛이 먼저 켜지고, 이어서 문이 덜컹거리며 사각형 빛이 아래로 쭉 새어 나오며, 그 뒤 문이 열리면 빛이 부채꼴로 바닥에 퍼지고 손님이 잠시 나왔다 들어갑니다. 빛은 실시간 조명 대신 발광 재질로 표현합니다. 깨어 있는 시간, 내다보는 간격과 시간은 밤 데이터로 정하고, 뒤의 밤일수록 내다보는 간격이 짧아집니다.
+손님이 든 방은 외벽과 문이 생겨 안이 보이지 않습니다. 깨어 있으면 문 아래로 빛이 새고, 잠들면 빛이 꺼집니다. 내다보기 1.6초 전부터 방 불빛이 깜빡이고 문틈에 작은 네모 불빛이 먼저 켜지며, 이어서 문이 덜컹거리며 사각형 빛이 아래로 쭉 새어 나오며, 그 뒤 문이 열리면 빛이 부채꼴로 바닥에 퍼지고 손님이 잠시 나왔다 들어갑니다. 빛은 실시간 조명 대신 발광 재질로 표현합니다. 깨어 있는 시간, 내다보는 간격과 시간은 밤 데이터로 정하고, 뒤의 밤일수록 내다보는 간격이 짧아집니다.
 
 ### Jackpot 선물
 
@@ -180,12 +180,12 @@ Jackpot을 받은 손님은 감사의 뜻으로 행운의 드라이버를 하나
 1. 불만이 3건 쌓이면 그 자리에서 영업 정지되고 그 밤을 다시 합니다.
 2. 모든 손님이 체크인한 뒤 마감 버튼을 누르면 소등합니다.
 3. 소등 순간의 번호판으로 손님별 별을 합산합니다.
-4. 실제 4층의 Lucky와 Jackpot 손님 수를 셉니다.
+4. 예민한 손님은 바로 옆방(같은 층, 문 번호 1 차이) 손님이 Scared이면 그 수만큼 결과가 한 단계씩 내려갑니다. 한 층의 네 방이 모두 Lucky 이상이면 그 층마다 별 +2를 더합니다. 그다음 실제 4층의 Lucky와 Jackpot 손님 수를 셉니다.
 5. 별 목표와 F층 목표를 모두 충족하면 성공입니다.
 
 ## 4. 콘텐츠
 
-**손님은 3종, 밤은 7개이며 모든 밤은 번호판을 고치지 않으면 깰 수 없도록 맞췄습니다.** 아래 수치는 탐색 시뮬레이터로 확인했습니다. 시뮬레이터는 불빛과 내다보기를 다루지 않으므로, 내다보는 간격과 난이도는 사람의 플레이 테스트로 맞춥니다.
+**손님은 4종, 밤은 7개이며 모든 밤은 번호판을 고치지 않으면 깰 수 없도록 맞췄습니다.** 아래 수치는 탐색 시뮬레이터로 확인했습니다. 시뮬레이터는 불빛과 내다보기를 다루지 않으므로, 내다보는 간격과 난이도는 사람의 플레이 테스트로 맞춥니다.
 
 ### 손님 유형
 
@@ -194,6 +194,7 @@ Jackpot을 받은 손님은 감사의 뜻으로 행운의 드라이버를 하나
 | 믿는 손님 (Believer) | 1일차 | 행운 숫자와 공포 숫자를 하나씩 가짐 | 어느 방의 어느 칸을 고칠까 |
 | 수집가 (Collector) | 3일차 | 어떤 숫자든 2칸이 같으면 +4, 3칸이 같으면 +6 | 같은 숫자가 겹치는 방을 누구에게 줄까 |
 | 회의론자 (Skeptic) | 5일차 | 항상 +1. 번호판에 4가 있으면 +2 | 4가 보이는 방에서 행운을 증명 |
+| 예민한 손님 (Light sleeper) | 3일차 | 믿는 손님과 같은 점수. 바로 옆방 손님이 Scared이면 결과가 한 단계 내려감 | 옆방에 누구를 넣고, 누구를 겁주지 말까 |
 
 행운의 의미는 사람의 믿음으로만 표현합니다. 국적이나 인종을 손님 시각에 연결하지 않아 고정관념과 차별 표현을 피합니다.
 
@@ -227,17 +228,17 @@ Jackpot을 받은 손님은 감사의 뜻으로 행운의 드라이버를 하나
 
 ### 밤별 손님 데이터
 
-화면의 밤 표시는 Night 1, 2, 3, F, 5, 6, 7입니다. 4일차를 F로 표시하고, 엔딩에서 4로 바뀝니다. 표기는 행운/공포입니다. 8/4는 8을 믿고 4를 피하는 손님입니다. C는 수집가, S는 회의론자입니다. 손님은 표의 순서대로 도착합니다.
+화면의 밤 표시는 Night 1, 2, 3, F, 5, 6, 7입니다. 4일차를 F로 표시하고, 엔딩에서 4로 바뀝니다. 표기는 행운/공포입니다. 8/4는 8을 믿고 4를 피하는 손님입니다. C는 수집가, S는 회의론자, z가 붙은 손님은 예민한 손님입니다. 손님은 표의 순서대로 도착합니다.
 
 | 밤 | 손님 목록 (도착 순서) |
 | --- | --- |
 | 1 | 3/4, 2/4, 7/4 |
 | 2 | 8/4, 7/4, 2/9, 3/4, 1/3 |
-| 3 | 8/4, 7/4, 9/4, 5/4, 2/9, C, 6/4 |
-| 4 | 8/4, 7/4, 7/9, 9/4, 5/4, 6/4, 3/4, 1/4, C, 2/9 |
-| 5 | 8/4, 8/9, 7/4, 7/3, 9/4, 5/4, 6/4, 2/9, S, 1/4, C, 3/9 |
-| 6 | 8/9, 8/3, 7/9, 7/4, 9/3, 5/9, 6/4, 4/9, 3/4, 2/4, 1/9, S, C, 6/9 |
-| 7 | 4/9, 4/3, 4/9, 4/0, 8/9, 8/3, 7/9, 7/3, 9/3, 5/9, 6/3, 2/9, 3/9, 5/4, C, 2/3 |
+| 3 | 8/4, 7/4z, 9/4, 5/4, 2/9, C, 6/4 |
+| 4 | 8/4, 7/4z, 7/9, 9/4, 5/4, 6/4, 3/4, 1/4, C, 2/9 |
+| 5 | 8/4, 8/9, 7/4z, 7/3, 9/4, 5/4, 6/4, 2/9, S, 1/4, C, 3/9 |
+| 6 | 8/9, 8/3, 7/9, 7/4z, 9/3, 5/9, 6/4, 4/9, 3/4, 2/4, 1/9, S, C, 6/9 |
+| 7 | 4/9, 4/3, 4/9, 4/0, 8/9, 8/3z, 7/9, 7/3, 9/3, 5/9, 6/3, 2/9, 3/9, 5/4, C, 2/3 |
 
 ### 밤별 밸런스 검증 결과
 
@@ -257,8 +258,8 @@ Jackpot을 받은 손님은 감사의 뜻으로 행운의 드라이버를 하나
 
 | 시점 | 대사 |
 | --- | --- |
-| 오프닝 쪽지 | "Please look after my hotel for one week. Just seven nights." |
-| 오프닝 | "In parts of Asia, 4 sounds like the word for death. So this building has no fourth floor. Only F." |
+| 오프닝 쪽지 | "Please mind my hotel for seven nights." |
+| 오프닝 | "Here, 4 sounds like death, so we call that floor F." / "Yet my clover has four leaves." / "F isn't cursed. Just lonely." |
 | 지침서 제목 | "A few hotel secrets" |
 | 지침서 | "Love and fear live in numbers." / "A plate is only a plate." / "Numbers climb the hall." / "Mind the lit rooms." / "Be kind to F." (규칙을 직접 설명하지 않고 힌트만 줌) |
 | F층 목표 표기 | "Good nights on F" (F층의 Lucky와 Jackpot 손님 수. 할머니의 소원으로 연결) |
@@ -266,12 +267,15 @@ Jackpot을 받은 손님은 감사의 뜻으로 행운의 드라이버를 하나
 | 번호판 힌트 | "Same room. New number." 보조 문장: "Click a digit on an empty room's plate to change it." 맞는 빈 방이 없을 때 나옴 |
 | 1일차 불빛 | "Guests sleep with one eye open. Work in the dark." 보조 문장: "Lit rooms are awake. Change plates only when the light is out." |
 | 1일차 마감 | "Everyone is in. Close for the night when the stars look right." |
-| 4일차 시작 | "We are out of rooms. Grandma's key opens F. If one guest sleeps well up there, people will start talking." |
+| 2일차 시작 | "Nana's clover keeps watch from the desk. Four leaves, still green." |
+| 3일차 시작 | "F is still boarded up. Nobody has slept there in forty years." |
+| 4일차 시작 | "We are out of rooms. Nana's key opens F. If one guest sleeps well up there, people will start talking." |
 | 5일차 시작 | "Word got around. Tonight they peek more often." |
 | 6일차 시작 | "Someone asked for F. By name." |
 | 7일차 시작 | "Tonight we take the F down." |
 | 영업 정지 다음 신문 | "Hotel closed after complaints. Reopens tonight." |
 | 실패 | "Bad night. The numbers go back at dawn. Try again." |
+| 엔딩 할머니 답장 | "I hid that floor for forty years, afraid of a single number. You just loved it. Thank you." (forty에도 4가 들어 있음) |
 | 엔딩 | "No number is unlucky. Only unloved." |
 | 엔딩 신문 헤드라인 | "Floor 4 opens at last" / "The hotel that hid a number now has a fourth floor." |
 | 타이틀 | "Floor F" / "A grand hotel with no fourth floor." / 안내 문구 "Click the hotel to open" |
@@ -313,7 +317,7 @@ Jackpot을 받은 손님은 감사의 뜻으로 행운의 드라이버를 하나
 | 행운 숫자 일치 | 해당 칸 금빛 강조 | 소리 없음 (체크인 소리와 겹쳐 S06은 쓰지 않음) |
 | 공포 숫자 일치 | 해당 칸 빨간 강조 | 낮은 둥 소리 |
 | 체크인 | 손님이 방 안에서 Idle 동작 | 톡 놓이는 소리 |
-| 번호판 교체 | 번호판이 한 바퀴 돌고 드라이버가 빠짐 | 나사 소리 |
+| 번호판 교체 | 번호판이 한 바퀴 돌고 드라이버가 빠짐. 손님이 든 방이면 별 줄이 튀고 옆에 +1, -1이 떠오름 | 나사 소리, 별이 오르면 밝은 차임, 내리면 낮은 둥 |
 | 들킴 | 문을 연 손님 머리 위에 @#$%! 말풍선, 교체 취소, 불만 1건 | 작은 헛기침 |
 | 3번 들킴 | 영업 정지 컷신: 전화 벨, 불만 쪽지, CLOSED 도장 | 경고 벨 |
 | 밤 결과 | Scared, Calm, Lucky, Jackpot 순으로 같은 결과의 방이 한 번에 켜지고 손님이 동작 | 결과 종류마다 한 번, 음계 상승 |
@@ -426,11 +430,26 @@ M01의 리깅과 Humanoid 설정은 성공했습니다. 다른 모델의 자동 
 
 | 용도 | 글꼴 | 이유 |
 | --- | --- | --- |
-| 제목, 신문 헤드라인, 엔딩 | Limelight | 1920년대 아르데코 호텔 간판 느낌 |
+| 제목, 밤 신문 헤드라인 | Limelight | 1920년대 아르데코 호텔 간판 느낌 |
+| 엔딩 신문 헤드라인 | Playfair Display SC (Black) | 대비가 강한 대문자 세리프로 신문 1면 제목 느낌 |
 | 번호판 숫자 | Oswald (Bold) | 좁고 굵어 세 자리 숫자가 작은 화면에서도 잘 읽힘 |
 | 손님 카드, 안내, 설정 | Lora | 손글씨에 가까운 세리프로 편지와 신문 분위기에 맞음 |
 
-Lora를 TMP 기본 글꼴로 지정하고(굵게는 Lora Bold), Limelight와 Oswald는 필요한 글자에만 지정합니다. 글꼴 에셋은 동적 SDF로 만들어 ASCII를 미리 넣었습니다.
+Lora를 TMP 기본 글꼴로 지정하고(굵게는 Lora Bold), Limelight, Oswald, Playfair Display SC는 필요한 글자에만 지정합니다. 글꼴 에셋은 동적 SDF로 만들어 ASCII를 미리 넣었습니다.
+
+한국어 글꼴은 각 영문 글꼴의 대체 글꼴(fallback)로 연결해, 같은 글자 상자에서 영문은 원래 글꼴로, 한글은 짝이 되는 한국어 글꼴로 나옵니다.
+
+| 영문 글꼴 | 한국어 글꼴 | 이유 |
+| --- | --- | --- |
+| Lora, Oswald | 고운바탕 (Regular, Bold) | 따뜻하고 읽기 편한 바탕체로 편지와 안내에 맞음 |
+| Limelight | 송명 | 제목에 어울리는 장식적인 명조 |
+| Playfair Display SC | 나눔명조 ExtraBold | 신문 1면 제목 같은 굵은 명조 |
+
+한국어 글꼴은 `strings_ko.json`에 쓰인 글자만 정적 SDF 아틀라스로 구워 빌드 크기를 줄입니다. 한국어 문구를 바꾸면 에디터 메뉴 FloorF/Build Korean Fonts를 다시 실행합니다.
+
+### 다국어
+
+영어와 한국어를 지원합니다. 화면 문구는 `Assets/03. Data/strings_en.json`, `strings_ko.json`에 같은 키로 두고 코드에는 키만 씁니다. 처음 실행하면 브라우저 언어가 한국어일 때 한국어로 시작하고, 설정창의 언어 버튼으로 바꾸면 선택을 저장합니다. 번호판, 행운과 공포 숫자, 게임 이름 Floor F와 로고는 번역하지 않습니다. 한국어에서도 F는 Four의 F이고, 엔딩 답장의 "사십 년"에 4(사)가 들어가는 장치를 살립니다.
 
 타이틀에는 시작 버튼이 없습니다. 배경 그림의 호텔이 버튼이며, 마우스를 올리면 창문 불빛이 밝아지고 누르면 문 소리와 함께 정문에 불이 켜진 뒤 오프닝으로 넘어갑니다. 화면 아래 가운데에 "— Click the hotel to open —" 안내가 어두운 그림자 위에서 천천히 깜빡입니다. 열쇠패(I18)는 쓰지 않습니다. 아래 접수대 구역은 I19를 화면 전체 폭으로 늘려 깔고, 그 위에 Restart night, 손님 카드, 대기 인원 놋쇠판, 데스크 벨(I21)을 올립니다. 오프닝 Skip 글자 옆에는 I17 화살표를 붙입니다. 2D UI 이미지는 버튼(I12)과 패널(I13)을 9분할로 늘려 씁니다. 버튼은 높이에 맞춰 테두리 크기를 자동으로 맞춥니다. 작은 숫자 버튼과 엘리베이터 버튼은 I11, 설정창 아이콘은 I14·I15, 첫 밤 안내 띠는 I16, 설정 종 줄은 I09입니다. 숫자 고르기 판, Stars·Complaints 목표 판, 밤 결과창은 I20 나무판에 크림색 글자를 씁니다.
 
@@ -451,13 +470,13 @@ Lora를 TMP 기본 글꼴로 지정하고(굵게는 Lora Bold), Limelight와 Osw
 | M27 | 판자 댄 문 | Model\_M27\_BoardedDoor.fbx | small wooden door covered with nailed planks | 믿음 0\~2의 F층 | P1 |
 | M28 | 먼지 덮개 | Model\_M28\_DustSheet.fbx | old white dust sheet draped over a small bed | 믿음 0\~2의 F층 | P1 |
 | M29 | 새 카펫 | Model\_M29\_Carpet.fbx | small plush red hallway carpet runner with gold border | 믿음 6 이상의 F층 복도 | P1 |
-| M30 | 네잎클로버 | Model\_M30\_Clover.fbx | small four-leaf clover in a tiny pot | F층 복도, 엔딩 클로즈업 | P1 |
+| M30 | 네잎클로버 | Model\_M30\_Clover.fbx | small four-leaf clover in a tiny pot | F층 협탁 화분 4단계, 엔딩 클로즈업 | P1 |
 | M31 | 말굽 | Model\_M31\_Horseshoe.fbx | small brass horseshoe wall decoration | 로비 벽의 행운 소재 | P2 |
 | M32 | 복주머니 | Model\_M32\_LuckyPouch.fbx | small Korean silk lucky pouch with gold embroidery and knotted drawstring | 프런트 데스크의 행운 소재 | P2 |
 | M33 | 호텔 간판 틀 | Model\_M33\_HotelSign.fbx | blank grand hotel sign board with gold frame, empty surface | 지붕 위, 글자는 Unity 텍스트 | P1 |
 | M34 | 리본과 꽃 장식 | Model\_M34\_Garland.fbx | small ribbon and flower garland | 엔딩의 4층 복도 | P1 |
 
-방 안에는 침대(M07, M23), 협탁(M08), 스탠드(M09), 안락의자(M10), 액자(M26)를 방마다 조합을 바꿔 둡니다. 닫힌 방은 먼지 덮개(M28)를 씌운 침대만 보입니다. F층은 믿음 6 이상이면 화분(M19)을 두고, 엔딩에는 리본 장식(M34)을 겁니다. 판자 댄 문(M27)과 카펫(M29)은 아직 쓰지 않습니다. 엘리베이터 각 층에는 엘리베이터 문(M13)을 달고 층 버튼은 문 위에 둡니다. 지붕은 지붕 모델(M20) 하나를 호텔 폭에 맞춰 사다리꼴 옆면이 정면을 보게 세워 올립니다. 호텔 양 끝에는 기둥(M42)을 층마다 하나씩 4단으로 쌓습니다. 호텔 간판(M33)과 말굽(M31)은 쓰지 않습니다.
+방 안에는 침대(M07, M23), 협탁(M08), 스탠드(M09), 안락의자(M10), 액자(M26)를 방마다 조합을 바꿔 둡니다. 닫힌 방은 먼지 덮개(M28)를 씌운 침대만 보입니다. F층은 믿음 6 이상이면 화분(M19)을 두고, 엔딩에는 리본 장식(M34)을 겁니다. 방 조합에는 작은 책상(M24)과 원형 러그(M25)를 섞고, 일부 방에는 꽃병(M19)을 장식으로 둡니다. F층은 믿음 0~2이면 빈 방에 판자 댄 문(M27)이 서 있고, 믿음 6 이상이면 꽃병과 새 카펫(M29)이 놓입니다. 엘리베이터 각 층에는 엘리베이터 문(M13)을 달고 층 버튼은 문 위에 둡니다. 지붕은 지붕 모델(M20) 하나를 호텔 폭에 맞춰 사다리꼴 옆면이 정면을 보게 세워 올립니다. 호텔 양 끝에는 벽면을 세우고 그 앞에 기둥(M42)을 층마다 하나씩 4단으로 쌓습니다. 방과 방 사이는 두꺼운 벽 한 장으로 나눕니다. 호텔 간판(M33)과 말굽(M31)은 쓰지 않습니다.
 
 ### 밤 배경 에셋
 
@@ -472,6 +491,10 @@ Lora를 TMP 기본 글꼴로 지정하고(굵게는 Lora Bold), Limelight와 Osw
 | M40 | 돌 화분 | Model\_M40\_StoneUrn.fbx | classic cream stone garden urn planter on a short pedestal, filled with a round trimmed dark green shrub | 정문 쪽 난간 끝 장식 | P2 |
 | M41 | 공원 벤치 | Model\_M41\_Bench.fbx | small park bench with dark green wooden slats and black curled cast-iron legs and armrests | 나무 아래 장식 | P2 |
 | M42 | 정면 기둥 | Model\_M42\_Pillar.fbx | tall slender cream stone hotel column with a gold corinthian capital and a square gold base, smooth fluted shaft, full column visible, no ground | 호텔 양 끝, 층마다 하나씩 4단으로 쌓음 | P1 |
+| M43 | 클로버 화분 | Model\_M43\_CloverPot.fbx | small round polished gold flower pot with swirling vine relief, a dark green enamel band around the rim and the base, three tiny gold lion-head feet, filled with dark soil, empty, no plant | F층 협탁 화분 1~3단계. 식물만 위에 바꿔 끼움 | P1 |
+| M44 | 클로버 1단계 (싹) | Model\_M44\_CloverSprout.fbx | one tiny pale green clover sprout with a single small round leaf on a short thin stem, no pot, no soil | F층 화분 1단계 | P1 |
+| M45 | 클로버 2단계 (잎 두 장) | Model\_M45\_CloverTwoLeaves.fbx | a short thin green stem with two small heart-shaped clover leaves, no pot, no soil | F층 화분 2단계 | P1 |
+| M46 | 클로버 3단계 (잎 세 장) | Model\_M46\_CloverThreeLeaves.fbx | a green stem with an ordinary three-leaf clover, three heart-shaped leaves, no pot, no soil | F층 화분 3단계. 4단계는 화분째 M30으로 바뀜 | P1 |
 
 배경 모델은 삼각형 5천 개 이하로 줄여서 내보냅니다. 지면이나 받침판은 넣지 않습니다. Unity에서 높이를 맞추므로 크기는 상관없습니다.
 
@@ -668,7 +691,7 @@ docs/
       "AwakeSeconds": 3.5,
       "PeekIntervalSeconds": 6,
       "PeekSeconds": 2,
-      "PeekWarningSeconds": 1,
+      "PeekWarningSeconds": 1.6,
       "UnscrewSeconds": 1.2,
       "StrikeLimit": 3,
       "Guests": [
@@ -717,7 +740,7 @@ public NightResult NightResolver.Evaluate(HotelState state);
 
 ### 화면 상태
 
-Title, Opening, Planning, NightReveal, NightResult, Ending, Credits의 7개 상태입니다. NightResult가 실패면 Planning으로, 성공이면 다음 밤의 Planning으로 돌아갑니다. 7일차 성공 뒤에는 Ending으로 넘어갑니다.
+Title, Opening, Planning, NightReveal, NightResult, Ending, Credits의 7개 상태입니다. NightResult가 실패면 Planning으로, 성공이면 다음 밤의 Planning으로 돌아갑니다. 7일차 성공 뒤에는 Ending으로 넘어갑니다. 테스트용으로 Unity 에디터 플레이 중에만 상단 메뉴 FloorF > Debug에서 원하는 밤(1, 4, 5, 6, 7일차)이나 엔딩으로 바로 갈 수 있습니다. 이 코드는 빌드에 들어가지 않습니다.
 
 ### Web 빌드 설정
 

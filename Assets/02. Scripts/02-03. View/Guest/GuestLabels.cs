@@ -6,6 +6,8 @@ public static class GuestLabels
         {
             case EGuestType.Believer:
                 return $"{guest.Lucky}!";
+            case EGuestType.Sleeper:
+                return $"{guest.Lucky}z";
             case EGuestType.Collector:
                 return "==";
             default:
@@ -18,11 +20,13 @@ public static class GuestLabels
         switch (guest.GuestType)
         {
             case EGuestType.Believer:
-                return $"<b>Loves {guest.Lucky}</b>\nFears {guest.Fear}";
+                return Localization.Format("guest.believer", guest.Lucky, guest.Fear);
+            case EGuestType.Sleeper:
+                return Localization.Format("guest.sleeper", guest.Lucky, guest.Fear);
             case EGuestType.Collector:
-                return "<b>Collector</b>\nLikes repeated digits";
+                return Localization.Get("guest.collector");
             default:
-                return "<b>Skeptic</b>\nExtra star if the plate has a 4";
+                return Localization.Get("guest.skeptic");
         }
     }
 }

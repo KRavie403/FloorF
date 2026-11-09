@@ -13,9 +13,13 @@ public class UI_Hud : MonoBehaviour
     private const float NEWSPAPER_WIDTH = 190f;
     private const float NEWSPAPER_ASPECT = 977f / 939f;
     private const float NEWSPAPER_TILT = 3f;
-    private const float HEADLINE_TILT = 8f;
+    private const float HEADLINE_TILT = 7f;
 
     private const float BOARD_SLICE_SCALE = 3.4f;
+    private const float GOALS_FONT_SIZE = 18f;
+    private const float GOALS_KOREAN_FONT_SIZE = 14.5f;
+    private const float GOALS_KOREAN_RAISE = 5f;
+    private const string GIFT_KOREAN_OFFSET = "<voffset=0.35em>";
 
     private static readonly Color GOOD_COLOR = new Color(0.6f, 0.95f, 0.5f);
     private static readonly Color BAD_COLOR = new Color(1f, 0.5f, 0.42f);
@@ -23,7 +27,7 @@ public class UI_Hud : MonoBehaviour
     private static readonly Vector2 HEADLINE_MIN = new Vector2(0.11f, 0.53f);
     private static readonly Vector2 HEADLINE_MAX = new Vector2(0.89f, 0.79f);
     private const float HEADLINE_SPLIT = 0.48f;
-    private const float HEADLINE_TITLE_TOP = 0.92f;
+    private const float HEADLINE_TITLE_TOP = 0.86f;
     private const float HEADLINE_LINE_BOTTOM = 0.12f;
     private const float RESTART_BORDER_SCALE = 1.5f;
     private const float BELL_SIZE = 86f;
@@ -37,6 +41,7 @@ public class UI_Hud : MonoBehaviour
     private TextMeshProUGUI _newspaper;
     private TextMeshProUGUI _newspaperLine;
     private TextMeshProUGUI _goals;
+    private Vector4 _goalsMargin;
     private TextMeshProUGUI _screws;
     private RectTransform _screwPanel;
     private TextMeshProUGUI _message;
@@ -55,6 +60,7 @@ public class UI_Hud : MonoBehaviour
     {
         GameFlow.Instance.OnHotelChanged += RefreshHud;
         GameFlow.Instance.OnStateChanged += RefreshState;
+        Localization.Instance.OnLanguageChanged += RefreshHud;
         GameFlow.Instance.OnMessage += ShowMessage;
     }
 
@@ -64,6 +70,11 @@ public class UI_Hud : MonoBehaviour
         if (GameFlow.HasInstance)
         {
             UnsubscribeFlow();
+        }
+
+        if (Localization.HasInstance)
+        {
+            UnsubscribeLanguage();
         }
     }
 
@@ -101,7 +112,7 @@ public class UI_Hud : MonoBehaviour
             _goals.color = UIFactory.CREAM_COLOR;
             _goals.enableAutoSizing = true;
             _goals.fontSizeMin = 12f;
-            _goals.fontSizeMax = 18f;
+            _goals.fontSizeMax = GOALS_FONT_SIZE;
         }
         else if (UIFactory.SetPanelSkin(goals))
         {
@@ -109,12 +120,13 @@ public class UI_Hud : MonoBehaviour
             _goals.color = UIFactory.INK_COLOR;
             _goals.enableAutoSizing = true;
             _goals.fontSizeMin = 12f;
-            _goals.fontSizeMax = 18f;
+            _goals.fontSizeMax = GOALS_FONT_SIZE;
         }
 
         Image screws = UIFactory.CreatePanel(transform, "Screwdrivers", UIFactory.PANEL_COLOR);
         UIFactory.SetRect(screws.rectTransform, new Vector2(1f, 0.5f), new Vector2(-12f, 40f), new Vector2(170f, 64f));
         _screwPanel = screws.rectTransform;
+        _goalsMargin = _goals.margin;
         _screws = UIFactory.CreateText(screws.transform, "ScrewdriversText", "", 20f, TextAlignmentOptions.Center);
         if (UIFactory.SetPanelSkin(screws))
         {
@@ -127,7 +139,8 @@ public class UI_Hud : MonoBehaviour
             _screws.fontSizeMax = 20f;
         }
 
-        _restart = UIFactory.CreateButton(transform, "RestartNightButton", "Restart night", 20f, () => GameFlow.Instance.Retry());
+        _restart = UIFactory.CreateButton(transform, "RestartNightButton", "", 20f, () => GameFlow.Instance.Retry());
+        LocalizedText.Attach(_restart.GetComponentInChildren<TextMeshProUGUI>(), "hud.restart");
         UIFactory.SetRect((RectTransform)_restart.transform, new Vector2(0f, 0f), new Vector2(16f, 30f), new Vector2(200f, 64f));
         UIFactory.ScaleButtonBorder(_restart, RESTART_BORDER_SCALE);
 
@@ -156,7 +169,8 @@ public class UI_Hud : MonoBehaviour
         _isBell = deskBellSprite != null;
         if (!_isBell)
         {
-            _close = UIFactory.CreateButton(transform, "CloseNightButton", "Close for the night", 20f, () => GameFlow.Instance.CloseNight());
+            _close = UIFactory.CreateButton(transform, "CloseNightButton", "", 20f, () => GameFlow.Instance.CloseNight());
+            LocalizedText.Attach(_close.GetComponentInChildren<TextMeshProUGUI>(), "hud.close");
             UIFactory.SetRect((RectTransform)_close.transform, new Vector2(1f, 0f), new Vector2(-16f, 30f), new Vector2(230f, 64f));
             UIFactory.ScaleButtonBorder(_close, RESTART_BORDER_SCALE);
             return;
@@ -171,7 +185,8 @@ public class UI_Hud : MonoBehaviour
         bell.type = Image.Type.Simple;
         bell.preserveAspect = true;
         bell.color = Color.white;
-        TextMeshProUGUI caption = UIFactory.CreateText(transform, "CloseNightCaption", "Close for the night", 16f, TextAlignmentOptions.Bottom);
+        TextMeshProUGUI caption = UIFactory.CreateText(transform, "CloseNightCaption", "", 16f, TextAlignmentOptions.Bottom);
+        LocalizedText.Attach(caption, "hud.close");
         UIFactory.SetRect(caption.rectTransform, new Vector2(1f, 0f), new Vector2(BELL_X, BELL_Y + BELL_SIZE + 8f), new Vector2(180f, 24f));
         caption.rectTransform.pivot = new Vector2(0.5f, 0f);
         caption.color = UIFactory.CREAM_COLOR;
@@ -234,26 +249,44 @@ public class UI_Hud : MonoBehaviour
         NightResult preview = NightResolver.Evaluate(state);
 
         _builder.Clear();
-        _builder.Append("<b>Night ").Append(flow.NightLabel).Append("</b>");
+        _builder.Append("<b>").Append(Localization.Format("hud.night", flow.NightLabel)).Append("</b>");
         _newspaper.text = _builder.ToString();
         _newspaperLine.text = StoryLines.GetHeadline(flow.Belief, flow.IsReopening);
 
         _builder.Clear();
-        AppendGoal("Stars", preview.Stars, night.StarGoal, preview.Stars >= night.StarGoal);
+        AppendGoal(Localization.Get("hud.stars"), preview.Stars, night.StarGoal, preview.Stars >= night.StarGoal);
+        if (preview.BonusStars > 0)
+        {
+            _builder.Length--;
+            _builder.Append(" <size=75%><color=#FFD27A>").Append(Localization.Format("hud.bonus", preview.BonusStars)).Append("</color></size>\n");
+        }
         if (night.FloorGoal > 0)
         {
-            AppendGoal("Good nights on F", preview.FloorLuckyCount, night.FloorGoal, preview.FloorLuckyCount >= night.FloorGoal);
+            AppendGoal(Localization.Get("hud.floor_goal"), preview.FloorLuckyCount, night.FloorGoal, preview.FloorLuckyCount >= night.FloorGoal);
         }
 
-        _builder.Append("Complaints: <color=#").Append(ColorUtility.ToHtmlStringRGB(state.Strikes > 0 ? BAD_COLOR : GOOD_COLOR)).Append("><b>")
+        _builder.Append(Localization.Get("hud.complaints")).Append(": <color=#").Append(ColorUtility.ToHtmlStringRGB(state.Strikes > 0 ? BAD_COLOR : GOOD_COLOR)).Append("><b>")
             .Append(state.Strikes).Append("</b></color> / ").Append(night.StrikeLimit);
         _goals.text = _builder.ToString();
+        bool isKorean = Localization.Instance.Language == ELanguage.Korean;
+        if (_goals.enableAutoSizing)
+        {
+            _goals.fontSizeMax = isKorean ? GOALS_KOREAN_FONT_SIZE : GOALS_FONT_SIZE;
+        }
+
+        _goals.margin = isKorean ? _goalsMargin + new Vector4(0f, -GOALS_KOREAN_RAISE, 0f, GOALS_KOREAN_RAISE) : _goalsMargin;
 
         _builder.Clear();
-        _builder.Append("Screwdrivers\n<size=28><b>").Append(state.RemainingScrews).Append("</b></size>");
+        _builder.Append(Localization.Get("hud.screwdrivers")).Append("\n<size=28><b>").Append(state.RemainingScrews).Append("</b></size>");
         if (state.JackpotCount > 0)
         {
-            _builder.Append(" <size=16>(+").Append(state.JackpotCount).Append(" gift)</size>");
+            _builder.Append(" <size=16>");
+            if (isKorean)
+            {
+                _builder.Append(GIFT_KOREAN_OFFSET);
+            }
+
+            _builder.Append("(").Append(Localization.Format("hud.gift", state.JackpotCount)).Append(")</size>");
         }
 
         _screws.text = _builder.ToString();
@@ -285,6 +318,11 @@ public class UI_Hud : MonoBehaviour
         {
             _message.text = "";
         }
+    }
+
+    private void UnsubscribeLanguage()
+    {
+        Localization.Instance.OnLanguageChanged -= RefreshHud;
     }
 
     private void UnsubscribeFlow()

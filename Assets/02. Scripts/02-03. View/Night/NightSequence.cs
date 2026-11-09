@@ -79,6 +79,13 @@ public class NightSequence : MonoBehaviour
             await UniTask.Delay(TimeSpan.FromSeconds(GROUP_SECONDS), cancellationToken: _destroyToken);
         }
 
+        foreach (int floor in flow.LastResult.FullFloors)
+        {
+            _hotelView.CelebrateFloor(floor);
+            AudioDirector.Instance.PlayResult(EStayResult.Jackpot);
+            await UniTask.Delay(TimeSpan.FromSeconds(GROUP_SECONDS), cancellationToken: _destroyToken);
+        }
+
         await UniTask.Delay(TimeSpan.FromSeconds(END_SECONDS), cancellationToken: _destroyToken);
         flow.ShowResult();
     }

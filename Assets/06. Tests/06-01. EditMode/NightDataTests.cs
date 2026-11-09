@@ -25,7 +25,7 @@ public class NightDataTests
             Assert.AreEqual(peekIntervals[i], nights[i].PeekIntervalSeconds, 0.0001f);
             Assert.AreEqual(3.5f, nights[i].AwakeSeconds, 0.0001f);
             Assert.AreEqual(2f, nights[i].PeekSeconds, 0.0001f);
-            Assert.AreEqual(1f, nights[i].PeekWarningSeconds, 0.0001f);
+            Assert.AreEqual(1.6f, nights[i].PeekWarningSeconds, 0.0001f);
             Assert.AreEqual(1.2f, nights[i].UnscrewSeconds, 0.0001f);
             Assert.AreEqual(3, nights[i].StrikeLimit);
         }

@@ -12,7 +12,7 @@ public class EndingDesk : MonoBehaviour
     private const float PAPER_ASPECT = 977f / 939f;
     private const float PAPER_YAW = -12f;
     private const float HEADLINE_TILT = 7f;
-    private const float HEADLINE_CENTER_Y = 0.645f;
+    private const float HEADLINE_CENTER_Y = 0.67f;
     private const float HEADLINE_WIDTH = 0.74f;
     private const float HEADLINE_HEIGHT = 0.22f;
     private const float CAMERA_FOV = 32f;
@@ -32,7 +32,7 @@ public class EndingDesk : MonoBehaviour
     private static readonly Vector3 WIDE_OFFSET = new Vector3(0f, 1.1f, -1.4f);
     private static readonly Vector3 CLOSE_OFFSET = new Vector3(0f, 0.62f, -0.28f);
     private static readonly Color BACKGROUND_COLOR = new Color(0.08f, 0.05f, 0.04f);
-    private static readonly Color INK_COLOR = new Color(0.16f, 0.11f, 0.07f);
+    private static readonly Color INK_COLOR = new Color(0.29f, 0.25f, 0.2f);
     private static readonly Color SPOT_COLOR = new Color(1f, 0.88f, 0.68f);
     private static readonly Vector3 SPOT_OFFSET = new Vector3(0f, 1.5f, -0.35f);
 
@@ -43,6 +43,7 @@ public class EndingDesk : MonoBehaviour
     private float _ambientIntensity = 1f;
     private bool _isDimmed;
     private Transform _headline;
+    private TextMeshPro _headlineText;
     private Tween _dollyTween;
 
     private void OnDisable()
@@ -51,7 +52,7 @@ public class EndingDesk : MonoBehaviour
         SetDimmed(false);
     }
 
-    public void Init(DeskModels models, Sprite newspaperSprite, string headline, TMP_FontAsset displayFont)
+    public void Init(DeskModels models, Sprite newspaperSprite, TMP_FontAsset headlineFont)
     {
         transform.position = RIG_POSITION;
         if (models.Desk != null)
@@ -63,13 +64,14 @@ public class EndingDesk : MonoBehaviour
         Place(models.Bell, "Bell", new Vector3(-0.85f, 0f, 0.35f), 0.2f, 20f);
         Place(models.Pouch, "LuckyPouch", new Vector3(0.82f, 0f, 0.32f), 0.32f, -15f);
         Place(models.Key, "Key", new Vector3(0.62f, 0f, -0.35f), 0.03f, 35f);
-        InitNewspaper(newspaperSprite, headline, displayFont);
+        InitNewspaper(newspaperSprite, headlineFont);
         InitCamera();
         InitSpotlight();
     }
 
     public async UniTask PlayAsync(CancellationToken token)
     {
+        _headlineText.text = StoryLines.EndingHeadline;
         Vector3 center = transform.position;
         Vector3 headline = _headline.position;
         _camera.enabled = true;
@@ -149,7 +151,7 @@ public class EndingDesk : MonoBehaviour
         RenderSettings.ambientIntensity = _ambientIntensity;
     }
 
-    private void InitNewspaper(Sprite newspaperSprite, string headline, TMP_FontAsset displayFont)
+    private void InitNewspaper(Sprite newspaperSprite, TMP_FontAsset headlineFont)
     {
         Transform paper = new GameObject("Newspaper").transform;
         paper.SetParent(transform, false);
@@ -167,18 +169,19 @@ public class EndingDesk : MonoBehaviour
 
         float paperHeight = PAPER_WIDTH * PAPER_ASPECT;
         Vector3 headlinePosition = new Vector3(0f, (HEADLINE_CENTER_Y - 0.5f) * paperHeight, -0.002f);
-        TextMeshPro text = WorldFactory.CreateText(paper, "Headline", headline, 1f, headlinePosition, new Vector2(PAPER_WIDTH * HEADLINE_WIDTH, paperHeight * HEADLINE_HEIGHT));
+        TextMeshPro text = WorldFactory.CreateText(paper, "Headline", "", 1f, headlinePosition, new Vector2(PAPER_WIDTH * HEADLINE_WIDTH, paperHeight * HEADLINE_HEIGHT));
         text.enableAutoSizing = true;
         text.fontSizeMin = 0.05f;
-        text.fontSizeMax = 0.5f;
+        text.fontSizeMax = 0.47f;
         text.color = INK_COLOR;
         text.sortingOrder = 1;
-        if (displayFont != null)
+        if (headlineFont != null)
         {
-            text.font = displayFont;
+            text.font = headlineFont;
         }
         text.transform.localRotation = Quaternion.Euler(0f, 0f, HEADLINE_TILT);
         _headline = text.transform;
+        _headlineText = text;
     }
 
     private void InitCamera()

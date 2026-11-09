@@ -11,11 +11,10 @@ public class UI_NightResult : MonoBehaviour
     private const float BOARD_SLICE_SCALE = 3f;
     private const float BUTTON_BOTTOM = 62f;
     private const float BUTTON_WIDTH = 240f;
-    private const float BUTTON_HEIGHT = 74f;
+    private const float BUTTON_HEIGHT = 84f;
     private const float BUTTON_FONT_SIZE = 22f;
-    private const float BUTTON_BORDER_SCALE = 1.5f;
+    private const float BUTTON_BORDER_SCALE = 1.9f;
     private const float ENDING_DELAY_SECONDS = 3f;
-    private const string FAIL_LINE = "Bad night. The numbers go back at dawn. Try again.";
 
     private GameObject _layer;
     private TextMeshProUGUI _title;
@@ -28,6 +27,7 @@ public class UI_NightResult : MonoBehaviour
     private void OnEnable()
     {
         GameFlow.Instance.OnStateChanged += RefreshResult;
+        Localization.Instance.OnLanguageChanged += RefreshTexts;
     }
 
     private void OnDisable()
@@ -35,6 +35,11 @@ public class UI_NightResult : MonoBehaviour
         if (GameFlow.HasInstance)
         {
             UnsubscribeFlow();
+        }
+
+        if (Localization.HasInstance)
+        {
+            UnsubscribeLanguage();
         }
     }
 
@@ -61,16 +66,16 @@ public class UI_NightResult : MonoBehaviour
         _title.margin = new Vector4(36f, isBoard ? 40f : 18f, 36f, 0f);
         UIFactory.SetDisplayFont(_title);
         _body = UIFactory.CreateText(panel.transform, "ResultBody", "", 22f, TextAlignmentOptions.Center);
-        _body.margin = new Vector4(44f, 96f, 44f, 110f);
+        _body.margin = new Vector4(44f, 90f, 44f, 160f);
         if (isBoard)
         {
             _title.color = UIFactory.CREAM_COLOR;
             _body.color = UIFactory.CREAM_COLOR;
         }
 
-        _nextButton = CreatePanelButton(panel.transform, "NextNightButton", "Next night", () => GameFlow.Instance.NextNight());
-        _retryButton = CreatePanelButton(panel.transform, "RetryButton", "Try again", () => GameFlow.Instance.Retry());
-        _restartButton = CreatePanelButton(panel.transform, "RestartButton", "Play again", () => GameFlow.Instance.Restart());
+        _nextButton = CreatePanelButton(panel.transform, "NextNightButton", "result.next", () => GameFlow.Instance.NextNight());
+        _retryButton = CreatePanelButton(panel.transform, "RetryButton", "result.retry", () => GameFlow.Instance.Retry());
+        _restartButton = CreatePanelButton(panel.transform, "RestartButton", "result.play_again", () => GameFlow.Instance.Restart());
         _layer.SetActive(false);
     }
 
@@ -94,41 +99,58 @@ public class UI_NightResult : MonoBehaviour
             return;
         }
 
-        NightDef night = flow.Night;
-        string goals = $"Stars {result.Stars} / {night.StarGoal}";
-        if (night.FloorGoal > 0)
+        Button action = result.IsSuccess ? (flow.IsLastNight ? null : _nextButton) : _retryButton;
+        RefreshTexts();
+        ShowPanel(action);
+        if (result.IsSuccess && flow.IsLastNight)
         {
-            goals += $"\nGood nights on F {result.FloorLuckyCount} / {night.FloorGoal}";
+            GoToEndingAsync().Forget();
+        }
+    }
+
+    private void RefreshTexts()
+    {
+        GameFlow flow = GameFlow.Instance;
+        NightResult result = flow.LastResult;
+        if (result is null || result.IsCaught)
+        {
+            return;
         }
 
-        goals += $"\nComplaints {flow.State.Strikes} / {night.StrikeLimit}";
+        NightDef night = flow.Night;
+        string goals = Localization.Format("result.stars", result.Stars, night.StarGoal);
+        if (result.BonusStars > 0)
+        {
+            goals += $"  <size=80%><color=#FFD27A>{Localization.Format("result.bonus", result.BonusStars)}</color></size>";
+        }
+
+        if (night.FloorGoal > 0)
+        {
+            goals += "\n" + Localization.Format("result.floor", result.FloorLuckyCount, night.FloorGoal);
+        }
+
+        goals += "\n" + Localization.Format("result.complaints", flow.State.Strikes, night.StrikeLimit);
 
         if (result.IsSuccess)
         {
-            if (flow.IsLastNight)
-            {
-                ShowPanel($"Night {flow.NightLabel} - Lucky night!", goals, null);
-                GoToEndingAsync().Forget();
-                return;
-            }
-
-            UIFactory.SetButtonLabel(_nextButton, "Next night");
-            ShowPanel($"Night {flow.NightLabel} - Lucky night!", goals, _nextButton);
+            _title.text = Localization.Format("result.lucky_title", flow.NightLabel);
+            _body.text = goals;
             return;
         }
 
         string reasons = "";
         if (result.Stars < night.StarGoal)
         {
-            reasons += "\nNot enough stars.";
+            reasons += "\n" + Localization.Get("result.not_enough_stars");
         }
 
         if (result.FloorLuckyCount < night.FloorGoal)
         {
-            reasons += "\nFloor F needs more good nights.";
+            reasons += "\n" + Localization.Get("result.floor_needs");
         }
 
-        ShowPanel($"Night {flow.NightLabel} - Bad night", $"{goals}\n<color=#FF6A5A>{reasons.TrimStart()}</color>\n<size=18>{FAIL_LINE}</size>", _retryButton);
+        _title.text = Localization.Format("result.bad_title", flow.NightLabel);
+        _body.text = $"{goals}\n<color=#FF6A5A>{reasons.TrimStart()}</color>\n<size=18>{Localization.Get("result.fail_line")}</size>";
     }
 
     private async UniTaskVoid GoToEndingAsync()
@@ -140,23 +162,27 @@ public class UI_NightResult : MonoBehaviour
         }
     }
 
-    private void ShowPanel(string title, string body, Button action)
+    private void ShowPanel(Button action)
     {
-        _title.text = title;
-        _body.text = body;
         _nextButton.gameObject.SetActive(action == _nextButton);
         _retryButton.gameObject.SetActive(action == _retryButton);
         _restartButton.gameObject.SetActive(action == _restartButton);
         _layer.SetActive(true);
     }
 
-    private static Button CreatePanelButton(Transform parent, string name, string label, UnityEngine.Events.UnityAction onClick)
+    private static Button CreatePanelButton(Transform parent, string name, string labelKey, UnityEngine.Events.UnityAction onClick)
     {
-        Button button = UIFactory.CreateButton(parent, name, label, BUTTON_FONT_SIZE, onClick);
+        Button button = UIFactory.CreateButton(parent, name, "", BUTTON_FONT_SIZE, onClick);
+        LocalizedText.Attach(button.GetComponentInChildren<TextMeshProUGUI>(), labelKey);
         RectTransform rect = (RectTransform)button.transform;
         UIFactory.SetRect(rect, new Vector2(0.5f, 0f), new Vector2(0f, BUTTON_BOTTOM), new Vector2(BUTTON_WIDTH, BUTTON_HEIGHT));
         UIFactory.ScaleButtonBorder(button, BUTTON_BORDER_SCALE);
         return button;
+    }
+
+    private void UnsubscribeLanguage()
+    {
+        Localization.Instance.OnLanguageChanged -= RefreshTexts;
     }
 
     private void UnsubscribeFlow()

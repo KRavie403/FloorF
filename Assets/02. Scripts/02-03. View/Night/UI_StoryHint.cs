@@ -37,6 +37,7 @@ public class UI_StoryHint : MonoBehaviour
         GameFlow.Instance.OnNightStarted += ShowNightLine;
         GameFlow.Instance.OnHotelChanged += RefreshTutorial;
         GameFlow.Instance.OnStateChanged += HandleState;
+        Localization.Instance.OnLanguageChanged += RefreshLanguage;
     }
 
     private void OnDisable()
@@ -45,6 +46,11 @@ public class UI_StoryHint : MonoBehaviour
         if (GameFlow.HasInstance)
         {
             UnsubscribeFlow();
+        }
+
+        if (Localization.HasInstance)
+        {
+            UnsubscribeLanguage();
         }
     }
 
@@ -112,24 +118,24 @@ public class UI_StoryHint : MonoBehaviour
         HotelState state = flow.State;
         if (state.IsAllCheckedIn)
         {
-            ShowHint(StoryLines.HINT_CLOSE, "", _hud.CloseButton);
+            ShowHint(StoryLines.HintClose, "", _hud.CloseButton);
             return;
         }
 
         int guest = state.NextGuestIndex;
         if (guest == 0)
         {
-            ShowHint(StoryLines.HINT_DRAG, StoryLines.HINT_DRAG_DETAIL, _frontDesk.CurrentCard);
+            ShowHint(StoryLines.HintDrag, StoryLines.HintDragDetail, _frontDesk.CurrentCard);
             return;
         }
 
         if (!HasLuckyRoom(flow, guest))
         {
-            ShowHint(StoryLines.HINT_PLATE, StoryLines.HINT_PLATE_DETAIL, _hud.ScrewPanel);
+            ShowHint(StoryLines.HintPlate, StoryLines.HintPlateDetail, _hud.ScrewPanel);
             return;
         }
 
-        ShowHint(StoryLines.HINT_DARK, StoryLines.HINT_DARK_DETAIL, _frontDesk.CurrentCard);
+        ShowHint(StoryLines.HintDark, StoryLines.HintDarkDetail, _frontDesk.CurrentCard);
     }
 
     private void HandleState(EGameState state)
@@ -201,6 +207,22 @@ public class UI_StoryHint : MonoBehaviour
         {
             _banner.SetActive(false);
         }
+    }
+
+    private void RefreshLanguage()
+    {
+        if (GameFlow.Instance.Night.Id == TUTORIAL_NIGHT)
+        {
+            RefreshTutorial();
+            return;
+        }
+
+        _banner.SetActive(false);
+    }
+
+    private void UnsubscribeLanguage()
+    {
+        Localization.Instance.OnLanguageChanged -= RefreshLanguage;
     }
 
     private void UnsubscribeFlow()

@@ -16,6 +16,9 @@ public class CloverCloseUp : MonoBehaviour
     private const float DRIFT_ANGLE = 6f;
     private const float DRIFT_SECONDS = 2f;
     private const float CAMERA_PITCH = -10f;
+    private const float RISING_FOCUS_HEIGHT = 0.12f;
+    private const float RISING_FULL_FOCUS_HEIGHT = 0.74f;
+    private const float RISING_FULL_DISTANCE = 4f;
 
     private static readonly Vector3 RIG_POSITION = new Vector3(0f, -100f, 0f);
     private static readonly Color MODEL_BOOST = new Color(1.5f, 1.5f, 1.4f, 1f);
@@ -24,6 +27,7 @@ public class CloverCloseUp : MonoBehaviour
     private RenderTexture _texture;
     private Vector3 _closeFocus;
     private Vector3 _fullFocus;
+    private float _fullDistance = FULL_DISTANCE;
     private Tween _driftTween;
     private float _zoom;
     private float _drift;
@@ -90,6 +94,16 @@ public class CloverCloseUp : MonoBehaviour
         }, 1f, DRIFT_SECONDS).SetEase(Ease.Linear);
     }
 
+    public void SetRisingShot(bool isRising)
+    {
+        float height = isRising ? RISING_FOCUS_HEIGHT : FOCUS_HEIGHT;
+        _closeFocus = transform.position + new Vector3(isRising ? 0f : FOCUS_SIDE, height * MODEL_HEIGHT, 0f);
+        float fullHeight = isRising ? RISING_FULL_FOCUS_HEIGHT : FULL_FOCUS_HEIGHT;
+        _fullFocus = transform.position + new Vector3(0f, fullHeight * MODEL_HEIGHT, 0f);
+        _fullDistance = isRising ? RISING_FULL_DISTANCE : FULL_DISTANCE;
+        RefreshCamera();
+    }
+
     public void SetZoom(float zoom)
     {
         _zoom = Mathf.Clamp01(zoom);
@@ -99,7 +113,7 @@ public class CloverCloseUp : MonoBehaviour
     private void RefreshCamera()
     {
         Vector3 focus = Vector3.Lerp(_closeFocus, _fullFocus, _zoom);
-        float distance = Mathf.Lerp(CLOSE_DISTANCE, FULL_DISTANCE, _zoom);
+        float distance = Mathf.Lerp(CLOSE_DISTANCE, _fullDistance, _zoom);
         Quaternion orbit = Quaternion.Euler(CAMERA_PITCH, _drift * DRIFT_ANGLE, 0f);
         Transform cameraTransform = _camera.transform;
         cameraTransform.position = focus + orbit * new Vector3(0f, 0f, -distance);

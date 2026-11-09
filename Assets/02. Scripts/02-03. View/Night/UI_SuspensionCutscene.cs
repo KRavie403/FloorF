@@ -45,13 +45,14 @@ public class UI_SuspensionCutscene : MonoBehaviour
         UIFactory.Stretch(blocker.rectTransform);
         _layer = blocker.gameObject;
 
-        _phone = CreateLine(blocker.transform, "PhoneText", "RING RING!", 40f, new Vector2(0f, 200f), Color.white);
-        _notes = CreateLine(blocker.transform, "ComplaintsText", "Complaint!   Complaint!   Complaint!", 30f, new Vector2(0f, 120f), NOTE_COLOR);
-        _stamp = CreateLine(blocker.transform, "ClosedStamp", "CLOSED", 120f, new Vector2(0f, 0f), STAMP_COLOR);
+        _phone = CreateLine(blocker.transform, "PhoneText", "suspension.phone", 40f, new Vector2(0f, 200f), Color.white);
+        _notes = CreateLine(blocker.transform, "ComplaintsText", "suspension.notes", 30f, new Vector2(0f, 120f), NOTE_COLOR);
+        _stamp = CreateLine(blocker.transform, "ClosedStamp", "suspension.closed", 120f, new Vector2(0f, 0f), STAMP_COLOR);
         _stamp.fontStyle = FontStyles.Bold;
-        _caption = CreateLine(blocker.transform, "SuspensionCaption", "Too many complaints. The hotel is closed for a day.", 24f, new Vector2(0f, -110f), Color.white);
+        _caption = CreateLine(blocker.transform, "SuspensionCaption", "suspension.caption", 24f, new Vector2(0f, -110f), Color.white);
 
-        _reopen = UIFactory.CreateButton(blocker.transform, "ReopenButton", "Reopen tonight", 24f, () => GameFlow.Instance.Retry());
+        _reopen = UIFactory.CreateButton(blocker.transform, "ReopenButton", "", 24f, () => GameFlow.Instance.Retry());
+        LocalizedText.Attach(_reopen.GetComponentInChildren<TextMeshProUGUI>(), "suspension.reopen");
         UIFactory.SetRect((RectTransform)_reopen.transform, new Vector2(0.5f, 0.5f), new Vector2(0f, -200f), new Vector2(240f, 54f));
         ((RectTransform)_reopen.transform).pivot = new Vector2(0.5f, 0.5f);
         _layer.SetActive(false);
@@ -96,9 +97,10 @@ public class UI_SuspensionCutscene : MonoBehaviour
         _reopen.gameObject.SetActive(true);
     }
 
-    private static TextMeshProUGUI CreateLine(Transform parent, string name, string text, float size, Vector2 position, Color color)
+    private static TextMeshProUGUI CreateLine(Transform parent, string name, string textKey, float size, Vector2 position, Color color)
     {
-        TextMeshProUGUI label = UIFactory.CreateText(parent, name, text, size, TextAlignmentOptions.Center);
+        TextMeshProUGUI label = UIFactory.CreateText(parent, name, "", size, TextAlignmentOptions.Center);
+        LocalizedText.Attach(label, textKey);
         UIFactory.SetRect(label.rectTransform, new Vector2(0.5f, 0.5f), position, new Vector2(1000f, size * 1.6f));
         label.rectTransform.pivot = new Vector2(0.5f, 0.5f);
         label.color = color;

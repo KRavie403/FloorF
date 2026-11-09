@@ -8,6 +8,8 @@ public class UI_GuestCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEnd
     public const float CARD_PIXELS_PER_UNIT_MULTIPLIER = 2.5f;
     public const float PORTRAIT_WIDTH_RATIO = 0.36f;
     private const float TAG_HEIGHT = 18f;
+    private const float LABEL_RIGHT_MARGIN = 30f;
+    private const float KOREAN_FONT_SCALE = 0.85f;
 
     public static readonly Color TEXT_COLOR = new Color(0.24f, 0.15f, 0.08f);
 
@@ -22,6 +24,7 @@ public class UI_GuestCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEnd
     private Image _portrait;
     private TextMeshProUGUI _label;
     private TextMeshProUGUI _tag;
+    private float _fontSize;
 
     public void OnBeginDrag(PointerEventData eventData)
     {
@@ -41,20 +44,23 @@ public class UI_GuestCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEnd
         DragController.Instance.EndDrag(eventData.position);
     }
 
-    public void Init(string tag, float fontSize, Sprite cardSprite, GuestPortraits portraits)
+    public void Init(string tagKey, float fontSize, Sprite cardSprite, GuestPortraits portraits)
     {
         _portraits = portraits;
+        _fontSize = fontSize;
         _background = gameObject.AddComponent<Image>();
         SetCardSprite(_background, cardSprite);
         _portrait = CreatePortrait(transform);
         _label = UIFactory.CreateText(transform, "GuestText", "", fontSize, TextAlignmentOptions.Center);
         _label.rectTransform.anchorMin = new Vector2(PORTRAIT_WIDTH_RATIO, 0f);
-        _label.margin = new Vector4(0f, 10f, 20f, 20f);
+        _label.margin = new Vector4(0f, 10f, LABEL_RIGHT_MARGIN, 20f);
+        _label.textWrappingMode = TextWrappingModes.NoWrap;
         _label.enableAutoSizing = true;
         _label.fontSizeMin = 10f;
         _label.fontSizeMax = fontSize;
         _label.color = TEXT_COLOR;
-        _tag = UIFactory.CreateText(transform, "CardTag", tag, 14f, TextAlignmentOptions.Bottom);
+        _tag = UIFactory.CreateText(transform, "CardTag", "", 14f, TextAlignmentOptions.Bottom);
+        LocalizedText.Attach(_tag, tagKey);
         RectTransform tagRect = _tag.rectTransform;
         tagRect.anchorMin = new Vector2(0f, 1f);
         tagRect.anchorMax = Vector2.one;
@@ -63,6 +69,12 @@ public class UI_GuestCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEnd
         tagRect.anchoredPosition = Vector2.zero;
         _tag.fontStyle = FontStyles.Bold;
         _tag.color = TAG_COLOR;
+    }
+
+    public void SetTextDrop(float drop)
+    {
+        Vector4 margin = _label.margin;
+        _label.margin = new Vector4(margin.x, margin.y + drop, margin.z, margin.w - drop);
     }
 
     public void SetTagColor(Color color)
@@ -80,6 +92,7 @@ public class UI_GuestCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEnd
             return;
         }
 
+        _label.fontSizeMax = Localization.Instance.Language == ELanguage.Korean ? _fontSize * KOREAN_FONT_SCALE : _fontSize;
         _label.text = GuestLabels.GetCardText(guest);
         _portrait.sprite = _portraits.Get(guest.GuestType);
         _background.color = isDraggable ? CURRENT_COLOR : NEXT_COLOR;

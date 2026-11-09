@@ -229,12 +229,53 @@ public class NightSolver
             floorLeft = packed % 100;
         }
 
+        total -= GetSleeperLoss(assignment, changes, out bool isFloorGoalLost);
+        if (isFloorGoalLost)
+        {
+            return ORDER_PENALTY + total - _night.StarGoal;
+        }
+
         if (!IsOrdered(assignment, changes))
         {
             return ORDER_PENALTY + total - _night.StarGoal;
         }
 
         return total - _night.StarGoal;
+    }
+
+    private int GetSleeperLoss(List<int> assignment, List<int> changes, out bool isFloorGoalLost)
+    {
+        isFloorGoalLost = false;
+        int loss = 0;
+        for (int g = 0; g < _night.Guests.Count; g++)
+        {
+            if (_night.Guests[g].GuestType != EGuestType.Sleeper)
+            {
+                continue;
+            }
+
+            Room room = _rooms[assignment[g]];
+            int stars = _bestStars[g][assignment[g]][changes[g]];
+            int scaredNeighbors = 0;
+            for (int other = 0; other < _night.Guests.Count; other++)
+            {
+                Room otherRoom = _rooms[assignment[other]];
+                bool isNeighbor = otherRoom.Floor == room.Floor && Math.Abs(otherRoom.Door - room.Door) == 1;
+                if (isNeighbor && _bestStars[other][assignment[other]][changes[other]] == 0)
+                {
+                    scaredNeighbors++;
+                }
+            }
+
+            int downgraded = Math.Max(0, stars - scaredNeighbors);
+            loss += stars - downgraded;
+            if (room.IsFourthFloor && stars >= 2 && downgraded < 2)
+            {
+                isFloorGoalLost = true;
+            }
+        }
+
+        return loss;
     }
 
     private bool IsOrdered(List<int> assignment, List<int> changes)

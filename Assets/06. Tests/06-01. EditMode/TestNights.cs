@@ -15,6 +15,11 @@ public static class TestNights
         return new GuestDef { Type = "believer", Lucky = lucky, Fear = fear };
     }
 
+    public static GuestDef Sleeper(int lucky, int fear)
+    {
+        return new GuestDef { Type = "sleeper", Lucky = lucky, Fear = fear };
+    }
+
     public static GuestDef Guest(string type)
     {
         return new GuestDef { Type = type };

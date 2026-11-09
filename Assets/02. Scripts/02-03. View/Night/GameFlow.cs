@@ -84,7 +84,7 @@ public class GameFlow : MonoBehaviourSingleton<GameFlow>
 
         if (State.JackpotCount > jackpots)
         {
-            OnMessage?.Invoke("Jackpot! The guest gave you a lucky screwdriver.");
+            OnMessage?.Invoke(Localization.Get("message.jackpot"));
         }
 
         OnHotelChanged?.Invoke();
@@ -112,19 +112,19 @@ public class GameFlow : MonoBehaviourSingleton<GameFlow>
 
         if (position == 0 && State.Rooms[roomIndex].IsFirstCharLocked)
         {
-            OnMessage?.Invoke("The 4 stays tonight.");
+            OnMessage?.Invoke(Localization.Get("message.four_stays"));
             return;
         }
 
         if (UnscrewRoom != NO_ROOM)
         {
-            OnMessage?.Invoke("One plate at a time.");
+            OnMessage?.Invoke(Localization.Get("message.one_plate"));
             return;
         }
 
         if (!Watch.CanTouch(roomIndex))
         {
-            OnMessage?.Invoke("The guest is awake. Wait until the light goes out.");
+            OnMessage?.Invoke(Localization.Get("message.awake"));
             return;
         }
 
@@ -140,19 +140,19 @@ public class GameFlow : MonoBehaviourSingleton<GameFlow>
 
         if (!Watch.CanTouch(roomIndex))
         {
-            OnMessage?.Invoke("The guest is awake. Wait until the light goes out.");
+            OnMessage?.Invoke(Localization.Get("message.awake"));
             return;
         }
 
         if (!State.IsInOrder(roomIndex, position, digit))
         {
-            OnMessage?.Invoke("Room numbers must go up from left to right.");
+            OnMessage?.Invoke(Localization.Get("message.ascending"));
             return;
         }
 
         if (!State.CanSetDigit(roomIndex, position, digit))
         {
-            OnMessage?.Invoke("No screwdrivers left. Put a digit back to get one.");
+            OnMessage?.Invoke(Localization.Get("message.no_screws"));
             return;
         }
 
@@ -232,6 +232,23 @@ public class GameFlow : MonoBehaviourSingleton<GameFlow>
         StartNight(0, EGameState.Planning);
     }
 
+#if UNITY_EDITOR
+    public int NightCount => _nights.Count;
+
+    public void DebugJumpToNight(int index, int belief)
+    {
+        Belief = belief;
+        Suspensions = 0;
+        StartNight(Mathf.Clamp(index, 0, _nights.Count - 1), EGameState.Planning);
+    }
+
+    public void DebugJumpToEnding(int belief)
+    {
+        Belief = belief;
+        StartNight(_nights.Count - 1, EGameState.Ending);
+    }
+
+#endif
     private void InitNights()
     {
         _nights = NightDataLoader.Parse(_nightsJson.text).Nights;
@@ -258,7 +275,7 @@ public class GameFlow : MonoBehaviourSingleton<GameFlow>
             CancelUnscrew();
             State.AddStrike();
             OnCaught?.Invoke(roomIndex);
-            OnMessage?.Invoke($"A guest saw you! Complaint {State.Strikes}/{Night.StrikeLimit}");
+            OnMessage?.Invoke(Localization.Format("message.caught", State.Strikes, Night.StrikeLimit));
             OnHotelChanged?.Invoke();
             if (State.IsCaught)
             {

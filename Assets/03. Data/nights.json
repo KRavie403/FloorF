@@ -12,7 +12,7 @@
       "AwakeSeconds": 3.5,
       "PeekIntervalSeconds": 8,
       "PeekSeconds": 2,
-      "PeekWarningSeconds": 1,
+      "PeekWarningSeconds": 1.6,
       "UnscrewSeconds": 1.2,
       "StrikeLimit": 3,
       "Guests": [
@@ -46,7 +46,7 @@
       "AwakeSeconds": 3.5,
       "PeekIntervalSeconds": 7,
       "PeekSeconds": 2,
-      "PeekWarningSeconds": 1,
+      "PeekWarningSeconds": 1.6,
       "UnscrewSeconds": 1.2,
       "StrikeLimit": 3,
       "Guests": [
@@ -91,7 +91,7 @@
       "AwakeSeconds": 3.5,
       "PeekIntervalSeconds": 6.5,
       "PeekSeconds": 2,
-      "PeekWarningSeconds": 1,
+      "PeekWarningSeconds": 1.6,
       "UnscrewSeconds": 1.2,
       "StrikeLimit": 3,
       "Guests": [
@@ -101,7 +101,7 @@
           "Fear": 4
         },
         {
-          "Type": "believer",
+          "Type": "sleeper",
           "Lucky": 7,
           "Fear": 4
         },
@@ -145,7 +145,7 @@
       "AwakeSeconds": 3.5,
       "PeekIntervalSeconds": 6,
       "PeekSeconds": 2,
-      "PeekWarningSeconds": 1,
+      "PeekWarningSeconds": 1.6,
       "UnscrewSeconds": 1.2,
       "StrikeLimit": 3,
       "Guests": [
@@ -155,7 +155,7 @@
           "Fear": 4
         },
         {
-          "Type": "believer",
+          "Type": "sleeper",
           "Lucky": 7,
           "Fear": 4
         },
@@ -214,7 +214,7 @@
       "AwakeSeconds": 3.5,
       "PeekIntervalSeconds": 5.5,
       "PeekSeconds": 2,
-      "PeekWarningSeconds": 1,
+      "PeekWarningSeconds": 1.6,
       "UnscrewSeconds": 1.2,
       "StrikeLimit": 3,
       "Guests": [
@@ -229,7 +229,7 @@
           "Fear": 9
         },
         {
-          "Type": "believer",
+          "Type": "sleeper",
           "Lucky": 7,
           "Fear": 4
         },
@@ -291,7 +291,7 @@
       "AwakeSeconds": 3.5,
       "PeekIntervalSeconds": 5,
       "PeekSeconds": 2,
-      "PeekWarningSeconds": 1,
+      "PeekWarningSeconds": 1.6,
       "UnscrewSeconds": 1.2,
       "StrikeLimit": 3,
       "Guests": [
@@ -311,7 +311,7 @@
           "Fear": 9
         },
         {
-          "Type": "believer",
+          "Type": "sleeper",
           "Lucky": 7,
           "Fear": 4
         },
@@ -378,7 +378,7 @@
       "AwakeSeconds": 3.5,
       "PeekIntervalSeconds": 4.5,
       "PeekSeconds": 2,
-      "PeekWarningSeconds": 1,
+      "PeekWarningSeconds": 1.6,
       "UnscrewSeconds": 1.2,
       "StrikeLimit": 3,
       "Guests": [
@@ -408,7 +408,7 @@
           "Fear": 9
         },
         {
-          "Type": "believer",
+          "Type": "sleeper",
           "Lucky": 8,
           "Fear": 3
         },

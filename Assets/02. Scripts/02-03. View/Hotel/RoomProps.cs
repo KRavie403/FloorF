@@ -13,4 +13,8 @@ public class RoomProps
     public GameObject DustSheet;
     public GameObject Vase;
     public GameObject Garland;
+    public GameObject Desk;
+    public GameObject Rug;
+    public GameObject BoardedDoor;
+    public GameObject Carpet;
 }

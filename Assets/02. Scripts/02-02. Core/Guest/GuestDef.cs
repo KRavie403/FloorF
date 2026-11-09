@@ -19,6 +19,8 @@ public class GuestDef
                     return EGuestType.Collector;
                 case "skeptic":
                     return EGuestType.Skeptic;
+                case "sleeper":
+                    return EGuestType.Sleeper;
                 default:
                     throw new InvalidOperationException($"Unknown guest type: {Type}");
             }

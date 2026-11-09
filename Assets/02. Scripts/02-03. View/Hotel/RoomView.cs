@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -6,6 +7,8 @@ using UnityEngine.EventSystems;
 public class RoomView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     private const float WIDTH = 1.9f;
+    private const float ROOM_PITCH = 2f;
+    private const float DIVIDER_WIDTH = 0.12f;
     private const float HEIGHT = 1.4f;
     private const float DEPTH = 1f;
     private const int MAX_STARS = 3;
@@ -28,6 +31,11 @@ public class RoomView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     private const float FAN_HEIGHT = 0.5f;
     private const float OPEN_SPREAD_SECONDS = 0.15f;
     private const float SQUARE_SECONDS = 0.4f;
+    private const float REACTION_RISE = 0.35f;
+    private const float REACTION_SECONDS = 0.9f;
+    private const float REACTION_PUNCH = 0.45f;
+    private const float REACTION_VOLUME = 0.4f;
+    private const float WARNING_FLICKER_SPEED = 28f;
     private const float SPILL_SECONDS = 0.2f;
     private const float JIGGLE_ANGLE = 4f;
     private const float JIGGLE_SPEED = 50f;
@@ -62,6 +70,9 @@ public class RoomView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     private static readonly Color SIDE_COLOR = new Color(0.45f, 0.4f, 0.36f);
     private static readonly Color STAR_ON_COLOR = Color.white;
     private static readonly Color STAR_OFF_COLOR = new Color(0.15f, 0.15f, 0.18f, 0.55f);
+    private static readonly Vector3 REACTION_OFFSET = new Vector3(0.48f, 0.02f, -0.02f);
+    private static readonly Color REACTION_UP_COLOR = new Color(1f, 0.85f, 0.3f);
+    private static readonly Color REACTION_DOWN_COLOR = new Color(1f, 0.35f, 0.3f);
     private static readonly Color ALERT_COLOR = new Color(0.95f, 0.2f, 0.18f);
 
     private readonly List<SpriteRenderer> _stars = new List<SpriteRenderer>();
@@ -78,9 +89,12 @@ public class RoomView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     private GuestFigure _figure;
     private RoomInterior _interior;
     private bool _isLoved;
+    private bool _isAbandoned;
     private RuntimeAnimatorController _guestController;
     private TextMeshPro _guestBadge;
     private TextMeshPro _statusLabel;
+    private TextMeshPro _reactionLabel;
+    private Sequence _reactionTween;
     private TextMeshPro _swearLabel;
     private Transform _starRow;
     private float _doorAngle;
@@ -113,6 +127,11 @@ public class RoomView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         _plate.SetHover(false);
     }
 
+    private void OnDestroy()
+    {
+        _reactionTween?.Kill();
+    }
+
     public void Init(int floor, int door, float elevatorX, Sprite starSprite, GameObject doorFrameModel, GameObject doorPanelModel, RuntimeAnimatorController guestController, RoomProps props)
     {
         _guestController = guestController;
@@ -124,8 +143,11 @@ public class RoomView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         area.size = new Vector3(WIDTH, HEIGHT, DEPTH);
 
         _backWall = WorldFactory.CreateBlock(transform, "BackWall", PrimitiveType.Cube, new Vector3(0f, HEIGHT / 2f, DEPTH / 2f), new Vector3(WIDTH, HEIGHT, 0.1f), OPEN_COLOR, false);
-        _sideWalls.Add(WorldFactory.CreateBlock(transform, "LeftWall", PrimitiveType.Cube, new Vector3(-WIDTH / 2f, HEIGHT / 2f, 0f), new Vector3(0.06f, HEIGHT, DEPTH), SIDE_COLOR, false));
-        _sideWalls.Add(WorldFactory.CreateBlock(transform, "RightWall", PrimitiveType.Cube, new Vector3(WIDTH / 2f, HEIGHT / 2f, 0f), new Vector3(0.06f, HEIGHT, DEPTH), SIDE_COLOR, false));
+        _sideWalls.Add(WorldFactory.CreateBlock(transform, "LeftWall", PrimitiveType.Cube, new Vector3(-ROOM_PITCH / 2f, HEIGHT / 2f, 0f), new Vector3(DIVIDER_WIDTH, HEIGHT, DEPTH), SIDE_COLOR, false));
+        if (door == HotelConstants.ROOMS_PER_FLOOR)
+        {
+            _sideWalls.Add(WorldFactory.CreateBlock(transform, "RightWall", PrimitiveType.Cube, new Vector3(ROOM_PITCH / 2f, HEIGHT / 2f, 0f), new Vector3(DIVIDER_WIDTH, HEIGHT, DEPTH), SIDE_COLOR, false));
+        }
 
         GameObject interior = new GameObject("Interior");
         interior.transform.SetParent(transform, false);
@@ -153,7 +175,7 @@ public class RoomView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         OccupantIndex = -1;
         _isArriving = false;
         _facade.SetActive(false);
-        _interior.SetState(IsOpen, _isLoved, false);
+        _interior.SetState(IsOpen, _isLoved, false, _isAbandoned);
         ClearFigure();
         _guestRoot.gameObject.SetActive(false);
         _swearLabel.gameObject.SetActive(false);
@@ -238,7 +260,8 @@ public class RoomView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
             return;
         }
 
-        bool isLit = light == ERoomLight.Awake || light == ERoomLight.Warning || light == ERoomLight.Peeking;
+        bool isFlicker = light == ERoomLight.Warning && Mathf.Sin(Time.time * WARNING_FLICKER_SPEED) < 0f;
+        bool isLit = (light == ERoomLight.Awake || light == ERoomLight.Warning || light == ERoomLight.Peeking) && !isFlicker;
         WorldFactory.SetColor(_lightStrip, isLit ? LIGHT_ON_COLOR : LIGHT_OFF_COLOR);
 
         float targetAngle = light == ERoomLight.Peeking ? DOOR_OPEN_ANGLE : 0f;
@@ -397,6 +420,10 @@ public class RoomView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         _statusLabel = WorldFactory.CreateText(transform, "StatusLabel", "", 2.6f, new Vector3(0.42f, 0.66f, -DEPTH / 2f - 0.1f), new Vector2(1.1f, 0.5f));
         _statusLabel.fontStyle = FontStyles.Bold;
         _statusLabel.textWrappingMode = TextWrappingModes.NoWrap;
+        _reactionLabel = WorldFactory.CreateText(transform, "StarReaction", "", 3.4f, Vector3.zero, new Vector2(0.8f, 0.4f));
+        _reactionLabel.fontStyle = FontStyles.Bold;
+        WorldFactory.SetDigitFont(_reactionLabel);
+        _reactionLabel.gameObject.SetActive(false);
 
         _starRow = new GameObject("StarRow").transform;
         _starRow.SetParent(transform, false);
@@ -413,6 +440,29 @@ public class RoomView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         }
 
         _starRow.gameObject.SetActive(false);
+    }
+
+    public void PlayStarReaction(int delta)
+    {
+        if (delta == 0)
+        {
+            return;
+        }
+
+        bool isUp = delta > 0;
+        _reactionLabel.text = isUp ? $"+{delta}" : delta.ToString();
+        _reactionLabel.color = isUp ? REACTION_UP_COLOR : REACTION_DOWN_COLOR;
+        Vector3 start = _starRow.localPosition + REACTION_OFFSET;
+        _reactionLabel.transform.localPosition = start;
+        _reactionLabel.gameObject.SetActive(true);
+        _reactionTween?.Kill();
+        _starRow.localScale = Vector3.one;
+        _reactionTween = DOTween.Sequence()
+            .Join(_starRow.DOPunchScale(Vector3.one * REACTION_PUNCH, REACTION_SECONDS * 0.5f, 6))
+            .Join(_reactionLabel.transform.DOLocalMoveY(start.y + REACTION_RISE, REACTION_SECONDS))
+            .Join(_reactionLabel.DOFade(0f, REACTION_SECONDS).From(1f).SetEase(Ease.InQuad))
+            .OnComplete(() => _reactionLabel.gameObject.SetActive(false));
+        AudioDirector.Instance.Play(isUp ? ESound.Lucky : ESound.FearMatch, isUp ? 1.15f : 1f, REACTION_VOLUME);
     }
 
     private void SetStatus(string text, Color color)
@@ -444,10 +494,11 @@ public class RoomView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         }
     }
 
-    public void SetLoved(bool isLoved)
+    public void SetFloorMood(bool isLoved, bool isAbandoned)
     {
         _isLoved = isLoved;
-        _interior.SetState(IsOpen, _isLoved, false);
+        _isAbandoned = isAbandoned;
+        _interior.SetState(IsOpen, _isLoved, false, _isAbandoned);
     }
 
     public void SetCelebrate()
@@ -457,10 +508,11 @@ public class RoomView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
             return;
         }
 
-        _interior.SetState(true, _isLoved, true);
+        _interior.SetState(true, _isLoved, true, false);
         _facade.SetActive(true);
         SetResult(EStayResult.Lucky);
         _starRow.gameObject.SetActive(false);
+        _guestBadge.gameObject.SetActive(false);
     }
 
     private void CreateFigure(GameObject model)

@@ -18,7 +18,7 @@ public class AudioDirector : MonoBehaviourSingleton<AudioDirector>
     private const string EFFECT_KEY = "FloorF.EffectVolume";
     private const string MUSIC_KEY = "FloorF.MusicVolume";
     private const float CHECK_IN_VOLUME = 0.45f;
-    private const float CHECK_IN_DING_VOLUME = 0.25f;
+    private const float CHECK_IN_DING_VOLUME = 0.4f;
     private const float LUCKY_VOLUME = 0.55f;
 
     // Major scale degrees for digits 0 to 9, in semitones from the base bell tone.

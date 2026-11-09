@@ -59,3 +59,7 @@ I18,Sprite_I18_KeyTag.png,VARCO,기획서 I18 프롬프트,2026-11-09,타이틀 
 I19,Sprite_I19_DeskCounter.png,VARCO,기획서 I19 프롬프트,2026-11-09,프런트 데스크 접수대
 I21,Sprite_I21_DeskBell.png,VARCO,기획서 I21 프롬프트,2026-11-09,마감 데스크 벨
 S25,AudioClip_S25_PaperFlip.wav,VARCO Sound,기획서 S25 프롬프트,2026-11-09,편지 넘기기
+M43,Model_M43_CloverPot.fbx,VARCO,기획서 M43 프롬프트,2026-11-10,F층 협탁 클로버 화분
+M44,Model_M44_CloverSprout.fbx,VARCO,기획서 M44 프롬프트,2026-11-10,F층 클로버 1단계
+M45,Model_M45_CloverTwoLeaves.fbx,VARCO,기획서 M45 프롬프트,2026-11-10,F층 클로버 2단계
+M46,Model_M46_CloverThreeLeaves.fbx,VARCO,기획서 M46 프롬프트,2026-11-10,F층 클로버 3단계

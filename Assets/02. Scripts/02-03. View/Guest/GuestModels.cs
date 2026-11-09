@@ -15,6 +15,7 @@ public class GuestModels
         switch (guest.GuestType)
         {
             case EGuestType.Believer:
+            case EGuestType.Sleeper:
                 return Believers.Count == 0 ? null : Believers[guestIndex % Believers.Count];
             case EGuestType.Collector:
                 return Collector;

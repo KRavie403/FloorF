@@ -146,7 +146,7 @@ public class UI_DigitPicker : MonoBehaviour
             digits += i == position ? $"<color={_markColor}><u>{value}</u></color>" : value.ToString();
         }
 
-        return $"<size=28><b>{digits}</b></size>\n<size=12>Pick a new digit</size>";
+        return $"<size=28><b>{digits}</b></size>\n<size=12>{Localization.Get("picker.hint")}</size>";
     }
 
     private static void PlaceButton(Button button, int column, int row)
