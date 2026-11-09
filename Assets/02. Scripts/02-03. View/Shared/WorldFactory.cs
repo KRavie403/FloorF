@@ -5,6 +5,7 @@ public static class WorldFactory
 {
     private static readonly int BASE_COLOR_ID = Shader.PropertyToID("_BaseColor");
     private static readonly int SMOOTHNESS_ID = Shader.PropertyToID("_Smoothness");
+    private static readonly int EMISSION_ID = Shader.PropertyToID("_EmissionColor");
     private static MaterialPropertyBlock _block;
     private static Material _blockMaterial;
     private static TMP_FontAsset _digitFont;
@@ -99,6 +100,18 @@ public static class WorldFactory
         Vector3 current = new Vector3(bounds.center.x, bounds.min.y, bounds.center.z);
         wrapper.position += target - current;
         return wrapper;
+    }
+
+    public static void SetGlow(Renderer renderer, Color color)
+    {
+        if (_block is null)
+        {
+            _block = new MaterialPropertyBlock();
+        }
+
+        renderer.GetPropertyBlock(_block);
+        _block.SetColor(EMISSION_ID, color);
+        renderer.SetPropertyBlock(_block);
     }
 
     public static void SetColor(Renderer renderer, Color color)

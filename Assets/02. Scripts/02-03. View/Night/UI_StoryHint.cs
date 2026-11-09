@@ -18,6 +18,7 @@ public class UI_StoryHint : MonoBehaviour
     private const float BANNER_TOP = -30f;
     private const float BANNER_TEXT_BOTTOM = 0.34f;
     private const float BANNER_TEXT_SIDE = 120f;
+    private const float BANNER_TEXT_SHIFT = 14f;
 
     private static readonly Color BANNER_COLOR = new Color(0.96f, 0.91f, 0.78f, 0.96f);
     private static readonly Color INK_COLOR = new Color(0.22f, 0.14f, 0.08f, 1f);
@@ -70,11 +71,11 @@ public class UI_StoryHint : MonoBehaviour
         if (bannerSprite != null)
         {
             _text.rectTransform.anchorMin = new Vector2(0f, BANNER_TEXT_BOTTOM);
-            _text.margin = new Vector4(BANNER_TEXT_SIDE, 4f, BANNER_TEXT_SIDE, 2f);
+            _text.margin = new Vector4(BANNER_TEXT_SIDE - BANNER_TEXT_SHIFT, 4f, BANNER_TEXT_SIDE + BANNER_TEXT_SHIFT, 2f);
         }
         _text.enableAutoSizing = true;
         _text.fontSizeMin = 12f;
-        _text.fontSizeMax = 13f;
+        _text.fontSizeMax = 15f;
         _text.color = INK_COLOR;
         _banner.SetActive(false);
     }

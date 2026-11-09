@@ -102,6 +102,28 @@ public static class UIFactory
         FitButtonSkin(rect, size.y);
     }
 
+    public static void ScaleButtonBorder(Button button, float scale)
+    {
+        Image image = button.GetComponent<Image>();
+        if (image.sprite == _buttonSprite && _buttonSprite != null)
+        {
+            image.pixelsPerUnitMultiplier *= scale;
+        }
+    }
+
+    public static Image CreatePlaque(Transform parent, string name)
+    {
+        Image plaque = CreatePanel(parent, name, _buttonSprite != null ? Color.white : BUTTON_COLOR);
+        plaque.raycastTarget = false;
+        if (_buttonSprite != null)
+        {
+            plaque.sprite = _buttonSprite;
+            plaque.type = Image.Type.Sliced;
+        }
+
+        return plaque;
+    }
+
     private static void FitButtonSkin(RectTransform rect, float height)
     {
         if (_buttonSprite == null || height <= 0f)
@@ -117,6 +139,11 @@ public static class UIFactory
 
         image.pixelsPerUnitMultiplier = _buttonSprite.rect.height / height;
         TextMeshProUGUI label = rect.GetComponentInChildren<TextMeshProUGUI>();
+        if (label == null)
+        {
+            return;
+        }
+
         float side = height * BUTTON_TEXT_SIDE_RATIO;
         label.margin = new Vector4(side, height * BUTTON_TEXT_TOP_RATIO, side, height * BUTTON_TEXT_TOP_RATIO);
     }

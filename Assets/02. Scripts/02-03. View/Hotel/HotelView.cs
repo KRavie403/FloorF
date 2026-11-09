@@ -26,13 +26,31 @@ public class HotelView : MonoBehaviour
     private const float ROOF_HEIGHT = 1.5f;
     private const float ROOF_DEPTH = 1.2f;
     private const float ROOF_OVERHANG = 0.4f;
-    private const float PILLAR_GAP = 0.12f;
+    private const float PILLAR_GAP = 0.1f;
+    private const float PILLAR_WIDTH = 0.32f;
+    private const float PILLAR_DEPTH = 0.3f;
     private const float PILLAR_Z = -0.42f;
+    private const float FACADE_LIGHT_DISTANCE = 9f;
+    private const float FACADE_LIGHT_HEIGHT = 4f;
+    private const float FACADE_LIGHT_ANGLE = 100f;
+    private const float FACADE_LIGHT_RANGE = 22f;
+    private const float FACADE_LIGHT_INTENSITY = 45f;
+    private const float FACADE_NIGHT_RATIO = 0.35f;
+    private const float ELEVATOR_SPOT_HEIGHT = 1.45f;
+    private const float ELEVATOR_SPOT_Z = -1.35f;
+    private const float ELEVATOR_SPOT_ANGLE = 50f;
+    private const float ELEVATOR_SPOT_RANGE = 4f;
+    private const float ELEVATOR_SPOT_INTENSITY = 30f;
+    private const float ELEVATOR_SPOT_TILT = 55f;
+    private const float ELEVATOR_SPOT_IN_SECONDS = 0.15f;
+    private const float ELEVATOR_SPOT_HOLD_SECONDS = 0.6f;
+    private const float ELEVATOR_SPOT_OUT_SECONDS = 0.5f;
     private static readonly Vector3 ROOF_ROTATION = new Vector3(-90f, 0f, 0f);
 
     private static readonly Color SLAB_COLOR = new Color(0.36f, 0.3f, 0.27f);
     private static readonly Color ELEVATOR_COLOR = new Color(0.6f, 0.52f, 0.36f);
     private static readonly Color ROOF_COLOR = new Color(0.42f, 0.16f, 0.14f);
+    private static readonly Color FACADE_LIGHT_COLOR = new Color(1f, 0.93f, 0.8f);
     private static readonly Color BUTTON_COLOR = Color.white;
     private static readonly Color WATCHED_COLOR = new Color(1f, 0.3f, 0.25f);
 
@@ -84,6 +102,9 @@ public class HotelView : MonoBehaviour
     private Vector3 _cameraHome;
     private NightBackdrop _backdrop;
     private Tween _cameraTween;
+    private Light _facadeLight;
+    private Light _elevatorSpot;
+    private Tween _spotTween;
 
     public Camera MainCamera => _mainCamera;
 
@@ -102,6 +123,7 @@ public class HotelView : MonoBehaviour
         GameFlow.Instance.OnNightStarted += RefreshRoomIndexes;
         GameFlow.Instance.OnHotelChanged += RefreshRooms;
         GameFlow.Instance.OnCaught += ShowCaught;
+        GameFlow.Instance.OnCheckedIn += FlashElevator;
     }
 
     private void LateUpdate()
@@ -124,6 +146,7 @@ public class HotelView : MonoBehaviour
     private void OnDisable()
     {
         _cameraTween?.Kill();
+        _spotTween?.Kill();
         if (GameFlow.HasInstance)
         {
             UnsubscribeFlow();
@@ -199,6 +222,10 @@ public class HotelView : MonoBehaviour
     public void SetNightMode(bool isNight)
     {
         _backdrop.SetNightMode(isNight);
+        if (_facadeLight != null)
+        {
+            _facadeLight.intensity = isNight ? FACADE_LIGHT_INTENSITY * FACADE_NIGHT_RATIO : FACADE_LIGHT_INTENSITY;
+        }
         foreach (RoomView room in _rooms)
         {
             room.SetNightMode(isNight);
@@ -248,6 +275,8 @@ public class HotelView : MonoBehaviour
         WorldFactory.CreateBlock(transform, "ElevatorShaft", PrimitiveType.Cube, new Vector3(elevatorX, hotelHeight / 2f, 0.2f), new Vector3(ELEVATOR_WIDTH - 0.1f, hotelHeight, 0.8f), ELEVATOR_COLOR, false);
         InitRoof(hotelWidth, hotelHeight);
         InitPillars(hotelWidth);
+        InitFacadeLight(hotelHeight);
+        InitElevatorSpot();
         for (int floor = 1; floor <= HotelConstants.FLOOR_COUNT; floor++)
         {
             string label = floor == HotelConstants.FLOOR_COUNT ? "F" : floor.ToString();
@@ -287,12 +316,67 @@ public class HotelView : MonoBehaviour
 
         float leftX = GetElevatorX() - ELEVATOR_WIDTH / 2f - PILLAR_GAP;
         float rightX = hotelWidth / 2f + PILLAR_GAP;
+        Vector3 size = new Vector3(PILLAR_WIDTH, FLOOR_HEIGHT, PILLAR_DEPTH);
+        Vector3 rotation = _exteriorModels.Pillar.transform.localEulerAngles;
         for (int floor = 1; floor <= HotelConstants.FLOOR_COUNT; floor++)
         {
             float y = (floor - 1) * FLOOR_HEIGHT;
-            WorldFactory.CreateModel(transform, $"PillarLeft{floor}", _exteriorModels.Pillar, new Vector3(leftX, y, PILLAR_Z), FLOOR_HEIGHT, 0f);
-            WorldFactory.CreateModel(transform, $"PillarRight{floor}", _exteriorModels.Pillar, new Vector3(rightX, y, PILLAR_Z), FLOOR_HEIGHT, 0f);
+            WorldFactory.CreateModelFitted(transform, $"PillarLeft{floor}", _exteriorModels.Pillar, new Vector3(leftX, y, PILLAR_Z), size, rotation);
+            WorldFactory.CreateModelFitted(transform, $"PillarRight{floor}", _exteriorModels.Pillar, new Vector3(rightX, y, PILLAR_Z), size, rotation);
         }
+    }
+
+    private void InitFacadeLight(float hotelHeight)
+    {
+        Vector3 target = new Vector3(-ELEVATOR_WIDTH / 2f, hotelHeight / 2f, 0f);
+        GameObject lightObject = new GameObject("FacadeLight");
+        lightObject.transform.SetParent(transform, false);
+        lightObject.transform.localPosition = target + new Vector3(0f, FACADE_LIGHT_HEIGHT, -FACADE_LIGHT_DISTANCE);
+        lightObject.transform.LookAt(transform.TransformPoint(target));
+        _facadeLight = lightObject.AddComponent<Light>();
+        _facadeLight.type = LightType.Spot;
+        _facadeLight.spotAngle = FACADE_LIGHT_ANGLE;
+        _facadeLight.innerSpotAngle = FACADE_LIGHT_ANGLE * 0.6f;
+        _facadeLight.range = FACADE_LIGHT_RANGE;
+        _facadeLight.intensity = FACADE_LIGHT_INTENSITY;
+        _facadeLight.color = FACADE_LIGHT_COLOR;
+        _facadeLight.shadows = LightShadows.None;
+    }
+
+    private void InitElevatorSpot()
+    {
+        GameObject lightObject = new GameObject("ElevatorSpot");
+        lightObject.transform.SetParent(transform, false);
+        lightObject.transform.localRotation = Quaternion.Euler(ELEVATOR_SPOT_TILT, 0f, 0f);
+        _elevatorSpot = lightObject.AddComponent<Light>();
+        _elevatorSpot.type = LightType.Spot;
+        _elevatorSpot.spotAngle = ELEVATOR_SPOT_ANGLE;
+        _elevatorSpot.innerSpotAngle = ELEVATOR_SPOT_ANGLE * 0.5f;
+        _elevatorSpot.range = ELEVATOR_SPOT_RANGE;
+        _elevatorSpot.intensity = 0f;
+        _elevatorSpot.color = FACADE_LIGHT_COLOR;
+        _elevatorSpot.shadows = LightShadows.None;
+        _elevatorSpot.enabled = false;
+    }
+
+    private void FlashElevator(int roomIndex)
+    {
+        RoomView room = _rooms.Find(view => view.RoomIndex == roomIndex);
+        if (room == null)
+        {
+            return;
+        }
+
+        float floorY = (room.Floor - 1) * FLOOR_HEIGHT;
+        _elevatorSpot.transform.localPosition = new Vector3(GetElevatorX(), floorY + ELEVATOR_SPOT_HEIGHT, ELEVATOR_SPOT_Z);
+        _elevatorSpot.enabled = true;
+        _elevatorSpot.intensity = 0f;
+        _spotTween?.Kill();
+        _spotTween = DOTween.Sequence()
+            .Append(DOTween.To(() => _elevatorSpot.intensity, value => _elevatorSpot.intensity = value, ELEVATOR_SPOT_INTENSITY, ELEVATOR_SPOT_IN_SECONDS))
+            .AppendInterval(ELEVATOR_SPOT_HOLD_SECONDS)
+            .Append(DOTween.To(() => _elevatorSpot.intensity, value => _elevatorSpot.intensity = value, 0f, ELEVATOR_SPOT_OUT_SECONDS))
+            .OnComplete(() => _elevatorSpot.enabled = false);
     }
 
     private static float GetElevatorX()
@@ -502,5 +586,6 @@ public class HotelView : MonoBehaviour
         GameFlow.Instance.OnNightStarted -= RefreshRoomIndexes;
         GameFlow.Instance.OnHotelChanged -= RefreshRooms;
         GameFlow.Instance.OnCaught -= ShowCaught;
+        GameFlow.Instance.OnCheckedIn -= FlashElevator;
     }
 }

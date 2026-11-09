@@ -23,5 +23,6 @@ public enum ESound
     DoorRattle,
     DoorCreak,
     PhoneRing,
-    Stamp
+    Stamp,
+    PaperFlip
 }

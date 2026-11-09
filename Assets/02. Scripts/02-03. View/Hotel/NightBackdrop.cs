@@ -16,7 +16,10 @@ public class NightBackdrop : MonoBehaviour
     private const float NIGHT_SKY_DIM = 0.6f;
     private const float FACING_YAW = 180f;
     private const float LAMP_GLOW_HEIGHT = 0.86f;
-    private const float LAMP_GLOW_SIZE = 1.1f;
+    private const float LAMP_GLOW_SIZE = 1.6f;
+    private const float LAMP_LIGHT_RANGE = 6.5f;
+    private const float LAMP_LIGHT_INTENSITY = 7f;
+    private const float LAMP_LIGHT_FORWARD = 0.8f;
     private const float LAMP_GLOW_FORWARD = 0.25f;
     private const float BALUSTRADE_HEIGHT = 0.45f;
     private const float BALUSTRADE_Z = -2.6f;
@@ -27,7 +30,8 @@ public class NightBackdrop : MonoBehaviour
     private static readonly Color TRUNK_COLOR = new Color(0.035f, 0.025f, 0.02f);
     private static readonly Color NIGHT_TINT = new Color(0.5f, 0.52f, 0.62f);
     private static readonly Color LAMP_TINT = new Color(0.75f, 0.75f, 0.8f);
-    private static readonly Color LAMP_GLOW_COLOR = new Color(1f, 0.8f, 0.4f, 0.55f);
+    private static readonly Color LAMP_GLOW_COLOR = new Color(1f, 0.8f, 0.4f, 0.7f);
+    private static readonly Color LAMP_LIGHT_COLOR = new Color(1f, 0.82f, 0.55f);
 
     // x, z, height, extra yaw
     private static readonly List<Vector4> TREES = new List<Vector4>
@@ -150,6 +154,16 @@ public class NightBackdrop : MonoBehaviour
             SpriteRenderer renderer = glow.AddComponent<SpriteRenderer>();
             renderer.sprite = TempGlowSprite.Get();
             renderer.color = LAMP_GLOW_COLOR;
+
+            GameObject lightObject = new GameObject($"StreetLampLight{i + 1}");
+            lightObject.transform.SetParent(transform, false);
+            lightObject.transform.localPosition = new Vector3(lamp.x, GROUND_TOP + lamp.z * LAMP_GLOW_HEIGHT, lamp.y - LAMP_LIGHT_FORWARD);
+            Light lampLight = lightObject.AddComponent<Light>();
+            lampLight.type = LightType.Point;
+            lampLight.range = LAMP_LIGHT_RANGE;
+            lampLight.intensity = LAMP_LIGHT_INTENSITY;
+            lampLight.color = LAMP_LIGHT_COLOR;
+            lampLight.shadows = LightShadows.None;
         }
     }
 

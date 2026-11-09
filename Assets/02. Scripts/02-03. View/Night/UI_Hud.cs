@@ -2,6 +2,7 @@ using System;
 using System.Text;
 using System.Threading;
 using Cysharp.Threading.Tasks;
+using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -14,19 +15,36 @@ public class UI_Hud : MonoBehaviour
     private const float NEWSPAPER_TILT = 3f;
     private const float HEADLINE_TILT = 8f;
 
-    private static readonly Color GOOD_COLOR = new Color(0.16f, 0.5f, 0.16f);
-    private static readonly Color BAD_COLOR = new Color(0.72f, 0.16f, 0.1f);
+    private const float BOARD_SLICE_SCALE = 3.4f;
+
+    private static readonly Color GOOD_COLOR = new Color(0.6f, 0.95f, 0.5f);
+    private static readonly Color BAD_COLOR = new Color(1f, 0.5f, 0.42f);
+    private static readonly Color INK_COLOR = new Color(0.16f, 0.11f, 0.07f);
     private static readonly Vector2 HEADLINE_MIN = new Vector2(0.11f, 0.53f);
     private static readonly Vector2 HEADLINE_MAX = new Vector2(0.89f, 0.79f);
+    private const float HEADLINE_SPLIT = 0.48f;
+    private const float HEADLINE_TITLE_TOP = 0.92f;
+    private const float HEADLINE_LINE_BOTTOM = 0.12f;
+    private const float RESTART_BORDER_SCALE = 1.5f;
+    private const float BELL_SIZE = 86f;
+    private const float BELL_X = -230f;
+    private const float BELL_Y = 96f;
+    private const float BELL_WIGGLE_ANGLE = 6f;
+    private const float BELL_WIGGLE_SECONDS = 0.5f;
+    private const float BELL_RING_SECONDS = 0.35f;
 
     private readonly StringBuilder _builder = new StringBuilder();
     private TextMeshProUGUI _newspaper;
+    private TextMeshProUGUI _newspaperLine;
     private TextMeshProUGUI _goals;
     private TextMeshProUGUI _screws;
     private RectTransform _screwPanel;
     private TextMeshProUGUI _message;
     private Button _restart;
     private Button _close;
+    private Tween _bellTween;
+    private bool _isBell;
+    private GameObject _closeCaption;
     private int _messageVersion;
     private CancellationToken _destroyToken;
 
@@ -42,13 +60,14 @@ public class UI_Hud : MonoBehaviour
 
     private void OnDisable()
     {
+        _bellTween?.Kill();
         if (GameFlow.HasInstance)
         {
             UnsubscribeFlow();
         }
     }
 
-    public void Init(Sprite newspaperSprite)
+    public void Init(Sprite newspaperSprite, Sprite boardSprite, Sprite deskBellSprite)
     {
         _destroyToken = this.GetCancellationTokenOnDestroy();
 
@@ -57,22 +76,34 @@ public class UI_Hud : MonoBehaviour
         paper.preserveAspect = true;
         UIFactory.SetRect(paper.rectTransform, new Vector2(0f, 1f), new Vector2(10f, -8f), new Vector2(NEWSPAPER_WIDTH, NEWSPAPER_WIDTH * NEWSPAPER_ASPECT));
         paper.rectTransform.localEulerAngles = new Vector3(0f, 0f, NEWSPAPER_TILT);
-        _newspaper = UIFactory.CreateText(paper.transform, "HeadlineText", "", 22f, TextAlignmentOptions.Center);
-        _newspaper.rectTransform.anchorMin = HEADLINE_MIN;
-        _newspaper.rectTransform.anchorMax = HEADLINE_MAX;
-        _newspaper.rectTransform.localEulerAngles = new Vector3(0f, 0f, HEADLINE_TILT);
-        _newspaper.color = new Color(0.16f, 0.11f, 0.07f);
-        _newspaper.margin = new Vector4(4f, 2f, 4f, 2f);
-        _newspaper.enableAutoSizing = true;
-        _newspaper.fontSizeMin = 9f;
-        _newspaper.fontSizeMax = 17f;
+        RectTransform headline = UIFactory.CreateRect(paper.transform, "Headline");
+        headline.anchorMin = HEADLINE_MIN;
+        headline.anchorMax = HEADLINE_MAX;
+        headline.offsetMin = Vector2.zero;
+        headline.offsetMax = Vector2.zero;
+        headline.localEulerAngles = new Vector3(0f, 0f, HEADLINE_TILT);
+        _newspaper = CreateHeadlineText(headline, "HeadlineText", new Vector2(0f, HEADLINE_SPLIT), new Vector2(1f, HEADLINE_TITLE_TOP), 17f);
         UIFactory.SetDisplayFont(_newspaper);
+        _newspaperLine = CreateHeadlineText(headline, "HeadlineLineText", new Vector2(0f, HEADLINE_LINE_BOTTOM), new Vector2(1f, HEADLINE_SPLIT + 0.04f), 11f);
+        _newspaperLine.fontStyle = FontStyles.Bold | FontStyles.Italic;
 
         Image goals = UIFactory.CreatePanel(transform, "Goals", UIFactory.PANEL_COLOR);
-        UIFactory.SetRect(goals.rectTransform, new Vector2(1f, 1f), new Vector2(-74f, -10f), new Vector2(236f, 124f));
+        UIFactory.SetRect(goals.rectTransform, new Vector2(1f, 1f), new Vector2(-74f, -10f), new Vector2(236f, 108f));
         _goals = UIFactory.CreateText(goals.transform, "GoalsText", "", 20f, TextAlignmentOptions.TopLeft);
         _goals.margin = new Vector4(10f, 8f, 10f, 8f);
-        if (UIFactory.SetPanelSkin(goals))
+        if (boardSprite != null)
+        {
+            goals.sprite = boardSprite;
+            goals.type = Image.Type.Sliced;
+            goals.pixelsPerUnitMultiplier = BOARD_SLICE_SCALE;
+            goals.color = Color.white;
+            _goals.margin = new Vector4(34f, 26f, 30f, 12f);
+            _goals.color = UIFactory.CREAM_COLOR;
+            _goals.enableAutoSizing = true;
+            _goals.fontSizeMin = 12f;
+            _goals.fontSizeMax = 18f;
+        }
+        else if (UIFactory.SetPanelSkin(goals))
         {
             _goals.margin = new Vector4(34f, 32f, 30f, 14f);
             _goals.color = UIFactory.INK_COLOR;
@@ -88,7 +119,8 @@ public class UI_Hud : MonoBehaviour
         if (UIFactory.SetPanelSkin(screws))
         {
             screws.rectTransform.sizeDelta = new Vector2(190f, 110f);
-            _screws.margin = new Vector4(26f, 22f, 26f, 18f);
+            _screws.margin = new Vector4(26f, 22f, 26f, 24f);
+            _screws.lineSpacing = -12f;
             _screws.color = UIFactory.INK_COLOR;
             _screws.enableAutoSizing = true;
             _screws.fontSizeMin = 12f;
@@ -96,14 +128,95 @@ public class UI_Hud : MonoBehaviour
         }
 
         _restart = UIFactory.CreateButton(transform, "RestartNightButton", "Restart night", 20f, () => GameFlow.Instance.Retry());
-        UIFactory.SetRect((RectTransform)_restart.transform, new Vector2(0f, 0f), new Vector2(12f, 14f), new Vector2(200f, 64f));
+        UIFactory.SetRect((RectTransform)_restart.transform, new Vector2(0f, 0f), new Vector2(16f, 30f), new Vector2(200f, 64f));
+        UIFactory.ScaleButtonBorder(_restart, RESTART_BORDER_SCALE);
 
-        _close = UIFactory.CreateButton(transform, "CloseNightButton", "Close for\nthe night", 22f, () => GameFlow.Instance.CloseNight());
-        UIFactory.SetRect((RectTransform)_close.transform, new Vector2(1f, 0f), new Vector2(-12f, 14f), new Vector2(150f, 96f));
+        InitCloseButton(deskBellSprite);
 
         _message = UIFactory.CreateText(transform, "MessageText", "", 24f, TextAlignmentOptions.Center);
         UIFactory.SetRect(_message.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -16f), new Vector2(700f, 40f));
         _message.color = new Color(1f, 0.92f, 0.6f);
+    }
+
+    private static TextMeshProUGUI CreateHeadlineText(Transform parent, string name, Vector2 anchorMin, Vector2 anchorMax, float maxSize)
+    {
+        TextMeshProUGUI text = UIFactory.CreateText(parent, name, "", maxSize, TextAlignmentOptions.Center);
+        text.rectTransform.anchorMin = anchorMin;
+        text.rectTransform.anchorMax = anchorMax;
+        text.color = INK_COLOR;
+        text.margin = new Vector4(4f, 1f, 4f, 1f);
+        text.enableAutoSizing = true;
+        text.fontSizeMin = 7f;
+        text.fontSizeMax = maxSize;
+        return text;
+    }
+
+    private void InitCloseButton(Sprite deskBellSprite)
+    {
+        _isBell = deskBellSprite != null;
+        if (!_isBell)
+        {
+            _close = UIFactory.CreateButton(transform, "CloseNightButton", "Close for the night", 20f, () => GameFlow.Instance.CloseNight());
+            UIFactory.SetRect((RectTransform)_close.transform, new Vector2(1f, 0f), new Vector2(-16f, 30f), new Vector2(230f, 64f));
+            UIFactory.ScaleButtonBorder(_close, RESTART_BORDER_SCALE);
+            return;
+        }
+
+        _close = UIFactory.CreateButton(transform, "CloseNightBell", "", 20f, RingBell, false);
+        RectTransform rect = (RectTransform)_close.transform;
+        UIFactory.SetRect(rect, new Vector2(1f, 0f), new Vector2(BELL_X, BELL_Y), new Vector2(BELL_SIZE, BELL_SIZE));
+        rect.pivot = new Vector2(0.5f, 0f);
+        Image bell = _close.GetComponent<Image>();
+        bell.sprite = deskBellSprite;
+        bell.type = Image.Type.Simple;
+        bell.preserveAspect = true;
+        bell.color = Color.white;
+        TextMeshProUGUI caption = UIFactory.CreateText(transform, "CloseNightCaption", "Close for the night", 16f, TextAlignmentOptions.Bottom);
+        UIFactory.SetRect(caption.rectTransform, new Vector2(1f, 0f), new Vector2(BELL_X, BELL_Y + BELL_SIZE + 8f), new Vector2(180f, 24f));
+        caption.rectTransform.pivot = new Vector2(0.5f, 0f);
+        caption.color = UIFactory.CREAM_COLOR;
+        caption.fontStyle = FontStyles.Bold;
+        _closeCaption = caption.gameObject;
+        _closeCaption.SetActive(false);
+    }
+
+    private void RefreshBellWiggle(bool isVisible)
+    {
+        if (!_isBell)
+        {
+            return;
+        }
+
+        if (!isVisible)
+        {
+            _bellTween?.Kill();
+            return;
+        }
+
+        if (_bellTween != null && _bellTween.IsActive())
+        {
+            return;
+        }
+
+        RectTransform rect = (RectTransform)_close.transform;
+        rect.localEulerAngles = new Vector3(0f, 0f, -BELL_WIGGLE_ANGLE);
+        _bellTween = rect.DOLocalRotate(new Vector3(0f, 0f, BELL_WIGGLE_ANGLE), BELL_WIGGLE_SECONDS).SetEase(Ease.InOutSine).SetLoops(-1, LoopType.Yoyo);
+    }
+
+    private void RingBell()
+    {
+        _close.interactable = false;
+        _bellTween?.Kill();
+        RectTransform rect = (RectTransform)_close.transform;
+        rect.localEulerAngles = Vector3.zero;
+        AudioDirector.Instance.Play(ESound.BellTone);
+        _bellTween = rect.DOPunchScale(Vector3.one * 0.2f, BELL_RING_SECONDS, 6).OnComplete(CloseNight);
+    }
+
+    private void CloseNight()
+    {
+        _close.interactable = true;
+        GameFlow.Instance.CloseNight();
     }
 
     public void ShowMessage(string text)
@@ -121,9 +234,9 @@ public class UI_Hud : MonoBehaviour
         NightResult preview = NightResolver.Evaluate(state);
 
         _builder.Clear();
-        _builder.Append("<b>Night ").Append(flow.NightLabel).Append("</b>\n<size=65%>").Append(StoryLines.GetHeadline(flow.Belief, flow.IsReopening)).Append("</size>");
-
+        _builder.Append("<b>Night ").Append(flow.NightLabel).Append("</b>");
         _newspaper.text = _builder.ToString();
+        _newspaperLine.text = StoryLines.GetHeadline(flow.Belief, flow.IsReopening);
 
         _builder.Clear();
         AppendGoal("Stars", preview.Stars, night.StarGoal, preview.Stars >= night.StarGoal);
@@ -145,7 +258,13 @@ public class UI_Hud : MonoBehaviour
 
         _screws.text = _builder.ToString();
         _restart.interactable = flow.IsPlanning;
-        _close.gameObject.SetActive(flow.IsPlanning && state.IsAllCheckedIn);
+        bool isCloseVisible = flow.IsPlanning && state.IsAllCheckedIn;
+        _close.gameObject.SetActive(isCloseVisible);
+        if (_closeCaption != null)
+        {
+            _closeCaption.SetActive(isCloseVisible);
+        }
+        RefreshBellWiggle(isCloseVisible);
     }
 
     private void RefreshState(EGameState state)

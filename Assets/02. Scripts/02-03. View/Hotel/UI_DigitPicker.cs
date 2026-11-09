@@ -7,11 +7,11 @@ public class UI_DigitPicker : MonoBehaviour
 {
     private const int DIGIT_COUNT = 10;
     private const int COLUMNS = 5;
-    private const float BUTTON_SIZE = 36f;
-    private const float GAP = 5f;
-    private const float PADDING = 22f;
+    private const float BUTTON_SIZE = 40f;
+    private const float GAP = 2f;
+    private const float PADDING = 28f;
     private const float PANEL_WIDTH = COLUMNS * (BUTTON_SIZE + GAP) - GAP + PADDING * 2f;
-    private const float TITLE_HEIGHT = 74f;
+    private const float TITLE_HEIGHT = 82f;
     private const float PANEL_HEIGHT = 3 * (BUTTON_SIZE + GAP) - GAP + TITLE_HEIGHT + PADDING;
 
     private const float BOARD_SLICE_SCALE = 3.4f;
@@ -146,7 +146,7 @@ public class UI_DigitPicker : MonoBehaviour
             digits += i == position ? $"<color={_markColor}><u>{value}</u></color>" : value.ToString();
         }
 
-        return $"<size=28><b>{digits}</b></size>\n<size=14>Pick a new digit</size>";
+        return $"<size=28><b>{digits}</b></size>\n<size=12>Pick a new digit</size>";
     }
 
     private static void PlaceButton(Button button, int column, int row)

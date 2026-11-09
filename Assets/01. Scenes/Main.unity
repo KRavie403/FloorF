@@ -486,6 +486,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: c9563d7a4b74f1a419ce7792f759f99d, type: 3}
   - {fileID: 8300000, guid: 5ac635309f1353143af3c81fd5a7c1cf, type: 3}
   - {fileID: 8300000, guid: d12f2b1171983034a9a1334a3fdea0b9, type: 3}
+  - {fileID: 8300000, guid: ad007dcbef29b884fb10260ccbd3a8f3, type: 3}
   _effectVolume: 0.8
   _dayMusic: {fileID: 8300000, guid: b2e4556b1d993fd4f9019f4cdd384fdd, type: 3}
   _nightMusic: {fileID: 8300000, guid: 381cc45fecbe6e7428f6983990ba089b, type: 3}
@@ -555,8 +556,10 @@ MonoBehaviour:
   _roundButtonSprite: {fileID: 21300000, guid: 850199c10212a0f469a59895f3400137, type: 3}
   _elevatorPanelSprite: {fileID: 21300000, guid: 4edeceb72a673b94eae96873932d1ccb, type: 3}
   _bannerSprite: {fileID: 21300000, guid: 7ca99b70259228a46b3121d2a5678f71, type: 3}
-  _skipIcon: {fileID: 0}
-  _boardSprite: {fileID: 0}
+  _skipIcon: {fileID: 21300000, guid: 45a4854823f72df40907c49561181358, type: 3}
+  _boardSprite: {fileID: 21300000, guid: 3a4f6ddb109676b42b3b4de5a12b4d09, type: 3}
+  _deskSprite: {fileID: 21300000, guid: a3ef8c78a0722df4da8ba2611950afeb, type: 3}
+  _deskBellSprite: {fileID: 21300000, guid: af3174c3a4c3930458cc52a4edd515fb, type: 3}
   _displayFont: {fileID: 11400000, guid: 88c40124b3ed04248a2303f557ec6b97, type: 2}
   _digitFont: {fileID: 11400000, guid: a16a27f5f7d62324695361b1de31e527, type: 2}
   _cloverModel: {fileID: 919132149155446097, guid: 938c254e245f1934593ad3349de576e0, type: 3}

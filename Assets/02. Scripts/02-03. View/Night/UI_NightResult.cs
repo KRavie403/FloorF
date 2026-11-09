@@ -6,6 +6,14 @@ using UnityEngine.UI;
 
 public class UI_NightResult : MonoBehaviour
 {
+    private const float PANEL_WIDTH = 600f;
+    private const float PANEL_HEIGHT = 470f;
+    private const float BOARD_SLICE_SCALE = 3f;
+    private const float BUTTON_BOTTOM = 62f;
+    private const float BUTTON_WIDTH = 240f;
+    private const float BUTTON_HEIGHT = 74f;
+    private const float BUTTON_FONT_SIZE = 22f;
+    private const float BUTTON_BORDER_SCALE = 1.5f;
     private const float ENDING_DELAY_SECONDS = 3f;
     private const string FAIL_LINE = "Bad night. The numbers go back at dawn. Try again.";
 
@@ -30,7 +38,7 @@ public class UI_NightResult : MonoBehaviour
         }
     }
 
-    public void Init()
+    public void Init(Sprite boardSprite)
     {
         _destroyToken = this.GetCancellationTokenOnDestroy();
         Image blocker = UIFactory.CreatePanel(transform, "ResultBlocker", new Color(0f, 0f, 0f, 0.45f));
@@ -38,13 +46,27 @@ public class UI_NightResult : MonoBehaviour
         _layer = blocker.gameObject;
 
         Image panel = UIFactory.CreatePanel(blocker.transform, "ResultPanel", new Color(0.1f, 0.11f, 0.15f, 0.97f));
-        UIFactory.SetRect(panel.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(560f, 380f));
+        UIFactory.SetRect(panel.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(PANEL_WIDTH, PANEL_HEIGHT));
         panel.rectTransform.pivot = new Vector2(0.5f, 0.5f);
+        bool isBoard = boardSprite != null;
+        if (isBoard)
+        {
+            panel.sprite = boardSprite;
+            panel.type = Image.Type.Sliced;
+            panel.pixelsPerUnitMultiplier = BOARD_SLICE_SCALE;
+            panel.color = Color.white;
+        }
 
         _title = UIFactory.CreateText(panel.transform, "ResultTitle", "", 34f, TextAlignmentOptions.Top);
-        _title.margin = new Vector4(16f, 18f, 16f, 0f);
+        _title.margin = new Vector4(36f, isBoard ? 40f : 18f, 36f, 0f);
+        UIFactory.SetDisplayFont(_title);
         _body = UIFactory.CreateText(panel.transform, "ResultBody", "", 22f, TextAlignmentOptions.Center);
-        _body.margin = new Vector4(24f, 60f, 24f, 80f);
+        _body.margin = new Vector4(44f, 96f, 44f, 110f);
+        if (isBoard)
+        {
+            _title.color = UIFactory.CREAM_COLOR;
+            _body.color = UIFactory.CREAM_COLOR;
+        }
 
         _nextButton = CreatePanelButton(panel.transform, "NextNightButton", "Next night", () => GameFlow.Instance.NextNight());
         _retryButton = CreatePanelButton(panel.transform, "RetryButton", "Try again", () => GameFlow.Instance.Retry());
@@ -130,9 +152,10 @@ public class UI_NightResult : MonoBehaviour
 
     private static Button CreatePanelButton(Transform parent, string name, string label, UnityEngine.Events.UnityAction onClick)
     {
-        Button button = UIFactory.CreateButton(parent, name, label, 24f, onClick);
+        Button button = UIFactory.CreateButton(parent, name, label, BUTTON_FONT_SIZE, onClick);
         RectTransform rect = (RectTransform)button.transform;
-        UIFactory.SetRect(rect, new Vector2(0.5f, 0f), new Vector2(0f, 18f), new Vector2(200f, 50f));
+        UIFactory.SetRect(rect, new Vector2(0.5f, 0f), new Vector2(0f, BUTTON_BOTTOM), new Vector2(BUTTON_WIDTH, BUTTON_HEIGHT));
+        UIFactory.ScaleButtonBorder(button, BUTTON_BORDER_SCALE);
         return button;
     }
 

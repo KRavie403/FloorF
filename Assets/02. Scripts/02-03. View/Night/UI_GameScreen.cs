@@ -9,7 +9,7 @@ public class UI_GameScreen : MonoBehaviour
     private const float REFERENCE_WIDTH = 1280f;
     private const float REFERENCE_HEIGHT = 720f;
     private const float QUEUE_HEIGHT = 116f;
-    private const float QUEUE_SIDE_MARGIN = 170f;
+    private const float QUEUE_SIDE_MARGIN = 8f;
 
     [Header("Hierarchy")]
     [SerializeField]
@@ -70,6 +70,12 @@ public class UI_GameScreen : MonoBehaviour
     [SerializeField]
     private Sprite _boardSprite;
 
+    [SerializeField]
+    private Sprite _deskSprite;
+
+    [SerializeField]
+    private Sprite _deskBellSprite;
+
     [Header("Project - Fonts")]
     [SerializeField]
     private TMP_FontAsset _displayFont;
@@ -99,12 +105,19 @@ public class UI_GameScreen : MonoBehaviour
         deskArea.offsetMax = new Vector2(-QUEUE_SIDE_MARGIN, 8f + QUEUE_HEIGHT);
         Image deskBackground = deskArea.gameObject.AddComponent<Image>();
         deskBackground.color = new Color(0.08f, 0.09f, 0.12f, 0.6f);
+        if (_deskSprite != null)
+        {
+            deskBackground.sprite = _deskSprite;
+            deskBackground.type = Image.Type.Sliced;
+            deskBackground.pixelsPerUnitMultiplier = _deskSprite.rect.height / QUEUE_HEIGHT;
+            deskBackground.color = Color.white;
+        }
         UI_FrontDesk frontDesk = deskArea.gameObject.AddComponent<UI_FrontDesk>();
-        frontDesk.Init(_guestCardSprite, portraits);
+        frontDesk.Init(_guestCardSprite, portraits, _deskSprite != null);
 
         UI_Hud hud = UIFactory.CreateRect(canvas, "Hud").gameObject.AddComponent<UI_Hud>();
         UIFactory.Stretch((RectTransform)hud.transform);
-        hud.Init(_newspaperSprite);
+        hud.Init(_newspaperSprite, _boardSprite, _deskBellSprite);
 
         UI_StoryHint hint = UIFactory.CreateRect(canvas, "StoryHint").gameObject.AddComponent<UI_StoryHint>();
         UIFactory.Stretch((RectTransform)hint.transform);
@@ -120,7 +133,7 @@ public class UI_GameScreen : MonoBehaviour
 
         UI_NightResult result = UIFactory.CreateRect(canvas, "NightResult").gameObject.AddComponent<UI_NightResult>();
         UIFactory.Stretch((RectTransform)result.transform);
-        result.Init();
+        result.Init(_boardSprite);
 
         UI_SuspensionCutscene suspension = UIFactory.CreateRect(canvas, "SuspensionCutscene").gameObject.AddComponent<UI_SuspensionCutscene>();
         UIFactory.Stretch((RectTransform)suspension.transform);

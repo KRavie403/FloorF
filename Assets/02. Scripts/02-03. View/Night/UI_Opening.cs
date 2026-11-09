@@ -15,7 +15,8 @@ public class UI_Opening : MonoBehaviour
     private const float NUMBER_PUNCH = 0.15f;
     private const float IRIS_SIZE = 380f;
     private const float RING_SIZE = IRIS_SIZE + 24f;
-    private const float SKIP_ICON_SIZE = 72f;
+    private const float SKIP_WIDTH = 150f;
+    private const float SKIP_HEIGHT = 44f;
     private const float IRIS_FADE_SECONDS = 0.12f;
     private const float IRIS_HOLD_SECONDS = 0.5f;
     private const float FLOOR_BUTTON_SIZE = 76f;
@@ -35,10 +36,12 @@ public class UI_Opening : MonoBehaviour
     private const float NOTE_SLIDE_TILT = 6f;
     private const float GUIDE_TILT = -3f;
     private const float GUIDE_FONT_SIZE = 18f;
+    private const float NOTE_FONT_SIZE = 19f;
     private const float GUIDE_TITLE_SIZE = 26f;
     private const float NOTE_BACK_TILT = 4f;
 
-    private static readonly Vector4 NOTE_MARGIN = new Vector4(150f, 175f, 80f, 45f);
+    private static readonly Vector4 NOTE_MARGIN = new Vector4(134f, 140f, 60f, 0f);
+    private static readonly List<float> NOTE_LINE_GAPS = new List<float> { 54f, 32f, 33f, 57f, 31f };
     private static readonly List<float> GUIDE_LINE_GAPS = new List<float> { 32f, 33f, 57f, 31f };
     private static readonly Vector4 GUIDE_MARGIN = new Vector4(134f, 195f, 94f, 0f);
     private static readonly Vector4 GUIDE_TITLE_MARGIN = new Vector4(190f, 116f, 40f, 0f);
@@ -128,17 +131,35 @@ public class UI_Opening : MonoBehaviour
         InitElevator(blocker.transform, elevatorPanelSprite);
         InitNote(blocker.transform, noteSprite);
 
-        Button skip = UIFactory.CreateButton(blocker.transform, "SkipButton", skipIcon == null ? "Skip" : "", 20f, Skip);
-        UIFactory.SetRect((RectTransform)skip.transform, new Vector2(1f, 0f), new Vector2(-16f, 16f), skipIcon == null ? new Vector2(140f, 56f) : new Vector2(SKIP_ICON_SIZE, SKIP_ICON_SIZE));
-        if (skipIcon != null)
-        {
-            Image skipImage = skip.GetComponent<Image>();
-            skipImage.sprite = skipIcon;
-            skipImage.type = Image.Type.Simple;
-            skipImage.preserveAspect = true;
-            skipImage.color = Color.white;
-        }
+        InitSkip(blocker.transform, skipIcon);
         ShowPart(_countdown);
+    }
+
+    private void InitSkip(Transform parent, Sprite arrowSprite)
+    {
+        Button skip = UIFactory.CreateButton(parent, "SkipButton", arrowSprite == null ? "Skip >" : "Skip", 24f, Skip);
+        RectTransform rect = (RectTransform)skip.transform;
+        UIFactory.SetRect(rect, new Vector2(1f, 0f), new Vector2(-20f, 18f), new Vector2(SKIP_WIDTH, SKIP_HEIGHT));
+        Image hitArea = skip.GetComponent<Image>();
+        hitArea.sprite = null;
+        hitArea.color = Color.clear;
+        TextMeshProUGUI label = skip.GetComponentInChildren<TextMeshProUGUI>();
+        label.margin = new Vector4(0f, 0f, arrowSprite == null ? 0f : SKIP_HEIGHT, 0f);
+        label.alignment = TextAlignmentOptions.Right;
+        label.color = CAPTION_COLOR;
+        label.enableAutoSizing = false;
+        label.fontSize = 24f;
+        if (arrowSprite == null)
+        {
+            return;
+        }
+
+        Image arrow = UIFactory.CreatePanel(rect, "SkipArrow", Color.white);
+        arrow.sprite = arrowSprite;
+        arrow.preserveAspect = true;
+        arrow.raycastTarget = false;
+        arrow.color = CAPTION_COLOR;
+        UIFactory.SetRect(arrow.rectTransform, new Vector2(1f, 0.5f), Vector2.zero, new Vector2(SKIP_HEIGHT - 8f, SKIP_HEIGHT - 8f));
     }
 
     private void InitCountdown(Transform parent)
@@ -289,7 +310,7 @@ public class UI_Opening : MonoBehaviour
         UIFactory.SetRect(_letters, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(NOTE_WIDTH, NOTE_WIDTH * NOTE_ASPECT));
         _letters.pivot = new Vector2(0.5f, 0.5f);
 
-        string guide = BuildGuideBody();
+        string guide = BuildRuledText(StoryLines.GUIDE_BODY, GUIDE_LINE_GAPS, GUIDE_FONT_SIZE);
         RectTransform guidePage = CreateLetterPage("GrandmaGuide", noteSprite, guide, GUIDE_FONT_SIZE, GUIDE_MARGIN);
         guidePage.anchoredPosition = GUIDE_OFFSET;
         guidePage.localEulerAngles = new Vector3(0f, 0f, GUIDE_TILT);
@@ -301,24 +322,27 @@ public class UI_Opening : MonoBehaviour
         guideTitle.fontStyle = FontStyles.Italic;
         guideTitle.color = INK_COLOR;
 
-        string letter = $"{StoryLines.NOTE_REQUEST}\n\n{StoryLines.NOTE_BACKGROUND}\n\n<align=right>{StoryLines.NOTE_SIGNATURE}</align>";
-        _note = CreateLetterPage("GrandmaNote", noteSprite, letter, 26f, NOTE_MARGIN);
+        string letter = BuildRuledText(StoryLines.NOTE_LINES, NOTE_LINE_GAPS, NOTE_FONT_SIZE);
+        _note = CreateLetterPage("GrandmaNote", noteSprite, letter, NOTE_FONT_SIZE, NOTE_MARGIN);
         _noteText = _note.GetChild(0).gameObject;
+        TextMeshProUGUI noteBody = _noteText.GetComponent<TextMeshProUGUI>();
+        noteBody.enableAutoSizing = false;
+        noteBody.alignment = TextAlignmentOptions.TopLeft;
 
         _notePrompt = UIFactory.CreateText(parent, "NotePrompt", "Click the note to open the hotel", 22f, TextAlignmentOptions.Center);
         UIFactory.SetRect(_notePrompt.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, 30f), new Vector2(600f, 40f));
         _notePrompt.color = CAPTION_COLOR;
     }
 
-    private static string BuildGuideBody()
+    private static string BuildRuledText(string body, List<float> gaps, float fontSize)
     {
-        string[] lines = StoryLines.GUIDE_BODY.Split('\n');
+        string[] lines = body.Split('\n');
         System.Text.StringBuilder builder = new System.Text.StringBuilder();
         for (int i = 0; i < lines.Length; i++)
         {
-            if (i < GUIDE_LINE_GAPS.Count)
+            if (i < gaps.Count)
             {
-                builder.Append("<line-height=").Append((GUIDE_LINE_GAPS[i] / GUIDE_FONT_SIZE).ToString("F2", System.Globalization.CultureInfo.InvariantCulture)).Append("em>");
+                builder.Append("<line-height=").Append((gaps[i] / fontSize).ToString("F2", System.Globalization.CultureInfo.InvariantCulture)).Append("em>");
             }
 
             builder.Append(lines[i]);
@@ -496,7 +520,8 @@ public class UI_Opening : MonoBehaviour
 
     private void ClickNote()
     {
-        AudioDirector.Instance.Play(ESound.UIClick);
+        AudioDirector audio = AudioDirector.Instance;
+        audio.Play(audio.HasClip(ESound.PaperFlip) ? ESound.PaperFlip : ESound.UIClick);
         if (!_isGuideShown)
         {
             _isGuideShown = true;

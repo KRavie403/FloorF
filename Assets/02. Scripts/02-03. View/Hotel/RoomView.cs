@@ -43,8 +43,10 @@ public class RoomView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     private const float FACE_RIGHT_YAW = 90f;
     private const float FACE_ROOM_YAW = 0f;
 
+    private const float WALL_GLOW = 0.55f;
+
     private static readonly Color OPEN_COLOR = new Color(0.82f, 0.79f, 0.72f);
-    private static readonly Color CLOSED_COLOR = new Color(0.3f, 0.3f, 0.34f);
+    private static readonly Color CLOSED_COLOR = new Color(0.52f, 0.5f, 0.5f);
     private static readonly Color DARK_COLOR = new Color(0.1f, 0.1f, 0.14f);
     private static readonly Color FACADE_COLOR = new Color(0.72f, 0.6f, 0.46f);
     private static readonly Color FACADE_NIGHT_COLOR = new Color(0.3f, 0.27f, 0.25f);
@@ -64,6 +66,7 @@ public class RoomView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 
     private readonly List<SpriteRenderer> _stars = new List<SpriteRenderer>();
     private readonly List<Renderer> _facadePanels = new List<Renderer>();
+    private readonly List<Renderer> _sideWalls = new List<Renderer>();
     private Renderer _backWall;
     private PlateView _plate;
     private GameObject _facade;
@@ -121,8 +124,8 @@ public class RoomView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         area.size = new Vector3(WIDTH, HEIGHT, DEPTH);
 
         _backWall = WorldFactory.CreateBlock(transform, "BackWall", PrimitiveType.Cube, new Vector3(0f, HEIGHT / 2f, DEPTH / 2f), new Vector3(WIDTH, HEIGHT, 0.1f), OPEN_COLOR, false);
-        WorldFactory.CreateBlock(transform, "LeftWall", PrimitiveType.Cube, new Vector3(-WIDTH / 2f, HEIGHT / 2f, 0f), new Vector3(0.06f, HEIGHT, DEPTH), SIDE_COLOR, false);
-        WorldFactory.CreateBlock(transform, "RightWall", PrimitiveType.Cube, new Vector3(WIDTH / 2f, HEIGHT / 2f, 0f), new Vector3(0.06f, HEIGHT, DEPTH), SIDE_COLOR, false);
+        _sideWalls.Add(WorldFactory.CreateBlock(transform, "LeftWall", PrimitiveType.Cube, new Vector3(-WIDTH / 2f, HEIGHT / 2f, 0f), new Vector3(0.06f, HEIGHT, DEPTH), SIDE_COLOR, false));
+        _sideWalls.Add(WorldFactory.CreateBlock(transform, "RightWall", PrimitiveType.Cube, new Vector3(WIDTH / 2f, HEIGHT / 2f, 0f), new Vector3(0.06f, HEIGHT, DEPTH), SIDE_COLOR, false));
 
         GameObject interior = new GameObject("Interior");
         interior.transform.SetParent(transform, false);
@@ -551,6 +554,12 @@ public class RoomView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     private void SetWall(Color color)
     {
         WorldFactory.SetColor(_backWall, color);
+        bool isDark = color == DARK_COLOR;
+        WorldFactory.SetGlow(_backWall, isDark ? Color.black : color * WALL_GLOW);
+        foreach (Renderer wall in _sideWalls)
+        {
+            WorldFactory.SetGlow(wall, isDark ? Color.black : SIDE_COLOR * WALL_GLOW);
+        }
     }
 
     private void SetFacadeColor(Color color)

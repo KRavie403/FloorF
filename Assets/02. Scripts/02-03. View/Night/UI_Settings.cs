@@ -10,7 +10,7 @@ public class UI_Settings : MonoBehaviour
     private const string MASTER_KEY = "FloorF.Volume";
     private const float DEFAULT_MASTER = 0.8f;
     private const float ROW_HEIGHT = 56f;
-    private const float ICON_SIZE = 80f;
+    private const float ICON_SIZE = 64f;
     private const float PULL_SECONDS = 0.25f;
     private const float PULL_DISTANCE = 18f;
     private const float SWAY_ANGLE = 4f;
@@ -69,7 +69,7 @@ public class UI_Settings : MonoBehaviour
         bool isPaper = UIFactory.SetPanelSkin(panel);
         if (isPaper)
         {
-            title.margin = new Vector4(16f, 84f, 16f, 0f);
+            title.margin = new Vector4(16f, 98f, 16f, 0f);
             title.fontStyle = FontStyles.Normal;
             title.color = TITLE_COLOR;
         }
@@ -80,8 +80,8 @@ public class UI_Settings : MonoBehaviour
         CreateRow(panel.transform, 1, "Music", audio.MusicSetting, audio.SetMusicSetting, labelColor);
         CreateRow(panel.transform, 2, "Effects", audio.EffectSetting, audio.SetEffectSetting, labelColor);
 
-        CreateIconButton(panel.transform, "ResumeButton", "Resume", resumeIcon, new Vector2(-80f, 100f), Close);
-        CreateIconButton(panel.transform, "BackToTitleButton", "Title", titleIcon, new Vector2(80f, 100f), BackToTitle);
+        CreateIconButton(panel.transform, "ResumeButton", "Resume", resumeIcon, new Vector2(-56f, 118f), Close);
+        CreateIconButton(panel.transform, "BackToTitleButton", "Title", titleIcon, new Vector2(56f, 118f), BackToTitle);
 
         _layer.SetActive(false);
     }
@@ -208,11 +208,11 @@ public class UI_Settings : MonoBehaviour
     {
         float y = -150f - row * ROW_HEIGHT;
         TextMeshProUGUI text = UIFactory.CreateText(parent, $"{label}Label", label, 22f, TextAlignmentOptions.Left);
-        UIFactory.SetRect(text.rectTransform, new Vector2(0f, 1f), new Vector2(130f, y), new Vector2(130f, 36f));
+        UIFactory.SetRect(text.rectTransform, new Vector2(0f, 1f), new Vector2(165f, y), new Vector2(110f, 36f));
         text.color = labelColor;
         text.fontStyle = FontStyles.Bold;
         Slider slider = UIFactory.CreateSlider(parent, $"{label}Slider", value, onChanged);
-        UIFactory.SetRect((RectTransform)slider.transform, new Vector2(0f, 1f), new Vector2(265f, y - 8f), new Vector2(200f, 20f));
+        UIFactory.SetRect((RectTransform)slider.transform, new Vector2(0f, 1f), new Vector2(280f, y - 8f), new Vector2(170f, 20f));
     }
 
     private void UnsubscribeFlow()

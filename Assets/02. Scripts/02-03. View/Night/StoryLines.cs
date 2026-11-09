@@ -1,8 +1,13 @@
 public static class StoryLines
 {
-    public const string NOTE_REQUEST = "Please look after my hotel for one week. Just seven nights.";
-    public const string NOTE_BACKGROUND = "In parts of Asia, 4 sounds like the word for death. So this building has no fourth floor. Only F.";
     public const string NOTE_SIGNATURE = "With love, Nana";
+    public const string NOTE_LINES =
+        "<indent=88>Please look after my hotel</indent>\n" +
+        "for one week. Just seven nights.\n" +
+        "In parts of Asia, 4 sounds like\n" +
+        "the word for death. So this building\n" +
+        "has no fourth floor. Only F.\n" +
+        "<indent=250>" + NOTE_SIGNATURE + "</indent>";
     public const string GUIDE_TITLE = "A few hotel secrets";
     public const string GUIDE_BODY =
         "Love and fear live in numbers.\n" +

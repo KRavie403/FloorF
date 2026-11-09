@@ -107,6 +107,12 @@ public class AudioDirector : MonoBehaviourSingleton<AudioDirector>
         Play(sound, 1f, 1f);
     }
 
+    public bool HasClip(ESound sound)
+    {
+        int index = (int)sound;
+        return index < _clips.Count && _clips[index] != null;
+    }
+
     public void Play(ESound sound, float pitch, float volume)
     {
         int index = (int)sound;

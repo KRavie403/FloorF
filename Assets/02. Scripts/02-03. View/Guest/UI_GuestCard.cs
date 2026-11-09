@@ -65,6 +65,11 @@ public class UI_GuestCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEnd
         _tag.color = TAG_COLOR;
     }
 
+    public void SetTagColor(Color color)
+    {
+        _tag.color = color;
+    }
+
     public void SetGuest(int guestIndex, GuestDef guest, bool isDraggable)
     {
         _guestIndex = guestIndex;

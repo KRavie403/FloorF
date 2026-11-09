@@ -53,3 +53,9 @@ B03,AudioClip_B03_Ending.mp3,VARCO Sound,기획서 B03 프롬프트,2026-11-09,�
 A01,AudioClip_A01_DayAmbience.wav,VARCO Sound,기획서 A01 프롬프트,2026-11-09,낮 환경음
 A02,AudioClip_A02_NightAmbience.wav,VARCO Sound,기획서 A02 프롬프트,2026-11-09,밤 환경음
 M42,Model_M42_Pillar.fbx,VARCO,기획서 M42 프롬프트,2026-11-09,호텔 양옆 기둥
+I20,Sprite_I20_Board.png,VARCO,기획서 I20 프롬프트,2026-11-09,숫자 고르기 판
+I17,Sprite_I17_SkipArrow.png,VARCO,기획서 I17 프롬프트,2026-11-09,오프닝 Skip 화살표
+I18,Sprite_I18_KeyTag.png,VARCO,기획서 I18 프롬프트,2026-11-09,타이틀 시작 버튼 열쇠패
+I19,Sprite_I19_DeskCounter.png,VARCO,기획서 I19 프롬프트,2026-11-09,프런트 데스크 접수대
+I21,Sprite_I21_DeskBell.png,VARCO,기획서 I21 프롬프트,2026-11-09,마감 데스크 벨
+S25,AudioClip_S25_PaperFlip.wav,VARCO Sound,기획서 S25 프롬프트,2026-11-09,편지 넘기기
