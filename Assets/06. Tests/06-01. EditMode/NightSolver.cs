@@ -7,6 +7,7 @@ public class NightSolver
     private const double START_TEMPERATURE = 2.0;
     private const double MIN_TEMPERATURE = 0.01;
     private const int NONE = -1;
+    private const int ORDER_PENALTY = -100;
 
     private readonly Random _random;
     private NightDef _night;
@@ -228,19 +229,58 @@ public class NightSolver
             floorLeft = packed % 100;
         }
 
+        if (!IsOrdered(assignment, changes))
+        {
+            return ORDER_PENALTY + total - _night.StarGoal;
+        }
+
         return total - _night.StarGoal;
+    }
+
+    private bool IsOrdered(List<int> assignment, List<int> changes)
+    {
+        List<int> doors = new List<int>();
+        foreach (Room room in _rooms)
+        {
+            doors.Add(room.InitialPlate.DoorNumber);
+        }
+
+        for (int g = 0; g < assignment.Count && g < changes.Count; g++)
+        {
+            doors[assignment[g]] = _bestPlates[g][assignment[g]][changes[g]].DoorNumber;
+        }
+
+        for (int i = 0; i + 1 < _rooms.Count; i++)
+        {
+            if (_rooms[i].Floor == _rooms[i + 1].Floor && doors[i] >= doors[i + 1])
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     private HotelState Build(List<int> assignment, List<int> changes)
     {
         HotelState state = new HotelState(_night);
-        for (int g = 0; g < _night.Guests.Count; g++)
+        // Door numbers must stay in order, so keep applying digits until nothing else can change.
+        bool isChanged = true;
+        while (isChanged)
         {
-            int room = assignment[g];
-            Plate target = _bestPlates[g][room][changes[g]];
-            for (int position = 0; position < Plate.LENGTH; position++)
+            isChanged = false;
+            for (int g = 0; g < _night.Guests.Count; g++)
             {
-                state.TrySetDigit(room, position, target.GetChar(position));
+                int room = assignment[g];
+                Plate target = _bestPlates[g][room][changes[g]];
+                for (int position = 0; position < Plate.LENGTH; position++)
+                {
+                    char digit = target.GetChar(position);
+                    if (state.Rooms[room].CurrentPlate.GetChar(position) != digit && state.TrySetDigit(room, position, digit))
+                    {
+                        isChanged = true;
+                    }
+                }
             }
         }
 

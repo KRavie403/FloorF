@@ -44,6 +44,36 @@ public class HotelStateTests
         Assert.IsFalse(state.TrySetDigit(2, 2, '9'));
     }
 
+    [TestCase(1, 2, '0')]
+    [TestCase(1, 2, '1')]
+    [TestCase(0, 2, '5')]
+    [TestCase(0, 1, '9')]
+    public void SetDigit_RejectsDoorNumbersOutOfOrder(int roomIndex, int position, char digit)
+    {
+        HotelState state = CreateState(3);
+        Assert.IsFalse(state.IsInOrder(roomIndex, position, digit));
+        Assert.IsFalse(state.CanSetDigit(roomIndex, position, digit));
+        Assert.IsFalse(state.TrySetDigit(roomIndex, position, digit));
+    }
+
+    [Test]
+    public void SetDigit_AllowsDoorNumberBetweenNeighbors()
+    {
+        HotelState state = CreateState(2);
+        Assert.IsTrue(state.IsInOrder(3, 2, '9'));
+        Assert.IsTrue(state.TrySetDigit(3, 2, '9'));
+        Assert.IsTrue(state.TrySetDigit(2, 2, '7'));
+        Assert.AreEqual("107", state.Rooms[2].CurrentPlate.Text);
+    }
+
+    [Test]
+    public void SetDigit_FloorDigitDoesNotAffectOrder()
+    {
+        HotelState state = CreateState(1);
+        Assert.IsTrue(state.TrySetDigit(0, 0, '9'));
+        Assert.AreEqual("901", state.Rooms[0].CurrentPlate.Text);
+    }
+
     [Test]
     public void FloorF_CanOnlyBeRestoredOnItsOwnSlot()
     {
@@ -60,8 +90,8 @@ public class HotelStateTests
         NightDef night = TestNights.Night(new List<int> { 4 }, 2, TestNights.Believer(4, 9));
         night.IsFloor4Locked = true;
         HotelState state = new HotelState(night);
-        Assert.IsFalse(state.TrySetDigit(0, 0, '9'));
-        Assert.IsTrue(state.TrySetDigit(0, 2, '9'));
+        Assert.IsFalse(state.TrySetDigit(3, 0, '9'));
+        Assert.IsTrue(state.TrySetDigit(3, 2, '9'));
     }
 
     [Test]
@@ -102,11 +132,11 @@ public class HotelStateTests
     public void JackpotGuest_GivesOneScrew()
     {
         HotelState state = new HotelState(TestNights.Night(new List<int> { 1 }, 3, TestNights.Believer(7, 4)));
-        state.TrySetDigit(0, 0, '7');
-        state.TrySetDigit(0, 1, '7');
-        state.TrySetDigit(0, 2, '7');
+        state.TrySetDigit(3, 0, '7');
+        state.TrySetDigit(3, 1, '7');
+        state.TrySetDigit(3, 2, '7');
         Assert.AreEqual(0, state.RemainingScrews);
-        state.TryCheckIn(0);
+        state.TryCheckIn(3);
         Assert.AreEqual(1, state.JackpotCount);
         Assert.AreEqual(1, state.RemainingScrews);
     }
