@@ -845,7 +845,7 @@ Title, Opening, Planning, NightReveal, NightResult, Ending, Credits의 7개 상�
 
 ### 빌드
 
-- [ ] Web 빌드가 itch.io 브라우저에서 실행됩니다.
+- [x] Web 빌드가 itch.io 브라우저에서 실행됩니다.
 - [ ] 제출 프로젝트에서 브라우저 플레이 설정을 켰습니다.
 - [ ] 업로드 크기가 1GB 이하이고 필요한 파일이 모두 들어 있습니다.
 - [ ] 외부 서버 통신과 외부 다운로드가 없습니다.
