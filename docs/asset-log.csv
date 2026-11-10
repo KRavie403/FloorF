@@ -7,4 +7,59 @@ I04,Sprite_I04_Collector.png,VARCO,수집가 초상,2026-11-08,손님 카드 초
 I04,Sprite_I04_Skeptic.png,VARCO,회의론자 초상,2026-11-08,손님 카드 초상
 I05,Sprite_I05_Star.png,VARCO,기획서 I05 프롬프트,2026-11-08,방 별점
 I06,Sprite_I06_Note.png,VARCO,기획서 I06 프롬프트,2026-11-08,오프닝용(미사용)
-I07,Sprite_I07_Title.png,VARCO,기획서 I07 프롬프트,2026-11-08,미사용
+I07,Sprite_I07_Title.png,VARCO,기획서 I07 프롬프트(밤 버전),2026-11-08,타이틀 배경(T14 예정)
+M35,Model_M35_Tree.fbx,VARCO,기획서 M35 프롬프트,2026-11-08,밤 배경 나무
+M36,Model_M36_Cypress.fbx,VARCO,기획서 M36 프롬프트,2026-11-08,밤 배경 측백나무
+M38,Model_M38_StreetLamp.fbx,VARCO,기획서 M38 프롬프트,2026-11-08,밤 배경 가로등
+M39,Model_M39_Balustrade.fbx,VARCO,기획서 M39 프롬프트,2026-11-08,밤 배경 난간
+M40,Model_M40_StoneUrn.fbx,VARCO,기획서 M40 프롬프트,2026-11-08,밤 배경 화분
+M41,Model_M41_Bench.fbx,VARCO,기획서 M41 프롬프트,2026-11-08,밤 배경 벤치
+S01,AudioClip_S01_BellTone.wav,VARCO Sound,기획서 S01 프롬프트,2026-11-09,효과음
+S02,AudioClip_S02_GuestPlace.wav,VARCO Sound,기획서 S02 프롬프트,2026-11-09,효과음
+S03,AudioClip_S03_GuestPick.wav,VARCO Sound,기획서 S03 프롬프트,2026-11-09,효과음
+S04,AudioClip_S04_Screw.wav,VARCO Sound,기획서 S04 프롬프트,2026-11-09,효과음
+S05,AudioClip_S05_PlateFlip.wav,VARCO Sound,기획서 S05 프롬프트,2026-11-09,효과음
+S06,AudioClip_S06_LuckyMatch.wav,VARCO Sound,기획서 S06 프롬프트,2026-11-09,효과음
+S07,AudioClip_S07_FearMatch.wav,VARCO Sound,기획서 S07 프롬프트,2026-11-09,효과음
+S08,AudioClip_S08_Suspicion.wav,VARCO Sound,기획서 S08 프롬프트,2026-11-09,효과음
+S09,AudioClip_S09_Warning.wav,VARCO Sound,기획서 S09 프롬프트,2026-11-09,효과음
+S10,AudioClip_S10_LightsOut.wav,VARCO Sound,기획서 S10 프롬프트,2026-11-09,효과음
+S11,AudioClip_S11_Calm.wav,VARCO Sound,기획서 S11 프롬프트,2026-11-09,효과음
+S12,AudioClip_S12_Lucky.wav,VARCO Sound,기획서 S12 프롬프트,2026-11-09,효과음
+S13,AudioClip_S13_Jackpot.wav,VARCO Sound,기획서 S13 프롬프트,2026-11-09,효과음
+S14,AudioClip_S14_Scared.wav,VARCO Sound,기획서 S14 프롬프트,2026-11-09,효과음
+S15,AudioClip_S15_NightSuccess.wav,VARCO Sound,기획서 S15 프롬프트,2026-11-09,효과음
+S16,AudioClip_S16_NightFail.wav,VARCO Sound,기획서 S16 프롬프트,2026-11-09,효과음
+S17,AudioClip_S17_ElevatorDing.wav,VARCO Sound,기획서 S17 프롬프트,2026-11-09,효과음
+S18,AudioClip_S18_PlateRemove.wav,VARCO Sound,기획서 S18 프롬프트,2026-11-09,효과음
+S19,AudioClip_S19_UIClick.wav,VARCO Sound,기획서 S19 프롬프트,2026-11-09,효과음
+S20,AudioClip_S20_Projector.wav,VARCO Sound,기획서 S20 프롬프트,2026-11-09,효과음
+S21,AudioClip_S21_DoorRattle.wav,VARCO Sound,기획서 S21 프롬프트,2026-11-09,효과음
+S22,AudioClip_S22_DoorCreak.wav,VARCO Sound,기획서 S22 프롬프트,2026-11-09,효과음
+S23,AudioClip_S23_PhoneRing.wav,VARCO Sound,기획서 S23 프롬프트,2026-11-09,효과음
+S24,AudioClip_S24_Stamp.wav,VARCO Sound,기획서 S24 프롬프트,2026-11-09,효과음
+I08,Sprite_I08_TitleLogo.png,VARCO,기획서 I08 프롬프트,2026-11-09,타이틀 로고
+I09,Sprite_I09_BellPull.png,VARCO,기획서 I09 프롬프트,2026-11-09,설정 종 줄
+I10,Sprite_I10_ElevatorPanel.png,VARCO,기획서 I10 프롬프트,2026-11-09,오프닝 엘리베이터 버튼판
+I11,Sprite_I11_ElevatorButton.png,VARCO,기획서 I11 프롬프트,2026-11-09,엘리베이터·숫자 버튼
+I12,Sprite_I12_Button.png,VARCO,기획서 I12 프롬프트,2026-11-09,UI 버튼
+I13,Sprite_I13_Panel.png,VARCO,기획서 I13 프롬프트,2026-11-09,HUD·설정 패널
+I14,Sprite_I14_IconResume.png,VARCO,기획서 I14 프롬프트,2026-11-09,설정 계속하기 아이콘
+I15,Sprite_I15_IconTitle.png,VARCO,기획서 I15 프롬프트,2026-11-09,설정 타이틀 아이콘
+I16,Sprite_I16_Banner.png,VARCO,기획서 I16 프롬프트,2026-11-09,첫 밤 안내 띠
+B01,AudioClip_B01_Day.mp3,VARCO Sound,기획서 B01 프롬프트,2026-11-09,낮 배경음
+B02,AudioClip_B02_Night.mp3,VARCO Sound,기획서 B02 프롬프트,2026-11-09,밤 배경음
+B03,AudioClip_B03_Ending.mp3,VARCO Sound,기획서 B03 프롬프트,2026-11-09,엔딩 배경음
+A01,AudioClip_A01_DayAmbience.wav,VARCO Sound,기획서 A01 프롬프트,2026-11-09,낮 환경음
+A02,AudioClip_A02_NightAmbience.wav,VARCO Sound,기획서 A02 프롬프트,2026-11-09,밤 환경음
+M42,Model_M42_Pillar.fbx,VARCO,기획서 M42 프롬프트,2026-11-09,호텔 양옆 기둥
+I20,Sprite_I20_Board.png,VARCO,기획서 I20 프롬프트,2026-11-09,숫자 고르기 판
+I17,Sprite_I17_SkipArrow.png,VARCO,기획서 I17 프롬프트,2026-11-09,오프닝 Skip 화살표
+I18,Sprite_I18_KeyTag.png,VARCO,기획서 I18 프롬프트,2026-11-09,타이틀 시작 버튼 열쇠패
+I19,Sprite_I19_DeskCounter.png,VARCO,기획서 I19 프롬프트,2026-11-09,프런트 데스크 접수대
+I21,Sprite_I21_DeskBell.png,VARCO,기획서 I21 프롬프트,2026-11-09,마감 데스크 벨
+S25,AudioClip_S25_PaperFlip.wav,VARCO Sound,기획서 S25 프롬프트,2026-11-09,편지 넘기기
+M43,Model_M43_CloverPot.fbx,VARCO,기획서 M43 프롬프트,2026-11-10,F층 협탁 클로버 화분
+M44,Model_M44_CloverSprout.fbx,VARCO,기획서 M44 프롬프트,2026-11-10,F층 클로버 1단계
+M45,Model_M45_CloverTwoLeaves.fbx,VARCO,기획서 M45 프롬프트,2026-11-10,F층 클로버 2단계
+M46,Model_M46_CloverThreeLeaves.fbx,VARCO,기획서 M46 프롬프트,2026-11-10,F층 클로버 3단계

@@ -1,0 +1,28 @@
+public enum ESound
+{
+    BellTone,
+    GuestPlace,
+    GuestPick,
+    Screw,
+    PlateFlip,
+    LuckyMatch,
+    FearMatch,
+    Suspicion,
+    Warning,
+    LightsOut,
+    Calm,
+    Lucky,
+    Jackpot,
+    Scared,
+    NightSuccess,
+    NightFail,
+    ElevatorDing,
+    PlateRemove,
+    UIClick,
+    Projector,
+    DoorRattle,
+    DoorCreak,
+    PhoneRing,
+    Stamp,
+    PaperFlip
+}

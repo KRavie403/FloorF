@@ -15,6 +15,7 @@ public static class GuestScorer
         switch (guest.GuestType)
         {
             case EGuestType.Believer:
+            case EGuestType.Sleeper:
                 return plate.CountDigit(guest.Lucky) * LUCKY_DIGIT_SCORE + plate.CountDigit(guest.Fear) * FEAR_DIGIT_SCORE;
             case EGuestType.Collector:
                 return ScoreRepeat(plate);
@@ -35,6 +36,7 @@ public static class GuestScorer
         switch (guest.GuestType)
         {
             case EGuestType.Believer:
+            case EGuestType.Sleeper:
                 if (digit == guest.Lucky)
                 {
                     return ECellMark.Lucky;

@@ -34,6 +34,7 @@ public class PlateCellView : MonoBehaviour, IPointerClickHandler
         _label = WorldFactory.CreateText(transform, "Digit", "0", 4f, new Vector3(0f, 0f, -0.02f), new Vector2(1f, 1f));
         _label.transform.localScale = new Vector3(1f / transform.localScale.x, 1f / transform.localScale.y, 1f);
         _label.fontStyle = FontStyles.Bold;
+        WorldFactory.SetDigitFont(_label);
     }
 
     public void Refresh(char value, ECellMark mark, bool isChanged, bool isLocked)

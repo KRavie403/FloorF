@@ -18,6 +18,7 @@ public class GuestPortraits
         switch (type)
         {
             case EGuestType.Believer:
+            case EGuestType.Sleeper:
                 return _believer;
             case EGuestType.Collector:
                 return _collector;

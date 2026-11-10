@@ -74,13 +74,23 @@ public class HotelState
         }
 
         Plate plate = room.CurrentPlate.WithChar(position, digit);
-        if (plate.Equals(room.CurrentPlate))
+        if (plate.Equals(room.CurrentPlate) || !IsInOrder(roomIndex, plate))
         {
             return false;
         }
 
         int nextUsed = ScrewsUsed - room.ChangeCount + plate.CountDifferences(room.InitialPlate);
         return nextUsed <= Night.Screws + JackpotCount;
+    }
+
+    public bool IsInOrder(int roomIndex, int position, char digit)
+    {
+        if (roomIndex < 0 || roomIndex >= _rooms.Count || position < 0 || position >= Plate.LENGTH)
+        {
+            return false;
+        }
+
+        return IsInOrder(roomIndex, _rooms[roomIndex].CurrentPlate.WithChar(position, digit));
     }
 
     public bool TrySetDigit(int roomIndex, int position, char digit)
@@ -110,6 +120,33 @@ public class HotelState
         if (GuestScorer.GetResult(score) == EStayResult.Jackpot)
         {
             JackpotCount++;
+        }
+
+        return true;
+    }
+
+    // Door numbers on one floor must rise from left to right.
+    private bool IsInOrder(int roomIndex, Plate plate)
+    {
+        Room room = _rooms[roomIndex];
+        for (int i = 0; i < _rooms.Count; i++)
+        {
+            Room other = _rooms[i];
+            if (i == roomIndex || other.Floor != room.Floor)
+            {
+                continue;
+            }
+
+            int otherDoor = other.CurrentPlate.DoorNumber;
+            if (other.Door < room.Door && otherDoor >= plate.DoorNumber)
+            {
+                return false;
+            }
+
+            if (other.Door > room.Door && otherDoor <= plate.DoorNumber)
+            {
+                return false;
+            }
         }
 
         return true;

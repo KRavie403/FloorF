@@ -1,0 +1,352 @@
+{
+  "Entries": [
+    {
+      "Key": "title.subtitle",
+      "Text": "A grand hotel with no fourth floor."
+    },
+    {
+      "Key": "title.prompt",
+      "Text": "—   Click the hotel to open   —"
+    },
+    {
+      "Key": "opening.skip",
+      "Text": "Skip"
+    },
+    {
+      "Key": "opening.skip_arrow",
+      "Text": "Skip >"
+    },
+    {
+      "Key": "opening.which_floor",
+      "Text": "Which floor?"
+    },
+    {
+      "Key": "opening.prompt_note",
+      "Text": "Click the note to open the hotel"
+    },
+    {
+      "Key": "opening.prompt_letter",
+      "Text": "Click the letter to read on"
+    },
+    {
+      "Key": "opening.prompt_guide",
+      "Text": "Click the guide to open the hotel"
+    },
+    {
+      "Key": "opening.caption_floor",
+      "Text": "Ding. Floor {0}. Rooms {0}01 to {0}04. All quiet."
+    },
+    {
+      "Key": "opening.caption_f",
+      "Text": "The lights flicker. The F door won't open."
+    },
+    {
+      "Key": "story.note",
+      "Text": "<indent=88>Please mind my hotel</indent>\nfor seven nights. Here, 4 sounds\nlike death, so we call that floor F.\nYet my clover has four leaves.\nF isn't cursed. Just lonely.\n<indent=250>With love, Nana</indent>"
+    },
+    {
+      "Key": "story.ending_note",
+      "Text": "<indent=88>I hid that floor</indent>\nfor forty years, afraid\nof a single number.\nYou just loved it.\nThank you.\n<indent=250>With love, Nana</indent>"
+    },
+    {
+      "Key": "story.guide_title",
+      "Text": "A few hotel secrets"
+    },
+    {
+      "Key": "story.guide_body",
+      "Text": "Love and fear live in numbers.\nA plate is only a plate.\nNumbers climb the hall.\nMind the lit rooms.\nBe kind to F."
+    },
+    {
+      "Key": "hint.drag",
+      "Text": "Guests don't read rooms. They read numbers."
+    },
+    {
+      "Key": "hint.drag_detail",
+      "Text": "Drag the guest card onto a room."
+    },
+    {
+      "Key": "hint.dark",
+      "Text": "Guests sleep with one eye open. Work in the dark."
+    },
+    {
+      "Key": "hint.dark_detail",
+      "Text": "Lit rooms are awake. Change plates only when the light is out."
+    },
+    {
+      "Key": "hint.plate",
+      "Text": "Same room. New number."
+    },
+    {
+      "Key": "hint.plate_detail",
+      "Text": "Click a digit on an empty room's plate to change it."
+    },
+    {
+      "Key": "hint.close",
+      "Text": "Everyone is in. Close for the night when the stars look right."
+    },
+    {
+      "Key": "night.start.2",
+      "Text": "Nana's clover keeps watch from the desk. Four leaves, still green."
+    },
+    {
+      "Key": "night.start.3",
+      "Text": "F is still boarded up. Nobody has slept there in forty years."
+    },
+    {
+      "Key": "night.start.4",
+      "Text": "We are out of rooms. Nana's key opens F. If one guest sleeps well up there, people will start talking."
+    },
+    {
+      "Key": "night.start.5",
+      "Text": "Word got around. Tonight they peek more often."
+    },
+    {
+      "Key": "night.start.6",
+      "Text": "Someone asked for F. By name."
+    },
+    {
+      "Key": "night.start.7",
+      "Text": "Tonight we take the F down."
+    },
+    {
+      "Key": "headline.nobody",
+      "Text": "Nobody sleeps on F."
+    },
+    {
+      "Key": "headline.rumor",
+      "Text": "Guest sleeps well on F. Coincidence?"
+    },
+    {
+      "Key": "headline.spread",
+      "Text": "Lucky F? Rumors spread."
+    },
+    {
+      "Key": "headline.new_lucky",
+      "Text": "Four. The new lucky number?"
+    },
+    {
+      "Key": "headline.reopen",
+      "Text": "Hotel closed after complaints. Reopens tonight."
+    },
+    {
+      "Key": "headline.ending",
+      "Text": "Floor 4 opens at last\n<size=32%><voffset=-0.8em>The hotel that hid a number now has a fourth floor.</voffset></size>"
+    },
+    {
+      "Key": "ending.line",
+      "Text": "No number is unlucky. Only unloved."
+    },
+    {
+      "Key": "ending.stats",
+      "Text": "Good nights on F: {0}\nTimes closed by complaints: {1}"
+    },
+    {
+      "Key": "ending.play_again",
+      "Text": "Play again"
+    },
+    {
+      "Key": "credits.made_by",
+      "Text": "Made by RimCore"
+    },
+    {
+      "Key": "credits.thanks",
+      "Text": "Thank you for playing."
+    },
+    {
+      "Key": "hud.night",
+      "Text": "Night {0}"
+    },
+    {
+      "Key": "hud.stars",
+      "Text": "Stars"
+    },
+    {
+      "Key": "hud.floor_goal",
+      "Text": "Good nights on F"
+    },
+    {
+      "Key": "hud.complaints",
+      "Text": "Complaints"
+    },
+    {
+      "Key": "hud.bonus",
+      "Text": "+{0} floor"
+    },
+    {
+      "Key": "hud.screwdrivers",
+      "Text": "Screwdrivers"
+    },
+    {
+      "Key": "hud.gift",
+      "Text": "+{0} gift"
+    },
+    {
+      "Key": "hud.restart",
+      "Text": "Restart night"
+    },
+    {
+      "Key": "hud.close",
+      "Text": "Close for the night"
+    },
+    {
+      "Key": "result.stars",
+      "Text": "Stars {0} / {1}"
+    },
+    {
+      "Key": "result.bonus",
+      "Text": "(+{0} full floor)"
+    },
+    {
+      "Key": "result.floor",
+      "Text": "Good nights on F {0} / {1}"
+    },
+    {
+      "Key": "result.complaints",
+      "Text": "Complaints {0} / {1}"
+    },
+    {
+      "Key": "result.lucky_title",
+      "Text": "Night {0} - Lucky night!"
+    },
+    {
+      "Key": "result.bad_title",
+      "Text": "Night {0} - Bad night"
+    },
+    {
+      "Key": "result.not_enough_stars",
+      "Text": "Not enough stars."
+    },
+    {
+      "Key": "result.floor_needs",
+      "Text": "Floor F needs more good nights."
+    },
+    {
+      "Key": "result.fail_line",
+      "Text": "Bad night. The numbers go back at dawn. Try again."
+    },
+    {
+      "Key": "result.next",
+      "Text": "Next night"
+    },
+    {
+      "Key": "result.retry",
+      "Text": "Try again"
+    },
+    {
+      "Key": "result.play_again",
+      "Text": "Play again"
+    },
+    {
+      "Key": "guest.believer",
+      "Text": "<b>Loves {0}</b>\n<b>Fears {1}</b>"
+    },
+    {
+      "Key": "guest.sleeper",
+      "Text": "<b>Loves {0}  Fears {1}</b>\n<size=75%>Light sleeper\nno scared neighbors</size>"
+    },
+    {
+      "Key": "guest.collector",
+      "Text": "<b>Collector</b>\n<size=75%>Likes repeated\ndigits</size>"
+    },
+    {
+      "Key": "guest.skeptic",
+      "Text": "<b>Skeptic</b>\n<size=75%>Extra star if\nthe plate has a 4</size>"
+    },
+    {
+      "Key": "desk.now",
+      "Text": "Now"
+    },
+    {
+      "Key": "desk.next",
+      "Text": "Next"
+    },
+    {
+      "Key": "desk.waiting",
+      "Text": "Guests\nwaiting"
+    },
+    {
+      "Key": "picker.hint",
+      "Text": "Pick a new digit"
+    },
+    {
+      "Key": "message.jackpot",
+      "Text": "Jackpot! The guest gave you a lucky screwdriver."
+    },
+    {
+      "Key": "message.four_stays",
+      "Text": "The 4 stays tonight."
+    },
+    {
+      "Key": "message.one_plate",
+      "Text": "One plate at a time."
+    },
+    {
+      "Key": "message.awake",
+      "Text": "The guest is awake. Wait until the light goes out."
+    },
+    {
+      "Key": "message.ascending",
+      "Text": "Room numbers must go up from left to right."
+    },
+    {
+      "Key": "message.no_screws",
+      "Text": "No screwdrivers left. Put a digit back to get one."
+    },
+    {
+      "Key": "message.caught",
+      "Text": "A guest saw you! Complaint {0}/{1}"
+    },
+    {
+      "Key": "suspension.phone",
+      "Text": "RING RING!"
+    },
+    {
+      "Key": "suspension.notes",
+      "Text": "Complaint!   Complaint!   Complaint!"
+    },
+    {
+      "Key": "suspension.closed",
+      "Text": "CLOSED"
+    },
+    {
+      "Key": "suspension.caption",
+      "Text": "Too many complaints. The hotel is closed for a day."
+    },
+    {
+      "Key": "suspension.reopen",
+      "Text": "Reopen tonight"
+    },
+    {
+      "Key": "settings.title",
+      "Text": "Settings"
+    },
+    {
+      "Key": "settings.volume",
+      "Text": "Volume"
+    },
+    {
+      "Key": "settings.music",
+      "Text": "Music"
+    },
+    {
+      "Key": "settings.effects",
+      "Text": "Effects"
+    },
+    {
+      "Key": "settings.resume",
+      "Text": "Resume"
+    },
+    {
+      "Key": "settings.title_button",
+      "Text": "Title"
+    },
+    {
+      "Key": "settings.language",
+      "Text": "Language"
+    },
+    {
+      "Key": "settings.language_name",
+      "Text": "English"
+    }
+  ]
+}

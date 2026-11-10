@@ -39,7 +39,7 @@ public static class TempStarSprite
                     }
                 }
 
-                texture.SetPixel(x, y, new Color(1f, 1f, 1f, inside / (float)(SAMPLES * SAMPLES)));
+                texture.SetPixel(x, y, new Color(1f, 0.82f, 0.2f, inside / (float)(SAMPLES * SAMPLES)));
             }
         }
 

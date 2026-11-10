@@ -7,6 +7,7 @@ public class NightSolver
     private const double START_TEMPERATURE = 2.0;
     private const double MIN_TEMPERATURE = 0.01;
     private const int NONE = -1;
+    private const int ORDER_PENALTY = -100;
 
     private readonly Random _random;
     private NightDef _night;
@@ -228,19 +229,99 @@ public class NightSolver
             floorLeft = packed % 100;
         }
 
+        total -= GetSleeperLoss(assignment, changes, out bool isFloorGoalLost);
+        if (isFloorGoalLost)
+        {
+            return ORDER_PENALTY + total - _night.StarGoal;
+        }
+
+        if (!IsOrdered(assignment, changes))
+        {
+            return ORDER_PENALTY + total - _night.StarGoal;
+        }
+
         return total - _night.StarGoal;
+    }
+
+    private int GetSleeperLoss(List<int> assignment, List<int> changes, out bool isFloorGoalLost)
+    {
+        isFloorGoalLost = false;
+        int loss = 0;
+        for (int g = 0; g < _night.Guests.Count; g++)
+        {
+            if (_night.Guests[g].GuestType != EGuestType.Sleeper)
+            {
+                continue;
+            }
+
+            Room room = _rooms[assignment[g]];
+            int stars = _bestStars[g][assignment[g]][changes[g]];
+            int scaredNeighbors = 0;
+            for (int other = 0; other < _night.Guests.Count; other++)
+            {
+                Room otherRoom = _rooms[assignment[other]];
+                bool isNeighbor = otherRoom.Floor == room.Floor && Math.Abs(otherRoom.Door - room.Door) == 1;
+                if (isNeighbor && _bestStars[other][assignment[other]][changes[other]] == 0)
+                {
+                    scaredNeighbors++;
+                }
+            }
+
+            int downgraded = Math.Max(0, stars - scaredNeighbors);
+            loss += stars - downgraded;
+            if (room.IsFourthFloor && stars >= 2 && downgraded < 2)
+            {
+                isFloorGoalLost = true;
+            }
+        }
+
+        return loss;
+    }
+
+    private bool IsOrdered(List<int> assignment, List<int> changes)
+    {
+        List<int> doors = new List<int>();
+        foreach (Room room in _rooms)
+        {
+            doors.Add(room.InitialPlate.DoorNumber);
+        }
+
+        for (int g = 0; g < assignment.Count && g < changes.Count; g++)
+        {
+            doors[assignment[g]] = _bestPlates[g][assignment[g]][changes[g]].DoorNumber;
+        }
+
+        for (int i = 0; i + 1 < _rooms.Count; i++)
+        {
+            if (_rooms[i].Floor == _rooms[i + 1].Floor && doors[i] >= doors[i + 1])
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     private HotelState Build(List<int> assignment, List<int> changes)
     {
         HotelState state = new HotelState(_night);
-        for (int g = 0; g < _night.Guests.Count; g++)
+        // Door numbers must stay in order, so keep applying digits until nothing else can change.
+        bool isChanged = true;
+        while (isChanged)
         {
-            int room = assignment[g];
-            Plate target = _bestPlates[g][room][changes[g]];
-            for (int position = 0; position < Plate.LENGTH; position++)
+            isChanged = false;
+            for (int g = 0; g < _night.Guests.Count; g++)
             {
-                state.TrySetDigit(room, position, target.GetChar(position));
+                int room = assignment[g];
+                Plate target = _bestPlates[g][room][changes[g]];
+                for (int position = 0; position < Plate.LENGTH; position++)
+                {
+                    char digit = target.GetChar(position);
+                    if (state.Rooms[room].CurrentPlate.GetChar(position) != digit && state.TrySetDigit(room, position, digit))
+                    {
+                        isChanged = true;
+                    }
+                }
             }
         }
 
