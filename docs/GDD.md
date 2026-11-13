@@ -360,7 +360,7 @@ Jackpot을 받은 손님은 감사의 뜻으로 행운의 드라이버를 하나
 | 밤 | 깊은 남색 | #1E2A4A |
 | F층 | 차가운 회청 | #5D6B7A |
 
-낮에는 따뜻한 방향광 하나, 밤에는 남색 환경광과 방별 포인트 조명 대신 발광 재질을 씁니다. 방의 뒷벽과 옆벽은 배정 중에 은은하게 발광해 밤에도 호텔 안이 어둡지 않게 보이고, 밤 공개 때만 어두워집니다. 실시간 조명은 세 개만 더합니다. 호텔 정면 위에서 건물 전체를 비추는 스포트라이트 하나(밤 공개 때 35%로 약해짐)와 가로등 두 개의 점광원이며, 모두 그림자를 끕니다. 손님이 체크인해 엘리베이터에서 내릴 때는 그 층 엘리베이터 위에서 스포트라이트가 1초쯤 켜졌다 꺼집니다(평소에는 꺼져 있음). 화면 가장자리는 비네트로 어둡게 해 호텔에 시선을 모읍니다.
+낮에는 따뜻한 방향광 하나, 밤에는 남색 환경광과 방별 포인트 조명 대신 발광 재질을 씁니다. 방의 뒷벽과 옆벽은 배정 중에 은은하게 발광해 밤에도 호텔 안이 어둡지 않게 보이고, 밤 공개 때만 어두워집니다. 실시간 조명은 세 개만 더합니다. 호텔 정면 위에서 건물 전체를 비추는 스포트라이트 하나(밤 공개 때 35%로 약해짐)와 가로등 두 개의 점광원이며, 모두 그림자를 끕니다. 손님이 체크인해 엘리베이터에서 내릴 때는 그 층 엘리베이터 위에서 스포트라이트가 1초쯤 켜졌다 꺼집니다(평소에는 꺼져 있음). 이 스포트라이트는 엔딩에서 F판이 떨어지는 순간 F층 천장 조명으로 다시 쓰고, 엔딩 신문 컷신의 책상 스포트라이트 하나는 컷신 동안에만 켭니다. 화면 가장자리는 비네트로 어둡게 해 호텔에 시선을 모읍니다.
 
 ### 스타일 문구
 
@@ -619,7 +619,7 @@ B03은 B01과 같은 선율로 들려야 엔딩이 살아납니다. 생성 시 B
 | 저장 형식 | 원본은 WAV, 파일명은 AudioClip\_S01\_BellTone.wav 형식 |
 | 효과음 임포트 | 모노, Decompress On Load |
 | 음악 임포트 | Vorbis, 품질 60\~70%, Compressed In Memory |
-| 믹서 그룹 | Master, Music, SFX, Ambience |
+| 음량 구분 | AudioMixer 없이 전체(AudioListener), 음악(BGM과 환경음), 효과음 세 가지로 조절 |
 | 음성 | 대사는 녹음하지 않고 텍스트만 사용 |
 
 ### VARCO Sound 이용 노트
@@ -657,8 +657,8 @@ Assets/
   02. Scripts/
     02-01. Common/        Singleton/
     02-02. Core/          FloorF.Core.asmdef (엔진 참조 없음), Guest/ Hotel/ Night/
-    02-03. View/          FloorF.View.asmdef, Guest/ Hotel/ Night/ Audio/
-  03. Data/               nights.json, strings.json
+    02-03. View/          FloorF.View.asmdef, Guest/ Hotel/ Night/ Audio/ Localization/ Shared/
+  03. Data/               nights.json, strings_en.json, strings_ko.json
   04. Art/
     04-01. Models/        Model_M01_Guest.fbx ...
     04-02. Images/        Sprite_I01_Cover.png ...
@@ -726,7 +726,7 @@ JSON 키는 Convention의 public 필드 규칙에 맞춰 PascalCase로 씁니다
 | UI\_GuestCard, DragController | View | 드래그와 미리보기 |
 | UI\_Hud, UI\_DigitPicker | View | 목표, 드라이버, 숫자 선택 |
 | NightSequence | View | 밤 결과 연출 |
-| AudioDirector | View | 믿음에 따른 음정과 믹서 제어 |
+| AudioDirector | View | 믿음에 따른 음정, 음악과 효과음 음량 제어 |
 
 ```csharp
 public int GuestScorer.Score(GuestDef guest, Plate plate);
@@ -742,7 +742,7 @@ public NightResult NightResolver.Evaluate(HotelState state);
 
 ### 화면 상태
 
-Title, Opening, Planning, NightReveal, NightResult, Ending, Credits의 7개 상태입니다. NightResult가 실패면 Planning으로, 성공이면 다음 밤의 Planning으로 돌아갑니다. 7일차 성공 뒤에는 Ending으로 넘어갑니다. 테스트용으로 Unity 에디터 플레이 중에만 상단 메뉴 FloorF > Debug에서 원하는 밤(1, 4, 5, 6, 7일차)이나 엔딩으로 바로 갈 수 있습니다. 이 코드는 빌드에 들어가지 않습니다.
+Title, Opening, Planning, NightReveal, NightResult, Ending의 6개 상태입니다. 크레딧은 별도 상태가 아니라 Ending 상태 안에서 엔딩 연출 끝에 나옵니다. NightResult가 실패면 Planning으로, 성공이면 다음 밤의 Planning으로 돌아갑니다. 7일차 성공 뒤에는 Ending으로 넘어갑니다. 테스트용으로 Unity 에디터 플레이 중에만 상단 메뉴 FloorF > Debug에서 원하는 밤(1, 4, 5, 6, 7일차)이나 엔딩으로 바로 갈 수 있습니다. 이 코드는 빌드에 들어가지 않습니다.
 
 ### Web 빌드 설정
 
@@ -754,7 +754,7 @@ Title, Opening, Planning, NightReveal, NightResult, Ending, Credits의 7개 상�
 | 코드 제거 | Managed Stripping Level Medium |
 | 품질 | 그림자 1단계 또는 끔, MSAA 2x, 후처리 최소 |
 | 외부 통신 | 없음. 원격 데이터는 규정 위반 위험이 있어 사용 금지 |
-| 저장 | 진행 중인 밤만 PlayerPrefs에 저장 |
+| 저장 | 언어와 음량 설정만 PlayerPrefs에 저장. 진행 상황은 저장하지 않음 |
 | 성능 목표 | 내장 그래픽 노트북 60fps, 압축 빌드 50MB 이하 |
 | 확인 브라우저 | Chrome, Edge, Firefox |
 
@@ -775,14 +775,14 @@ Title, Opening, Planning, NightReveal, NightResult, Ending, Credits의 7개 상�
 | T03 | GuestScorer, 등급 판정 | 3장의 점수 표와 407/F07 예시가 테스트 통과 |
 | T04 | GuestWatch | 불빛과 층별 내다보기 규칙이 테스트 통과 |
 | T05 | HotelState, 드라이버 환급, 체크인, Jackpot 선물 | 번호판 교체 규칙이 테스트 통과 |
-| T06 | NightResolver, NightSolver | 7개 밤이 후보 숫자 전체에서 풀림 |
+| T06 | NightResolver, NightSolver | 7개 밤이 드라이버 개수 안에서 풀리고, 번호판을 고치지 않으면 풀리지 않음 |
 | T07 | 회색 상자 호텔, 번호판 표시 | 16개 방과 번호판이 720p에서 읽힘 |
 | T08 | 프런트 손님 도착, 드래그 체크인, 별 미리보기 | 마우스로 1일차를 끝낼 수 있음 |
 | T09 | 숫자 선택판, 나사 풀기, 불빛과 내다보기 | 불 꺼진 방의 번호판을 바꾸고, 그 방 손님이 내다보면 들킴 |
 | T10 | 마감, 결과, 재도전, 다음 밤 | 1일차부터 7일차까지 이어서 플레이 가능 |
 | T11 | 오프닝 카운트다운, 엘리베이터 버튼, 대사, 신문, 튜토리얼 강조 | 처음 보는 사람이 안내 없이 1일차 통과 |
 | T12 | VARCO 모델과 이미지 교체, 손님 리깅과 동작 (툰 셰이딩은 텍스처 음영으로 대체) | P0 에셋이 들어가고 60fps 유지 |
-| T13 | AudioDirector, 숫자 음계, 믹서 | 믿음에 따라 4의 음정이 바뀜 |
+| T13 | AudioDirector, 숫자 음계, 음량 조절 | 믿음에 따라 4의 음정이 바뀜 |
 | T14 | 엔딩 카운트다운, F 버튼 변경, 크레딧, 상표 고지, 음량 설정 | 끝까지 플레이 후 크레딧 도달 |
 | T15 | Web 최적화, 브라우저 3종 점검 | 8장의 성능 목표 달성 |
 
