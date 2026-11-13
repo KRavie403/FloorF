@@ -166,7 +166,7 @@ Unity Game Jam 2026 출품작이다. Unity 6 (6000.3.6f1, URP), Web 빌드, 1인
 - 코드 변경 후 컴파일 에러를 확인한다. 실행 중인 에디터 로그: `%LOCALAPPDATA%\Unity\Editor\Editor.log` (`error CS` 검색).
 - 게임 규칙은 **EditMode** 테스트(NUnit)로 검증한다. 실행: `unity test --mode EditMode [--filter <FixtureName>]`.
 - 에디터가 열려 있으면 `unity test`가 거부된다. 이때는 `unity command test run --mode EditMode`로 실행한다.
-- 밤 데이터를 바꾸면 `NightSolver` 테스트로 모든 오늘의 숫자 후보에서 해답이 있는지 다시 확인한다.
+- 밤 데이터를 바꾸면 `NightSolverTests`로 모든 밤이 드라이버 개수 안에서 풀리고, 번호판을 고치지 않으면 풀리지 않는지 다시 확인한다.
 - 화면과 입력이 바뀌면 Web 빌드를 itch.io 비공개 페이지에서 확인한다.
 - 테스트를 실행하지 못했다면 실행한 것처럼 보고하지 않는다. 실제로 확인한 항목과 확인하지 못한 항목을 구분해서 보고한다.
 
