@@ -102,10 +102,11 @@ This game used generative AI tools.
 - VARCO 3D: 3D models (furniture, props, guests, hotel exterior, clover) and 2D images (UI frames, icons, newspaper, letter, title art).
 - VARCO Sound: sound effects, background music and ambience.
 - Claude (Anthropic): game design support, C# code, documentation, story text drafts and the Korean translation draft.
+- ChatGPT (OpenAI): the itch.io page banner image. It is not used in the game.
 All generated assets were selected, edited and integrated by the developer. Gameplay rules, story direction and final text were decided by the developer.
 ```
 
-생성 에셋 수는 `docs/asset-log.csv` 기준 VARCO 34건, VARCO Sound 30건이다(2026-11-10). 게시 전에 다시 센다.
+생성 에셋 수는 `docs/asset-log.csv` 기준 VARCO 34건, VARCO Sound 30건, ChatGPT 1건(itch.io 배너)이다(2026-11-11). 게시 전에 다시 센다.
 
 ## 상표 고지 (Trademark notice)
 

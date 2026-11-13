@@ -870,6 +870,7 @@ This game used generative AI tools.
 - VARCO 3D: 3D props, 2D textures and images.
 - VARCO Sound: sound effects, music and ambience.
 - Claude (Anthropic): game design support, C# code and documentation.
+- ChatGPT (OpenAI): the itch.io page banner image. It is not used in the game.
 All generated work was selected, edited and integrated by the team.
 ```
 
