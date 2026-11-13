@@ -58,3 +58,4 @@
 | 2026-11-11 | Claude | 제출 페이지 초안(docs/submission.md), 선물 메시지 Jackpot을 Lucky gift로 변경, 크레딧 목록 영어로 정리 | 문구 초안 작성 |
 | 2026-11-11 | Claude | itch.io 배너(ChatGPT 생성)를 AI 공개문, 에셋 기록, 기획서 공개문 초안에 추가 | 배너는 사용자가 ChatGPT로 생성 |
 | 2026-11-14 | Claude | 문서와 코드 불일치 정리: 기획서 화면 상태(Credits는 Ending 안), 저장 범위, 믹서 대신 음량 세 가지, NightSolver 완료 기준, strings 파일과 View 폴더, 엔딩 조명 재사용 반영. CLAUDE.md NightSolver 확인 문구 수정 | 코드 기준으로 문서를 맞추기로 사용자가 결정 |
+| 2026-11-14 | Claude | CLAUDE.md와 기획서 9장에서 11월 13일 이후 새 기능 금지 규칙 삭제, 커서 이미지 프롬프트와 파일명(I22~I25) 제안 | 규칙 삭제는 사용자가 결정 |
