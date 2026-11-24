@@ -29,12 +29,12 @@ Guests don't read rooms. They read numbers. Each guest loves one number and fear
 Fill Floor F with good nights, watch the rumors spread, and see what happens to the number everyone was afraid of.
 
 HOW TO PLAY
-- Drag the guest card onto a room.
-- Click a digit on an empty room's plate to change it. Each change costs a screwdriver.
-- Change plates only when the room's light is out. Guests peek at their door.
-- Room numbers must go up from left to right.
-- Ring the desk bell to close for the night when the stars look right.
-- Pull the bell rope in the top right for settings and language.
+1. Drag the guest card onto a room.
+2. Click a digit on a plate, then hold the plate to unscrew it. Each change costs a screwdriver.
+3. Change plates only when the room's light is out. Guests peek at their door.
+4. No two rooms can share the same number.
+5. Ring the desk bell to close for the night when the stars look right.
+6. Pull the bell rope in the top right for settings and language.
 
 FEATURES
 - 7 nights, about 10–15 minutes
@@ -60,7 +60,7 @@ F층을 좋은 밤으로 채우고, 소문이 퍼지는 것을 지켜보세요. 
 - 손님 카드를 방으로 끌어다 놓으세요.
 - 빈 방 번호판의 숫자를 클릭해 바꾸세요. 바꿀 때마다 드라이버를 하나 씁니다.
 - 불이 꺼진 방에서만 번호판을 바꾸세요. 손님이 문을 열고 내다봅니다.
-- 방 번호는 왼쪽에서 오른쪽으로 커져야 합니다.
+- 호텔 안에 같은 방 번호가 두 개 있을 수 없습니다.
 - 별이 괜찮아 보이면 데스크 벨을 눌러 오늘 밤 문을 닫으세요.
 - 오른쪽 위 종 줄을 당기면 설정과 언어 선택이 열립니다.
 
@@ -102,11 +102,11 @@ This game used generative AI tools.
 - VARCO 3D: 3D models (furniture, props, guests, hotel exterior, clover) and 2D images (UI frames, icons, newspaper, letter, title art).
 - VARCO Sound: sound effects, background music and ambience.
 - Claude (Anthropic): game design support, C# code, documentation, story text drafts and the Korean translation draft.
-- ChatGPT (OpenAI): the itch.io page banner image. It is not used in the game.
+- ChatGPT (OpenAI): in-game mouse cursors and some guest portraits, and the itch.io page art (banner, embed background and page background).
 All generated assets were selected, edited and integrated by the developer. Gameplay rules, story direction and final text were decided by the developer.
 ```
 
-생성 에셋 수는 `docs/asset-log.csv` 기준 VARCO 34건, VARCO Sound 30건, ChatGPT 1건(itch.io 배너)이다(2026-11-11). 게시 전에 다시 센다.
+생성 에셋 수는 `docs/asset-log.csv` 기준 VARCO 37건, VARCO Sound 30건, ChatGPT 11건(커서 3종, 손님 초상 5종, itch.io 페이지 그림 3종)이다(2026-11-14). 게시 전에 다시 센다.
 
 ## 상표 고지 (Trademark notice)
 
