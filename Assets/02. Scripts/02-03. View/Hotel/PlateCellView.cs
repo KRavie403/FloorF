@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class PlateCellView : MonoBehaviour, IPointerClickHandler
+public class PlateCellView : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, IPointerExitHandler, IPointerDownHandler, IPointerUpHandler
 {
     private static readonly Color PLAIN_COLOR = new Color(0.96f, 0.93f, 0.84f);
     private static readonly Color LUCKY_COLOR = new Color(1f, 0.78f, 0.2f);
@@ -15,15 +15,53 @@ public class PlateCellView : MonoBehaviour, IPointerClickHandler
     private int _position;
     private Renderer _background;
     private TextMeshPro _label;
+    private bool _isHoldPress;
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        if (!_room.IsOpen)
+        // A click that began as a hold on the plate being unscrewed is not a new pick.
+        if (_isHoldPress)
+        {
+            _isHoldPress = false;
+            return;
+        }
+
+        if (!_room.IsOpen || _room.RoomIndex == GameFlow.Instance.UnscrewRoom)
         {
             return;
         }
 
         GameFlow.Instance.RequestDigitPick(_room.RoomIndex, _position, eventData.position);
+    }
+
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        if (_room.IsOpen)
+        {
+            CursorController.Instance.SetHover(ECursor.Screwdriver);
+        }
+    }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        CursorController.Instance.ClearHover(ECursor.Screwdriver);
+    }
+
+    public void OnPointerDown(PointerEventData eventData)
+    {
+        _isHoldPress = _room.IsOpen && _room.RoomIndex == GameFlow.Instance.UnscrewRoom;
+        if (_isHoldPress)
+        {
+            GameFlow.Instance.SetUnscrewHeld(_room.RoomIndex, true);
+        }
+    }
+
+    public void OnPointerUp(PointerEventData eventData)
+    {
+        if (_room.IsOpen)
+        {
+            GameFlow.Instance.SetUnscrewHeld(_room.RoomIndex, false);
+        }
     }
 
     public void Init(RoomView room, int position)

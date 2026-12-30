@@ -44,34 +44,37 @@ public class HotelStateTests
         Assert.IsFalse(state.TrySetDigit(2, 2, '9'));
     }
 
-    [TestCase(1, 2, '0')]
-    [TestCase(1, 2, '1')]
-    [TestCase(0, 2, '5')]
-    [TestCase(0, 1, '9')]
-    public void SetDigit_RejectsDoorNumbersOutOfOrder(int roomIndex, int position, char digit)
-    {
-        HotelState state = CreateState(3);
-        Assert.IsFalse(state.IsInOrder(roomIndex, position, digit));
-        Assert.IsFalse(state.CanSetDigit(roomIndex, position, digit));
-        Assert.IsFalse(state.TrySetDigit(roomIndex, position, digit));
-    }
-
     [Test]
-    public void SetDigit_AllowsDoorNumberBetweenNeighbors()
+    public void SetDigit_RejectsANumberAnotherRoomHas()
     {
         HotelState state = CreateState(2);
-        Assert.IsTrue(state.IsInOrder(3, 2, '9'));
-        Assert.IsTrue(state.TrySetDigit(3, 2, '9'));
-        Assert.IsTrue(state.TrySetDigit(2, 2, '7'));
-        Assert.AreEqual("107", state.Rooms[2].CurrentPlate.Text);
+        Assert.IsTrue(state.IsTaken(0, 2, '2'));
+        Assert.IsFalse(state.TrySetDigit(0, 2, '2'));
+        Assert.AreEqual("101", state.Rooms[0].CurrentPlate.Text);
     }
 
     [Test]
-    public void SetDigit_FloorDigitDoesNotAffectOrder()
+    public void SetDigit_IgnoresRoomOrder()
     {
-        HotelState state = CreateState(1);
+        HotelState state = CreateState(2);
         Assert.IsTrue(state.TrySetDigit(0, 0, '9'));
+        Assert.IsTrue(state.TrySetDigit(1, 2, '0'));
         Assert.AreEqual("901", state.Rooms[0].CurrentPlate.Text);
+        Assert.AreEqual("100", state.Rooms[1].CurrentPlate.Text);
+    }
+
+    [Test]
+    public void StartingComplaints_CountTowardTheLimitAndSurviveReset()
+    {
+        NightDef night = TestNights.Night(new List<int> { 1 }, 1, TestNights.Believer(7, 4));
+        night.StrikeLimit = 3;
+        HotelState state = new HotelState(night, 2);
+        Assert.AreEqual(2, state.Strikes);
+        Assert.IsFalse(state.IsCaught);
+        state.AddStrike();
+        Assert.IsTrue(state.IsCaught);
+        state.ResetNight();
+        Assert.AreEqual(2, state.Strikes);
     }
 
     [Test]
@@ -79,8 +82,8 @@ public class HotelStateTests
     {
         HotelState state = CreateState(2);
         Assert.IsFalse(state.TrySetDigit(0, 0, 'F'));
-        Assert.IsTrue(state.TrySetDigit(4, 0, '9'));
-        Assert.IsTrue(state.TrySetDigit(4, 0, 'F'));
+        Assert.IsTrue(state.TrySetDigit(7, 0, '9'));
+        Assert.IsTrue(state.TrySetDigit(7, 0, 'F'));
         Assert.AreEqual(0, state.ScrewsUsed);
     }
 

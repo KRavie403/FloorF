@@ -10,6 +10,7 @@ public class DragController : MonoBehaviourSingleton<DragController>
     private HotelView _hotelView;
     private RectTransform _ghost;
     private TextMeshProUGUI _ghostLabel;
+    private float _ghostFontMax;
     private Image _ghostPortrait;
     private GuestPortraits _portraits;
     private int _guestIndex = -1;
@@ -21,6 +22,7 @@ public class DragController : MonoBehaviourSingleton<DragController>
         _hotelView = hotelView;
         _ghost = ghost;
         _ghostLabel = ghost.GetComponentInChildren<TextMeshProUGUI>();
+        _ghostFontMax = _ghostLabel.fontSizeMax;
         _ghostPortrait = ghostPortrait;
         _portraits = portraits;
         _ghost.gameObject.SetActive(false);
@@ -37,8 +39,10 @@ public class DragController : MonoBehaviourSingleton<DragController>
         _guestIndex = guestIndex;
         AudioDirector.Instance.Play(ESound.GuestPick, 1f, PICK_VOLUME);
         GuestDef guest = flow.Night.Guests[guestIndex];
+        bool isKorean = Localization.Instance.Language == ELanguage.Korean;
+        _ghostLabel.fontSizeMax = isKorean ? _ghostFontMax * UI_GuestCard.KOREAN_FONT_SCALE : _ghostFontMax;
         _ghostLabel.text = GuestLabels.GetCardText(guest);
-        _ghostPortrait.sprite = _portraits.Get(guest.GuestType);
+        _ghostPortrait.sprite = _portraits.Get(guest, guestIndex);
         _ghost.gameObject.SetActive(true);
         Drag(screenPosition);
     }

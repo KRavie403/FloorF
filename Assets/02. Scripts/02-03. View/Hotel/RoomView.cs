@@ -91,7 +91,8 @@ public class RoomView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     private bool _isLoved;
     private bool _isAbandoned;
     private RuntimeAnimatorController _guestController;
-    private TextMeshPro _guestBadge;
+    private RoomGuestTag _guestTag;
+    private bool _hasGuest;
     private TextMeshPro _statusLabel;
     private TextMeshPro _reactionLabel;
     private Sequence _reactionTween;
@@ -188,7 +189,7 @@ public class RoomView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         SetFacadeColor(FACADE_COLOR);
     }
 
-    public void SetOccupant(int guestIndex, string badge, GameObject model)
+    public void SetOccupant(int guestIndex, GuestDef guest, GameObject model, Material material)
     {
         bool isOccupied = guestIndex >= 0;
         if (isOccupied && OccupantIndex < 0)
@@ -203,7 +204,7 @@ public class RoomView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
             ClearFigure();
             if (isOccupied)
             {
-                CreateFigure(model);
+                CreateFigure(model, material);
             }
         }
 
@@ -211,8 +212,14 @@ public class RoomView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         _isArriving &= isOccupied;
         _facade.SetActive(isOccupied && !_isArriving);
         _guestRoot.gameObject.SetActive(isOccupied);
-        _guestBadge.text = badge;
+        _guestTag.SetGuest(guest);
+        _hasGuest = guest != null;
         _guestRoot.localPosition = _isArriving ? new Vector3(_arrivalX, 0f, GUEST_OUTSIDE_Z) : _guestRoot.localPosition;
+    }
+
+    public void SetScared(bool isScared)
+    {
+        _guestTag.SetScared(isScared);
     }
 
     public void SetStars(int count, bool isVisible)
@@ -235,9 +242,14 @@ public class RoomView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         _plate.Refresh(current, initial, marks, isFirstLocked);
     }
 
-    public void SetUnscrew(float progress)
+    public void SetUnscrew(float progress, bool isHeld)
     {
-        _plate.SetUnscrew(progress);
+        _plate.SetUnscrew(progress, isHeld);
+    }
+
+    public void PlayCloseCall(string text)
+    {
+        _plate.PlayCloseCall(text);
     }
 
     public void SetCaught(bool isCaught)
@@ -396,8 +408,11 @@ public class RoomView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         _lightFan.sprite = TempLightFanSprite.Get();
         _lightFan.color = Color.clear;
 
-        _guestBadge = WorldFactory.CreateText(root, "GuestBadge", "", 2.6f, new Vector3(0.4f, 0.66f, FACADE_Z - 0.08f), new Vector2(1f, 0.4f));
-        _guestBadge.fontStyle = FontStyles.Bold;
+        _guestTag = new GameObject("GuestTag").AddComponent<RoomGuestTag>();
+        _guestTag.transform.SetParent(root, false);
+        _guestTag.transform.localPosition = new Vector3(0.4f, 0.74f, FACADE_Z - 0.08f);
+        _guestTag.Init();
+        _guestTag.gameObject.SetActive(false);
         _facade.SetActive(false);
     }
 
@@ -410,7 +425,7 @@ public class RoomView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
         GameObject plate = new GameObject("Plate");
         plate.transform.SetParent(transform, false);
-        plate.transform.localPosition = new Vector3(0f, HEIGHT - 0.25f, -DEPTH / 2f - 0.05f);
+        plate.transform.localPosition = new Vector3(0f, HEIGHT - 0.21f, -DEPTH / 2f - 0.05f);
         _plate = plate.AddComponent<PlateView>();
         _plate.Init(this);
     }
@@ -469,7 +484,7 @@ public class RoomView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
         _statusLabel.text = text;
         _statusLabel.color = color;
-        _guestBadge.gameObject.SetActive(string.IsNullOrEmpty(text));
+        _guestTag.gameObject.SetActive(_hasGuest && string.IsNullOrEmpty(text));
     }
 
     private void TickArrival(float seconds)
@@ -512,15 +527,15 @@ public class RoomView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         _facade.SetActive(true);
         SetResult(EStayResult.Lucky);
         _starRow.gameObject.SetActive(false);
-        _guestBadge.gameObject.SetActive(false);
+        _guestTag.gameObject.SetActive(false);
     }
 
-    private void CreateFigure(GameObject model)
+    private void CreateFigure(GameObject model, Material material)
     {
         GameObject figure = new GameObject("GuestFigure");
         figure.transform.SetParent(_guestRoot, false);
         _figure = figure.AddComponent<GuestFigure>();
-        _figure.Init(model, _guestController, GUEST_HEIGHT);
+        _figure.Init(model, material, _guestController, GUEST_HEIGHT);
         _figure.SetYaw(FACE_CAMERA_YAW);
     }
 

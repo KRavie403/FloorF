@@ -1,20 +1,5 @@
 public static class GuestLabels
 {
-    public static string GetBadge(GuestDef guest)
-    {
-        switch (guest.GuestType)
-        {
-            case EGuestType.Believer:
-                return $"{guest.Lucky}!";
-            case EGuestType.Sleeper:
-                return $"{guest.Lucky}z";
-            case EGuestType.Collector:
-                return "==";
-            default:
-                return "4?";
-        }
-    }
-
     public static string GetCardText(GuestDef guest)
     {
         switch (guest.GuestType)

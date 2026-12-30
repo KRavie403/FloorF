@@ -3,13 +3,13 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class UI_GuestCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
+public class UI_GuestCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerEnterHandler, IPointerExitHandler
 {
     public const float CARD_PIXELS_PER_UNIT_MULTIPLIER = 2.5f;
     public const float PORTRAIT_WIDTH_RATIO = 0.36f;
     private const float TAG_HEIGHT = 18f;
     private const float LABEL_RIGHT_MARGIN = 30f;
-    private const float KOREAN_FONT_SCALE = 0.85f;
+    public const float KOREAN_FONT_SCALE = 0.85f;
 
     public static readonly Color TEXT_COLOR = new Color(0.24f, 0.15f, 0.08f);
 
@@ -42,6 +42,27 @@ public class UI_GuestCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEnd
     public void OnEndDrag(PointerEventData eventData)
     {
         DragController.Instance.EndDrag(eventData.position);
+    }
+
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        if (_isDraggable)
+        {
+            CursorController.Instance.SetHover(ECursor.Point);
+        }
+    }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        CursorController.Instance.ClearHover(ECursor.Point);
+    }
+
+    private void OnDisable()
+    {
+        if (CursorController.HasInstance)
+        {
+            ClearCursorHover();
+        }
     }
 
     public void Init(string tagKey, float fontSize, Sprite cardSprite, GuestPortraits portraits)
@@ -94,10 +115,15 @@ public class UI_GuestCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEnd
 
         _label.fontSizeMax = Localization.Instance.Language == ELanguage.Korean ? _fontSize * KOREAN_FONT_SCALE : _fontSize;
         _label.text = GuestLabels.GetCardText(guest);
-        _portrait.sprite = _portraits.Get(guest.GuestType);
+        _portrait.sprite = _portraits.Get(guest, guestIndex);
         _background.color = isDraggable ? CURRENT_COLOR : NEXT_COLOR;
         _portrait.color = isDraggable ? CURRENT_COLOR : NEXT_COLOR;
         _label.alpha = isDraggable ? 1f : 0.7f;
+    }
+
+    private void ClearCursorHover()
+    {
+        CursorController.Instance.ClearHover(ECursor.Point);
     }
 
     public static void SetCardSprite(Image image, Sprite cardSprite)

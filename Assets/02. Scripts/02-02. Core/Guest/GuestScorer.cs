@@ -6,7 +6,7 @@ public static class GuestScorer
     private const int JACKPOT_RESULT_MIN = 6;
     private const int SKEPTIC_FOUR_DIGIT = 4;
     private const int SKEPTIC_BASE_SCORE = 1;
-    private const int SKEPTIC_FOUR_SCORE = 2;
+    private const int SKEPTIC_PER_FOUR_SCORE = 2;
     private const int PAIR_DIGIT_SCORE = 4;
     private const int TRIPLE_DIGIT_SCORE = 6;
 
@@ -20,7 +20,7 @@ public static class GuestScorer
             case EGuestType.Collector:
                 return ScoreRepeat(plate);
             default:
-                return plate.CountDigit(SKEPTIC_FOUR_DIGIT) > 0 ? SKEPTIC_FOUR_SCORE : SKEPTIC_BASE_SCORE;
+                return SKEPTIC_BASE_SCORE + plate.CountDigit(SKEPTIC_FOUR_DIGIT) * SKEPTIC_PER_FOUR_SCORE;
         }
     }
 

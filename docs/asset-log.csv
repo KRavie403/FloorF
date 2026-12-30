@@ -64,3 +64,16 @@ M44,Model_M44_CloverSprout.fbx,VARCO,기획서 M44 프롬프트,2026-11-10,F층 
 M45,Model_M45_CloverTwoLeaves.fbx,VARCO,기획서 M45 프롬프트,2026-11-10,F층 클로버 2단계
 M46,Model_M46_CloverThreeLeaves.fbx,VARCO,기획서 M46 프롬프트,2026-11-10,F층 클로버 3단계
 P01,itch.io page banner,ChatGPT (OpenAI),사용자 작성 프롬프트,2026-11-11,itch.io 제출 페이지 배너 (게임에는 쓰지 않음)
+I22,Sprite_I22_CursorArrow.png,ChatGPT (OpenAI),기획서 I22 프롬프트,2026-11-14,기본 마우스 커서 (배경 제거 후 64×64)
+I23,Sprite_I23_CursorPoint.png,ChatGPT (OpenAI),기획서 I23 프롬프트,2026-11-14,손님 카드 위와 끄는 동안 커서 (배경 제거 후 64×64)
+I24,Sprite_I24_CursorScrewdriver.png,ChatGPT (OpenAI),기획서 I24 프롬프트,2026-11-14,번호판 칸 위 커서 (배경 제거 후 64×64)
+I04,Sprite_I04_Numerologist.png,ChatGPT (OpenAI),기존 I04 초상 참고 편집 프롬프트,2026-11-14,M03 노학자 손님 카드 초상 (검은 배경 제거 후 740×857)
+I04,Sprite_I04_Auditor.png,ChatGPT (OpenAI),기존 I04 초상 참고 편집 프롬프트,2026-11-14,M04 회색 정장 손님 카드 초상 (검은 배경 제거 후 740×857)
+I04,Sprite_I04_BelieverNavy.png,ChatGPT (OpenAI),기존 I04 초상 참고 편집 프롬프트,2026-11-14,M01 남색 변형 손님 카드 초상 (검은 배경 제거 후 740×857)
+I04,Sprite_I04_BelieverBrown.png,ChatGPT (OpenAI),기존 I04 초상 참고 편집 프롬프트,2026-11-14,M01 갈색 변형 손님 카드 초상 (검은 배경 제거 후 740×857)
+I04,Sprite_I04_BelieverBlack.png,ChatGPT (OpenAI),기존 I04 초상 참고 편집 프롬프트,2026-11-14,M01 검정 변형 손님 카드 초상 (검은 배경 제거 후 740×857)
+M06,Model_M06_GuestNavy.fbx,VARCO,기획서 M06 (M01 색 변형),2026-11-14,믿는 손님 남색 변형 모델 (Mixamo 리깅)
+M06,Model_M06_GuestBrown.fbx,VARCO,기획서 M06 (M01 색 변형),2026-11-14,믿는 손님 갈색 변형 모델 (Mixamo 리깅)
+M06,Model_M06_GuestBlack.fbx,VARCO,기획서 M06 (M01 색 변형),2026-11-14,믿는 손님 검정 변형 모델 (Mixamo 리깅)
+P02,itch.io embed background,ChatGPT (OpenAI),사용자 작성 프롬프트,2026-11-14,itch.io 게임 임베드 배경 (게임에는 쓰지 않음)
+P03,itch.io page background,ChatGPT (OpenAI),사용자 작성 프롬프트,2026-11-14,itch.io 제출 페이지 배경 (게임에는 쓰지 않음)

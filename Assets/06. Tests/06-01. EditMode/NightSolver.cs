@@ -7,13 +7,15 @@ public class NightSolver
     private const double START_TEMPERATURE = 2.0;
     private const double MIN_TEMPERATURE = 0.01;
     private const int NONE = -1;
-    private const int ORDER_PENALTY = -100;
+    private const int RULE_PENALTY = -100;
+    private const int NO_SOLUTION = -1;
 
     private readonly Random _random;
     private NightDef _night;
     private IReadOnlyList<Room> _rooms;
     private List<List<List<int>>> _bestStars;
     private List<List<List<Plate>>> _bestPlates;
+    private List<List<int>> _scareChanges;
 
     public NightSolver(int seed)
     {
@@ -50,6 +52,137 @@ public class NightSolver
         }
 
         return null;
+    }
+
+    // The most guests that can end Scared on a night that still meets its goals.
+    // Ignores the light sleeper downgrade and the full floor bonus, so GameFlow also caps carried complaints.
+    public int FindMaxScared(NightDef night, int iterations, int restarts)
+    {
+        _night = night;
+        _rooms = new HotelState(night).Rooms;
+        InitTables(MAX_CHANGES);
+        InitScareChanges();
+        int best = NO_SOLUTION;
+        for (int restart = 0; restart < restarts; restart++)
+        {
+            List<int> assignment = CreateRandomAssignment();
+            int score = EvaluateScared(assignment);
+            best = Math.Max(best, score);
+            for (int i = 0; i < iterations; i++)
+            {
+                List<int> next = Mutate(assignment);
+                int nextScore = EvaluateScared(next);
+                double temperature = START_TEMPERATURE * (1.0 - (double)i / iterations) + MIN_TEMPERATURE;
+                if (nextScore >= score || _random.NextDouble() < Math.Exp((nextScore - score) / temperature))
+                {
+                    assignment = next;
+                    score = nextScore;
+                    best = Math.Max(best, score);
+                }
+            }
+        }
+
+        return best;
+    }
+
+    private void InitScareChanges()
+    {
+        _scareChanges = new List<List<int>>();
+        foreach (GuestDef guest in _night.Guests)
+        {
+            List<int> byRoom = new List<int>();
+            foreach (Room room in _rooms)
+            {
+                int fewest = NONE;
+                foreach (Plate plate in EnumeratePlates(room))
+                {
+                    int changes = plate.CountDifferences(room.InitialPlate);
+                    bool isScared = GuestScorer.GetResult(GuestScorer.Score(guest, plate)) == EStayResult.Scared;
+                    if (isScared && changes <= MAX_CHANGES && (fewest == NONE || changes < fewest))
+                    {
+                        fewest = changes;
+                    }
+                }
+
+                byRoom.Add(fewest);
+            }
+
+            _scareChanges.Add(byRoom);
+        }
+    }
+
+    // Highest Scared count that still reaches the star and floor goals for this assignment, or NO_SOLUTION.
+    private int EvaluateScared(List<int> assignment)
+    {
+        int screws = _night.Screws;
+        int goal = _night.FloorGoal;
+        int guests = _night.Guests.Count;
+        int[,,,] best = new int[guests + 1, screws + 1, goal + 1, guests + 1];
+        for (int g = 0; g <= guests; g++)
+        {
+            for (int s = 0; s <= screws; s++)
+            {
+                for (int f = 0; f <= goal; f++)
+                {
+                    for (int c = 0; c <= guests; c++)
+                    {
+                        best[g, s, f, c] = int.MinValue;
+                    }
+                }
+            }
+        }
+
+        best[0, 0, 0, 0] = 0;
+        for (int g = 0; g < guests; g++)
+        {
+            int room = assignment[g];
+            bool isFourth = _rooms[room].IsFourthFloor;
+            int scare = _scareChanges[g][room];
+            for (int s = 0; s <= screws; s++)
+            {
+                for (int f = 0; f <= goal; f++)
+                {
+                    for (int c = 0; c <= g; c++)
+                    {
+                        int current = best[g, s, f, c];
+                        if (current == int.MinValue)
+                        {
+                            continue;
+                        }
+
+                        for (int k = 0; k <= MAX_CHANGES && s + k <= screws; k++)
+                        {
+                            int stars = _bestStars[g][room][k];
+                            if (stars == NONE)
+                            {
+                                continue;
+                            }
+
+                            int nextFloor = Math.Min(goal, f + (isFourth && stars >= 2 ? 1 : 0));
+                            best[g + 1, s + k, nextFloor, c] = Math.Max(best[g + 1, s + k, nextFloor, c], current + stars);
+                        }
+
+                        if (scare != NONE && s + scare <= screws)
+                        {
+                            best[g + 1, s + scare, f, c + 1] = Math.Max(best[g + 1, s + scare, f, c + 1], current);
+                        }
+                    }
+                }
+            }
+        }
+
+        for (int c = guests; c >= 0; c--)
+        {
+            for (int s = 0; s <= screws; s++)
+            {
+                if (best[guests, s, goal, c] >= _night.StarGoal)
+                {
+                    return c;
+                }
+            }
+        }
+
+        return NO_SOLUTION;
     }
 
     private void InitTables(int maxChanges)
@@ -232,12 +365,12 @@ public class NightSolver
         total -= GetSleeperLoss(assignment, changes, out bool isFloorGoalLost);
         if (isFloorGoalLost)
         {
-            return ORDER_PENALTY + total - _night.StarGoal;
+            return RULE_PENALTY + total - _night.StarGoal;
         }
 
-        if (!IsOrdered(assignment, changes))
+        if (!IsDistinct(assignment, changes))
         {
-            return ORDER_PENALTY + total - _night.StarGoal;
+            return RULE_PENALTY + total - _night.StarGoal;
         }
 
         return total - _night.StarGoal;
@@ -278,24 +411,27 @@ public class NightSolver
         return loss;
     }
 
-    private bool IsOrdered(List<int> assignment, List<int> changes)
+    private bool IsDistinct(List<int> assignment, List<int> changes)
     {
-        List<int> doors = new List<int>();
+        List<Plate> plates = new List<Plate>();
         foreach (Room room in _rooms)
         {
-            doors.Add(room.InitialPlate.DoorNumber);
+            plates.Add(room.InitialPlate);
         }
 
         for (int g = 0; g < assignment.Count && g < changes.Count; g++)
         {
-            doors[assignment[g]] = _bestPlates[g][assignment[g]][changes[g]].DoorNumber;
+            plates[assignment[g]] = _bestPlates[g][assignment[g]][changes[g]];
         }
 
-        for (int i = 0; i + 1 < _rooms.Count; i++)
+        for (int i = 0; i < plates.Count; i++)
         {
-            if (_rooms[i].Floor == _rooms[i + 1].Floor && doors[i] >= doors[i + 1])
+            for (int j = i + 1; j < plates.Count; j++)
             {
-                return false;
+                if (plates[i].Equals(plates[j]))
+                {
+                    return false;
+                }
             }
         }
 
@@ -305,7 +441,7 @@ public class NightSolver
     private HotelState Build(List<int> assignment, List<int> changes)
     {
         HotelState state = new HotelState(_night);
-        // Door numbers must stay in order, so keep applying digits until nothing else can change.
+        // A plate can be blocked by another room's number until that room changes, so keep applying digits until nothing else can change.
         bool isChanged = true;
         while (isChanged)
         {

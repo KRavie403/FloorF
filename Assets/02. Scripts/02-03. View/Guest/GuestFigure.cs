@@ -10,7 +10,7 @@ public class GuestFigure : MonoBehaviour
     private Animator _animator;
     private EGuestPose _pose = EGuestPose.Idle;
 
-    public void Init(GameObject model, RuntimeAnimatorController controller, float height)
+    public void Init(GameObject model, Material material, RuntimeAnimatorController controller, float height)
     {
         if (model == null)
         {
@@ -19,6 +19,11 @@ public class GuestFigure : MonoBehaviour
         }
 
         Transform wrapper = WorldFactory.CreateModel(transform, "GuestModel", model, Vector3.zero, height, 0f);
+        if (material != null)
+        {
+            SetMaterial(wrapper, material);
+        }
+
         _animator = wrapper.GetComponentInChildren<Animator>();
         if (_animator == null)
         {
@@ -47,5 +52,19 @@ public class GuestFigure : MonoBehaviour
     public void SetYaw(float yaw)
     {
         transform.localRotation = Quaternion.Euler(0f, yaw, 0f);
+    }
+
+    private static void SetMaterial(Transform root, Material material)
+    {
+        foreach (Renderer renderer in root.GetComponentsInChildren<Renderer>())
+        {
+            Material[] materials = renderer.sharedMaterials;
+            for (int i = 0; i < materials.Length; i++)
+            {
+                materials[i] = material;
+            }
+
+            renderer.sharedMaterials = materials;
+        }
     }
 }
