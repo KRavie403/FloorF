@@ -1,25 +1,27 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class GuestPortraits
 {
-    private readonly Sprite _believer;
+    private readonly List<Sprite> _believers;
     private readonly Sprite _collector;
     private readonly Sprite _skeptic;
 
-    public GuestPortraits(Sprite believer, Sprite collector, Sprite skeptic)
+    public GuestPortraits(List<Sprite> believers, Sprite collector, Sprite skeptic)
     {
-        _believer = believer;
+        _believers = believers;
         _collector = collector;
         _skeptic = skeptic;
     }
 
-    public Sprite Get(EGuestType type)
+    // Matches GuestModels: the same guest index picks the same believer look.
+    public Sprite Get(GuestDef guest, int guestIndex)
     {
-        switch (type)
+        switch (guest.GuestType)
         {
             case EGuestType.Believer:
             case EGuestType.Sleeper:
-                return _believer;
+                return _believers.Count == 0 ? null : _believers[GuestModels.GetLookIndex(guestIndex, _believers.Count)];
             case EGuestType.Collector:
                 return _collector;
             default:

@@ -24,9 +24,15 @@ public static class NightResolver
 
         int stars = 0;
         int floorLuckyCount = 0;
+        int scaredCount = 0;
         foreach (GuestStay stay in stays)
         {
             stars += stay.Stars;
+            if (stay.Result == EStayResult.Scared)
+            {
+                scaredCount++;
+            }
+
             if (state.Rooms[stay.RoomIndex].IsFourthFloor && stay.Result >= EStayResult.Lucky)
             {
                 floorLuckyCount++;
@@ -42,7 +48,7 @@ public static class NightResolver
             && stars >= night.StarGoal
             && floorLuckyCount >= night.FloorGoal;
 
-        return new NightResult(stays, stars, bonusStars, fullFloors, floorLuckyCount, state.IsCaught, isSuccess);
+        return new NightResult(stays, stars, bonusStars, fullFloors, floorLuckyCount, scaredCount, state.IsCaught, isSuccess);
     }
 
     private static void ApplySleeperPenalty(HotelState state, List<GuestStay> stays)

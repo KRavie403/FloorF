@@ -8,9 +8,11 @@ public class HotelState
     private readonly List<int> _guestRooms = new List<int>();
     private int _checkedInCount;
 
-    public HotelState(NightDef night)
+    public HotelState(NightDef night, int startingComplaints = 0)
     {
         Night = night;
+        StartingComplaints = startingComplaints;
+        Strikes = startingComplaints;
         foreach (int floor in night.Floors)
         {
             for (int door = 1; door <= HotelConstants.ROOMS_PER_FLOOR; door++)
@@ -28,6 +30,7 @@ public class HotelState
     public NightDef Night { get; }
     public IReadOnlyList<Room> Rooms => _rooms;
     public IReadOnlyList<int> GuestRooms => _guestRooms;
+    public int StartingComplaints { get; }
     public int Strikes { get; private set; }
     public int JackpotCount { get; private set; }
     public int RemainingScrews => Night.Screws + JackpotCount - ScrewsUsed;
@@ -74,7 +77,7 @@ public class HotelState
         }
 
         Plate plate = room.CurrentPlate.WithChar(position, digit);
-        if (plate.Equals(room.CurrentPlate) || !IsInOrder(roomIndex, plate))
+        if (plate.Equals(room.CurrentPlate) || IsTaken(roomIndex, plate))
         {
             return false;
         }
@@ -83,14 +86,14 @@ public class HotelState
         return nextUsed <= Night.Screws + JackpotCount;
     }
 
-    public bool IsInOrder(int roomIndex, int position, char digit)
+    public bool IsTaken(int roomIndex, int position, char digit)
     {
         if (roomIndex < 0 || roomIndex >= _rooms.Count || position < 0 || position >= Plate.LENGTH)
         {
             return false;
         }
 
-        return IsInOrder(roomIndex, _rooms[roomIndex].CurrentPlate.WithChar(position, digit));
+        return IsTaken(roomIndex, _rooms[roomIndex].CurrentPlate.WithChar(position, digit));
     }
 
     public bool TrySetDigit(int roomIndex, int position, char digit)
@@ -125,31 +128,18 @@ public class HotelState
         return true;
     }
 
-    // Door numbers on one floor must rise from left to right.
-    private bool IsInOrder(int roomIndex, Plate plate)
+    // No two rooms in the hotel may show the same number.
+    private bool IsTaken(int roomIndex, Plate plate)
     {
-        Room room = _rooms[roomIndex];
         for (int i = 0; i < _rooms.Count; i++)
         {
-            Room other = _rooms[i];
-            if (i == roomIndex || other.Floor != room.Floor)
+            if (i != roomIndex && _rooms[i].CurrentPlate.Equals(plate))
             {
-                continue;
-            }
-
-            int otherDoor = other.CurrentPlate.DoorNumber;
-            if (other.Door < room.Door && otherDoor >= plate.DoorNumber)
-            {
-                return false;
-            }
-
-            if (other.Door > room.Door && otherDoor <= plate.DoorNumber)
-            {
-                return false;
+                return true;
             }
         }
 
-        return true;
+        return false;
     }
 
     public void AddStrike()
@@ -170,7 +160,7 @@ public class HotelState
         }
 
         _checkedInCount = 0;
-        Strikes = 0;
+        Strikes = StartingComplaints;
         JackpotCount = 0;
     }
 }

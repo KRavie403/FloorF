@@ -6,6 +6,7 @@ using UnityEngine.UI;
 
 public class UI_NightResult : MonoBehaviour
 {
+    private const float RESULT_LINE_SPACING = 22f;
     private const float PANEL_WIDTH = 600f;
     private const float PANEL_HEIGHT = 470f;
     private const float BOARD_SLICE_SCALE = 3f;
@@ -67,6 +68,7 @@ public class UI_NightResult : MonoBehaviour
         UIFactory.SetDisplayFont(_title);
         _body = UIFactory.CreateText(panel.transform, "ResultBody", "", 22f, TextAlignmentOptions.Center);
         _body.margin = new Vector4(44f, 90f, 44f, 160f);
+        _body.lineSpacing = RESULT_LINE_SPACING;
         if (isBoard)
         {
             _title.color = UIFactory.CREAM_COLOR;
@@ -130,6 +132,10 @@ public class UI_NightResult : MonoBehaviour
         }
 
         goals += "\n" + Localization.Format("result.complaints", flow.State.Strikes, night.StrikeLimit);
+        if (result.ScaredCount > 0)
+        {
+            goals += "\n" + Localization.Format("result.tomorrow", result.ScaredCount);
+        }
 
         if (result.IsSuccess)
         {

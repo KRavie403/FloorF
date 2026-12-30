@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -10,6 +11,10 @@ public class UI_GameScreen : MonoBehaviour
     private const float REFERENCE_HEIGHT = 720f;
     private const float QUEUE_HEIGHT = 116f;
     private const float QUEUE_SIDE_MARGIN = 8f;
+    private const float GHOST_SCALE = 0.75f;
+    private const float GHOST_WIDTH = 240f;
+    private const float GHOST_HEIGHT = 104f;
+    private const float GHOST_FONT_SIZE = 24f;
 
     [Header("Hierarchy")]
     [SerializeField]
@@ -19,8 +24,9 @@ public class UI_GameScreen : MonoBehaviour
     [SerializeField]
     private Sprite _guestCardSprite;
 
+    // Same order as HotelView's believer looks.
     [SerializeField]
-    private Sprite _believerSprite;
+    private List<Sprite> _believerSprites = new List<Sprite>();
 
     [SerializeField]
     private Sprite _collectorSprite;
@@ -100,13 +106,23 @@ public class UI_GameScreen : MonoBehaviour
     [SerializeField]
     private DeskModels _deskModels = new DeskModels();
 
+    [Header("Project - Cursors")]
+    [SerializeField]
+    private Texture2D _arrowCursor;
+
+    [SerializeField]
+    private Texture2D _pointCursor;
+
+    [SerializeField]
+    private Texture2D _screwdriverCursor;
+
     private void Awake()
     {
         Localization.Instance.Init(_englishStrings, _koreanStrings);
         UIFactory.InitSkin(_buttonSprite, _panelSprite, _roundButtonSprite, _displayFont, _digitFont);
         InitEventSystem();
         RectTransform canvas = InitCanvas();
-        GuestPortraits portraits = new GuestPortraits(_believerSprite, _collectorSprite, _skepticSprite);
+        GuestPortraits portraits = new GuestPortraits(_believerSprites, _collectorSprite, _skepticSprite);
 
         RectTransform deskArea = UIFactory.CreateRect(canvas, "FrontDesk");
         deskArea.anchorMin = new Vector2(0f, 0f);
@@ -128,15 +144,20 @@ public class UI_GameScreen : MonoBehaviour
 
         UI_Hud hud = UIFactory.CreateRect(canvas, "Hud").gameObject.AddComponent<UI_Hud>();
         UIFactory.Stretch((RectTransform)hud.transform);
-        hud.Init(_newspaperSprite, _boardSprite, _deskBellSprite);
+        hud.Init(_newspaperSprite, _boardSprite, _deskBellSprite, _screwdriverCursor);
 
         UI_StoryHint hint = UIFactory.CreateRect(canvas, "StoryHint").gameObject.AddComponent<UI_StoryHint>();
         UIFactory.Stretch((RectTransform)hint.transform);
         hint.Init(frontDesk, hud, _bannerSprite);
+        // Warning messages draw above the hint banner but below the screens created after it.
+        hud.MessageRoot.SetParent(canvas, false);
+        hud.MessageRoot.SetAsLastSibling();
 
         RectTransform ghost = InitDragGhost(canvas, _guestCardSprite);
         DragController drag = gameObject.AddComponent<DragController>();
         drag.Init(_hotelView, ghost, ghost.Find("Portrait").GetComponent<Image>(), portraits);
+        CursorController cursor = gameObject.AddComponent<CursorController>();
+        cursor.Init(drag, _arrowCursor, _pointCursor, _screwdriverCursor);
 
         UI_DigitPicker picker = UIFactory.CreateRect(canvas, "DigitPicker").gameObject.AddComponent<UI_DigitPicker>();
         UIFactory.Stretch((RectTransform)picker.transform);
@@ -217,14 +238,16 @@ public class UI_GameScreen : MonoBehaviour
         rect.anchorMin = Vector2.zero;
         rect.anchorMax = Vector2.zero;
         rect.pivot = new Vector2(-0.25f, 0.5f);
-        rect.sizeDelta = new Vector2(170f, 74f);
+        rect.sizeDelta = new Vector2(GHOST_WIDTH, GHOST_HEIGHT);
+        rect.localScale = Vector3.one * GHOST_SCALE;
         UI_GuestCard.CreatePortrait(rect);
         TextMeshProUGUI label = UIFactory.CreateText(rect, "DragGhostText", "", 16f, TextAlignmentOptions.Center);
         label.rectTransform.anchorMin = new Vector2(UI_GuestCard.PORTRAIT_WIDTH_RATIO, 0f);
-        label.margin = new Vector4(2f, 10f, 14f, 10f);
+        label.margin = new Vector4(0f, 10f, 30f, 20f);
+        label.textWrappingMode = TextWrappingModes.NoWrap;
         label.enableAutoSizing = true;
         label.fontSizeMin = 9f;
-        label.fontSizeMax = 13f;
+        label.fontSizeMax = GHOST_FONT_SIZE;
         label.color = UI_GuestCard.TEXT_COLOR;
         return rect;
     }

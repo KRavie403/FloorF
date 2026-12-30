@@ -89,6 +89,8 @@ public class AudioDirector : MonoBehaviourSingleton<AudioDirector>
         GameFlow.Instance.OnUnscrewStarted += PlayUnscrew;
         GameFlow.Instance.OnDigitChanged += PlayDigitChanged;
         GameFlow.Instance.OnCaught += PlayCaught;
+        GameFlow.Instance.OnNearMiss += PlayNearMiss;
+        GameFlow.Instance.OnUnscrewHeldChanged += SetScrewLoop;
         GameFlow.Instance.OnStateChanged += PlayState;
     }
 
@@ -192,6 +194,16 @@ public class AudioDirector : MonoBehaviourSingleton<AudioDirector>
     private void PlayUnscrew(int roomIndex)
     {
         Play(ESound.Screw);
+    }
+
+    private void SetScrewLoop(bool isHeld)
+    {
+        SetLoop(ESound.Screw, isHeld);
+    }
+
+    private void PlayNearMiss(int roomIndex)
+    {
+        Play(ESound.Calm);
     }
 
     private void PlayDigitChanged(int roomIndex, int position, char digit)
@@ -347,6 +359,8 @@ public class AudioDirector : MonoBehaviourSingleton<AudioDirector>
         GameFlow.Instance.OnUnscrewStarted -= PlayUnscrew;
         GameFlow.Instance.OnDigitChanged -= PlayDigitChanged;
         GameFlow.Instance.OnCaught -= PlayCaught;
+        GameFlow.Instance.OnNearMiss -= PlayNearMiss;
+        GameFlow.Instance.OnUnscrewHeldChanged -= SetScrewLoop;
         GameFlow.Instance.OnStateChanged -= PlayState;
     }
 }

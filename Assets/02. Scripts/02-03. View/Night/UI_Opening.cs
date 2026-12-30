@@ -109,6 +109,7 @@ public class UI_Opening : MonoBehaviour
         _flickerTween?.Kill();
         _noteTween?.Kill();
         _fadeTween?.Kill();
+        Cursor.visible = true;
         if (GameFlow.HasInstance)
         {
             UnsubscribeFlow();
@@ -432,7 +433,9 @@ public class UI_Opening : MonoBehaviour
         {
             _skipButton.SetActive(false);
             AudioDirector.Instance.SetLoop(ESound.Projector, true);
+            Cursor.visible = false;
             await PlayCountdownAsync(token);
+            Cursor.visible = true;
             AudioDirector.Instance.SetLoop(ESound.Projector, false);
             _skipButton.SetActive(true);
             await PlayElevatorAsync(token);
@@ -592,6 +595,7 @@ public class UI_Opening : MonoBehaviour
 
     private void FinishOpening()
     {
+        Cursor.visible = true;
         AudioDirector.Instance.SetLoop(ESound.Projector, false);
         _irisTween?.Kill();
         HideIris();

@@ -19,6 +19,18 @@ public class NightResolverTests
     }
 
     [Test]
+    public void Evaluate_CountsScaredGuestsForTomorrow()
+    {
+        HotelState state = new HotelState(TestNights.LoadAll()[0]);
+        state.TryCheckIn(3);
+
+        NightResult result = NightResolver.Evaluate(state);
+
+        Assert.AreEqual(EStayResult.Scared, result.Stays[0].Result);
+        Assert.AreEqual(1, result.ScaredCount);
+    }
+
+    [Test]
     public void Evaluate_CountsOnlyCheckedInGuests()
     {
         HotelState state = new HotelState(TestNights.LoadAll()[0]);

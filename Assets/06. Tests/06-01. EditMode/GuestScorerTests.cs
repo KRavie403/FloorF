@@ -14,12 +14,15 @@ public class GuestScorerTests
         Assert.AreEqual(result, GuestScorer.GetResult(actual));
     }
 
-    [Test]
-    public void Skeptic_IsLuckyOnlyWithVisibleFour()
+    [TestCase("F01", 1, EStayResult.Calm)]
+    [TestCase("F04", 3, EStayResult.Lucky)]
+    [TestCase("404", 5, EStayResult.Lucky)]
+    [TestCase("444", 7, EStayResult.Jackpot)]
+    public void Skeptic_GainsTwoPerFour(string plate, int score, EStayResult result)
     {
         GuestDef guest = TestNights.Guest("skeptic");
-        Assert.AreEqual(1, GuestScorer.Score(guest, Plate.Parse("F01")));
-        Assert.AreEqual(2, GuestScorer.Score(guest, Plate.Parse("F04")));
+        Assert.AreEqual(score, GuestScorer.Score(guest, Plate.Parse(plate)));
+        Assert.AreEqual(result, GuestScorer.GetResult(score));
     }
 
     [TestCase("101", 4)]

@@ -155,6 +155,7 @@ public class HotelView : MonoBehaviour
         GameFlow.Instance.OnCaught += ShowCaught;
         GameFlow.Instance.OnCheckedIn += FlashElevator;
         GameFlow.Instance.OnDigitChanged += MarkDigitChanged;
+        GameFlow.Instance.OnNearMiss += ShowNearMiss;
     }
 
     private void LateUpdate()
@@ -593,7 +594,7 @@ public class HotelView : MonoBehaviour
             RoomView previous = FindRoomView(_unscrewRoom);
             if (previous != null)
             {
-                previous.SetUnscrew(-1f);
+                previous.SetUnscrew(-1f, false);
             }
         }
 
@@ -606,7 +607,16 @@ public class HotelView : MonoBehaviour
         RoomView room = FindRoomView(_unscrewRoom);
         if (room != null)
         {
-            room.SetUnscrew(flow.UnscrewProgress);
+            room.SetUnscrew(flow.UnscrewProgress, flow.IsUnscrewHeld);
+        }
+    }
+
+    private void ShowNearMiss(int roomIndex)
+    {
+        RoomView room = FindRoomView(roomIndex);
+        if (room != null)
+        {
+            room.PlayCloseCall(Localization.Get("message.close_call"));
         }
     }
 
@@ -664,7 +674,7 @@ public class HotelView : MonoBehaviour
             bool isFloorF = view.Floor == HotelConstants.FLOOR_COUNT;
             int belief = GameFlow.Instance.Belief;
             view.SetFloorMood(isFloorF && belief >= LOVED_BELIEF, isFloorF && belief <= ABANDONED_BELIEF);
-            view.SetUnscrew(-1f);
+            view.SetUnscrew(-1f, false);
             view.SetCaught(false);
         }
 
@@ -688,7 +698,7 @@ public class HotelView : MonoBehaviour
             Room room = state.Rooms[view.RoomIndex];
             int occupant = FindOccupant(state, view.RoomIndex);
             GuestDef guest = occupant >= 0 ? state.Night.Guests[occupant] : null;
-            view.SetOccupant(occupant, guest is null ? "" : GuestLabels.GetBadge(guest), guest is null ? null : _guestModels.Get(guest, occupant));
+            view.SetOccupant(occupant, guest, guest is null ? null : _guestModels.Get(guest, occupant), guest is null ? null : _guestModels.GetMaterial(guest, occupant));
 
             bool isPreview = _previewGuest >= 0 && view == _previewRoom;
             int reader = isPreview ? _previewGuest : occupant;
@@ -699,11 +709,13 @@ public class HotelView : MonoBehaviour
             if (reader < 0)
             {
                 view.SetStars(0, false);
+                view.SetScared(false);
                 continue;
             }
 
             int stars = flow.GetPreviewStars(reader, view.RoomIndex);
             view.SetStars(stars, true);
+            view.SetScared(!isPreview && stars == 0);
             if (isPreview)
             {
                 continue;
@@ -727,7 +739,7 @@ public class HotelView : MonoBehaviour
 
     private void RefreshClosedRoom(RoomView view)
     {
-        view.SetOccupant(-1, "", null);
+        view.SetOccupant(-1, null, null, null);
         Room preview = new Room(view.Floor, view.Door, false);
         FillMarks(GameFlow.Instance.State, -1, preview.InitialPlate);
         view.RefreshPlate(preview.InitialPlate, preview.InitialPlate, _marks, false);
@@ -776,5 +788,6 @@ public class HotelView : MonoBehaviour
         GameFlow.Instance.OnCaught -= ShowCaught;
         GameFlow.Instance.OnCheckedIn -= FlashElevator;
         GameFlow.Instance.OnDigitChanged -= MarkDigitChanged;
+        GameFlow.Instance.OnNearMiss -= ShowNearMiss;
     }
 }

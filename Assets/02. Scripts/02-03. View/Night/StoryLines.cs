@@ -18,6 +18,9 @@ public static class StoryLines
     public static string HintPlate => Localization.Get("hint.plate");
     public static string HintPlateDetail => Localization.Get("hint.plate_detail");
     public static string HintClose => Localization.Get("hint.close");
+    public static string HintCloseDetail => Localization.Get("hint.close_detail");
+    public static string HintScared => Localization.Get("hint.scared");
+    public static string HintScaredDetail => Localization.Get("hint.scared_detail");
     public static string EndingHeadline => Localization.Get("headline.ending");
 
     public static string GetNightStartLine(int nightId)

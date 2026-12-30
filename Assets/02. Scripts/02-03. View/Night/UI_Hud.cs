@@ -9,6 +9,8 @@ using UnityEngine.UI;
 
 public class UI_Hud : MonoBehaviour
 {
+    public Func<string, bool> OnMessageOverride;
+
     private const float MESSAGE_SECONDS = 2.4f;
     private const float NEWSPAPER_WIDTH = 190f;
     private const float NEWSPAPER_ASPECT = 977f / 939f;
@@ -24,6 +26,7 @@ public class UI_Hud : MonoBehaviour
     private static readonly Color GOOD_COLOR = new Color(0.6f, 0.95f, 0.5f);
     private static readonly Color BAD_COLOR = new Color(1f, 0.5f, 0.42f);
     private static readonly Color INK_COLOR = new Color(0.16f, 0.11f, 0.07f);
+    private static readonly Color MESSAGE_BACKING_COLOR = new Color(0.07f, 0.05f, 0.04f, 0.88f);
     private static readonly Vector2 HEADLINE_MIN = new Vector2(0.11f, 0.53f);
     private static readonly Vector2 HEADLINE_MAX = new Vector2(0.89f, 0.79f);
     private const float HEADLINE_SPLIT = 0.48f;
@@ -36,6 +39,15 @@ public class UI_Hud : MonoBehaviour
     private const float BELL_WIGGLE_ANGLE = 6f;
     private const float BELL_WIGGLE_SECONDS = 0.5f;
     private const float BELL_RING_SECONDS = 0.35f;
+    private const float MESSAGE_TOP = -12f;
+    private const float MESSAGE_WIDTH = 760f;
+    private const float MESSAGE_HEIGHT = 44f;
+    private const float MESSAGE_PADDING = 24f;
+    private const float MESSAGE_FONT_MAX = 22f;
+    private const float SCREW_ICON_SIZE = 44f;
+    private const float SCREW_ICON_INSET_X = 26f;
+    private const float SCREW_ICON_INSET_Y = 16f;
+    private const float SCREW_ICON_TILT = 15f;
 
     private readonly StringBuilder _builder = new StringBuilder();
     private TextMeshProUGUI _newspaper;
@@ -45,6 +57,7 @@ public class UI_Hud : MonoBehaviour
     private TextMeshProUGUI _screws;
     private RectTransform _screwPanel;
     private TextMeshProUGUI _message;
+    private Image _messageBacking;
     private Button _restart;
     private Button _close;
     private Tween _bellTween;
@@ -55,6 +68,8 @@ public class UI_Hud : MonoBehaviour
 
     public RectTransform ScrewPanel => _screwPanel;
     public RectTransform CloseButton => (RectTransform)_close.transform;
+    public RectTransform MessageRoot => _messageBacking.rectTransform;
+    public RectTransform GoalsPanel => (RectTransform)_goals.transform.parent;
 
     private void OnEnable()
     {
@@ -78,7 +93,7 @@ public class UI_Hud : MonoBehaviour
         }
     }
 
-    public void Init(Sprite newspaperSprite, Sprite boardSprite, Sprite deskBellSprite)
+    public void Init(Sprite newspaperSprite, Sprite boardSprite, Sprite deskBellSprite, Texture2D screwdriverIcon)
     {
         _destroyToken = this.GetCancellationTokenOnDestroy();
 
@@ -100,7 +115,7 @@ public class UI_Hud : MonoBehaviour
 
         Image goals = UIFactory.CreatePanel(transform, "Goals", UIFactory.PANEL_COLOR);
         UIFactory.SetRect(goals.rectTransform, new Vector2(1f, 1f), new Vector2(-74f, -10f), new Vector2(236f, 108f));
-        _goals = UIFactory.CreateText(goals.transform, "GoalsText", "", 20f, TextAlignmentOptions.TopLeft);
+        _goals = UIFactory.CreateText(goals.transform, "GoalsText", "", 20f, TextAlignmentOptions.Left);
         _goals.margin = new Vector4(10f, 8f, 10f, 8f);
         if (boardSprite != null)
         {
@@ -108,7 +123,7 @@ public class UI_Hud : MonoBehaviour
             goals.type = Image.Type.Sliced;
             goals.pixelsPerUnitMultiplier = BOARD_SLICE_SCALE;
             goals.color = Color.white;
-            _goals.margin = new Vector4(34f, 26f, 30f, 12f);
+            _goals.margin = new Vector4(34f, 18f, 30f, 18f);
             _goals.color = UIFactory.CREAM_COLOR;
             _goals.enableAutoSizing = true;
             _goals.fontSizeMin = 12f;
@@ -139,6 +154,8 @@ public class UI_Hud : MonoBehaviour
             _screws.fontSizeMax = 20f;
         }
 
+        InitScrewIcon(screws.rectTransform, screwdriverIcon);
+
         _restart = UIFactory.CreateButton(transform, "RestartNightButton", "", 20f, () => GameFlow.Instance.Retry());
         LocalizedText.Attach(_restart.GetComponentInChildren<TextMeshProUGUI>(), "hud.restart");
         UIFactory.SetRect((RectTransform)_restart.transform, new Vector2(0f, 0f), new Vector2(16f, 30f), new Vector2(200f, 64f));
@@ -146,9 +163,38 @@ public class UI_Hud : MonoBehaviour
 
         InitCloseButton(deskBellSprite);
 
-        _message = UIFactory.CreateText(transform, "MessageText", "", 24f, TextAlignmentOptions.Center);
-        UIFactory.SetRect(_message.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -16f), new Vector2(700f, 40f));
+        _messageBacking = UIFactory.CreatePanel(transform, "MessageBacking", MESSAGE_BACKING_COLOR);
+        UIFactory.SetRect(_messageBacking.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, MESSAGE_TOP), new Vector2(MESSAGE_WIDTH, MESSAGE_HEIGHT));
+        _messageBacking.raycastTarget = false;
+        _message = UIFactory.CreateText(_messageBacking.transform, "MessageText", "", 24f, TextAlignmentOptions.Center);
+        UIFactory.Stretch(_message.rectTransform);
+        _message.margin = new Vector4(MESSAGE_PADDING, 2f, MESSAGE_PADDING, 2f);
+        _message.enableAutoSizing = true;
+        _message.fontSizeMin = 14f;
+        _message.fontSizeMax = MESSAGE_FONT_MAX;
+        _message.raycastTarget = false;
         _message.color = new Color(1f, 0.92f, 0.6f);
+        _messageBacking.gameObject.SetActive(false);
+    }
+
+    private void InitScrewIcon(RectTransform panel, Texture2D icon)
+    {
+        if (icon == null)
+        {
+            return;
+        }
+
+        Image image = UIFactory.CreatePanel(panel, "ScrewdriverIcon", Color.white);
+        image.sprite = Sprite.Create(icon, new Rect(0f, 0f, icon.width, icon.height), new Vector2(0.5f, 0.5f));
+        image.preserveAspect = true;
+        image.raycastTarget = false;
+        RectTransform rect = image.rectTransform;
+        rect.anchorMin = Vector2.one;
+        rect.anchorMax = Vector2.one;
+        rect.pivot = new Vector2(0.5f, 0.5f);
+        rect.sizeDelta = new Vector2(SCREW_ICON_SIZE, SCREW_ICON_SIZE);
+        rect.anchoredPosition = new Vector2(-SCREW_ICON_INSET_X, -SCREW_ICON_INSET_Y);
+        rect.localEulerAngles = new Vector3(0f, 0f, SCREW_ICON_TILT);
     }
 
     private static TextMeshProUGUI CreateHeadlineText(Transform parent, string name, Vector2 anchorMin, Vector2 anchorMax, float maxSize)
@@ -237,8 +283,27 @@ public class UI_Hud : MonoBehaviour
     public void ShowMessage(string text)
     {
         _messageVersion++;
+        if (OnMessageOverride != null && OnMessageOverride(text))
+        {
+            _message.text = "";
+            _messageBacking.gameObject.SetActive(false);
+            return;
+        }
+
         _message.text = text;
+        SetMessageWidth(text);
+        _messageBacking.gameObject.SetActive(true);
         HideMessageAsync(_messageVersion).Forget();
+    }
+
+    // Fits the dark backing to the text, up to the full message width.
+    private void SetMessageWidth(string text)
+    {
+        _message.enableAutoSizing = false;
+        _message.fontSize = MESSAGE_FONT_MAX;
+        float width = _message.GetPreferredValues(text).x + MESSAGE_PADDING * 2f;
+        _message.enableAutoSizing = true;
+        _messageBacking.rectTransform.sizeDelta = new Vector2(Mathf.Min(width, MESSAGE_WIDTH), MESSAGE_HEIGHT);
     }
 
     private void RefreshHud()
@@ -265,8 +330,16 @@ public class UI_Hud : MonoBehaviour
             AppendGoal(Localization.Get("hud.floor_goal"), preview.FloorLuckyCount, night.FloorGoal, preview.FloorLuckyCount >= night.FloorGoal);
         }
 
-        _builder.Append(Localization.Get("hud.complaints")).Append(": <color=#").Append(ColorUtility.ToHtmlStringRGB(state.Strikes > 0 ? BAD_COLOR : GOOD_COLOR)).Append("><b>")
+        // One unbroken line: if it is too long, the board text shrinks instead of wrapping.
+        _builder.Append("<nobr>").Append(Localization.Get("hud.complaints")).Append(": <color=#").Append(ColorUtility.ToHtmlStringRGB(state.Strikes > 0 ? BAD_COLOR : GOOD_COLOR)).Append("><b>")
             .Append(state.Strikes).Append("</b></color> / ").Append(night.StrikeLimit);
+        if (preview.ScaredCount > 0)
+        {
+            _builder.Append(" <size=75%><color=#").Append(ColorUtility.ToHtmlStringRGB(BAD_COLOR)).Append(">").Append(Localization.Format("hud.tomorrow", preview.ScaredCount)).Append("</color></size>");
+        }
+
+        _builder.Append("</nobr>");
+
         _goals.text = _builder.ToString();
         bool isKorean = Localization.Instance.Language == ELanguage.Korean;
         if (_goals.enableAutoSizing)
@@ -317,6 +390,7 @@ public class UI_Hud : MonoBehaviour
         if (version == _messageVersion)
         {
             _message.text = "";
+            _messageBacking.gameObject.SetActive(false);
         }
     }
 

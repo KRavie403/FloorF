@@ -66,11 +66,11 @@
     },
     {
       "Key": "hint.dark",
-      "Text": "손님들은 잠들어도 한눈을 팔지 않아요. 어둠을 틈타 움직이세요."
+      "Text": "손님은 잠들어도 문틈으로 내다봐요."
     },
     {
       "Key": "hint.dark_detail",
-      "Text": "불이 켜진 방에는 손님이 깨어 있습니다. 불이 꺼진 뒤에 번호판을 바꾸세요."
+      "Text": "불 켜진 방은 깨어 있어요. 불이 꺼지면 바꾸세요."
     },
     {
       "Key": "hint.plate",
@@ -78,11 +78,15 @@
     },
     {
       "Key": "hint.plate_detail",
-      "Text": "빈방의 번호판에서 바꿀 숫자를 클릭하세요."
+      "Text": "빈방 번호판의 숫자를 클릭하세요. (한 칸에 드라이버 1개)"
     },
     {
       "Key": "hint.close",
-      "Text": "모든 손님이 방에 들어갔습니다. 별점을 확인하고 오늘 영업을 마무리하세요."
+      "Text": "모든 손님이 방에 들어갔어요."
+    },
+    {
+      "Key": "hint.close_detail",
+      "Text": "별점을 확인하고 데스크 벨을 눌러 영업을 마치세요."
     },
     {
       "Key": "night.start.2",
@@ -94,7 +98,7 @@
     },
     {
       "Key": "night.start.4",
-      "Text": "이제 빈방이 없어요. 할머니가 남긴 열쇠로 F층을 열어 보세요. 그곳에서 편히 묵는 손님이 한 명만 나와도 소문이 퍼질 거예요."
+      "Text": "할머니의 열쇠로 드디어 F층을 열어요. F층 손님이 편히 묵으면 소문이 퍼질 거예요."
     },
     {
       "Key": "night.start.5",
@@ -174,7 +178,7 @@
     },
     {
       "Key": "hud.screwdrivers",
-      "Text": "드라이버"
+      "Text": "남은 교체"
     },
     {
       "Key": "hud.gift",
@@ -222,7 +226,7 @@
     },
     {
       "Key": "result.fail_line",
-      "Text": "오늘 밤은 아쉬웠네요. 날이 밝으면 번호판은 원래대로 돌아갑니다. 다시 도전해 보세요."
+      "Text": "오늘 밤은 아쉬웠네요. 날이 밝으면 번호판은 원래대로 돌아갑니다.\n다시 도전해 보세요."
     },
     {
       "Key": "result.next",
@@ -238,19 +242,19 @@
     },
     {
       "Key": "guest.believer",
-      "Text": "<b>{0} 선호</b>\n<b>{1}기피</b>"
+      "Text": "<b>{0} 선호</b>\n<b>{1} 기피</b>"
     },
     {
       "Key": "guest.sleeper",
-      "Text": "<b>{0} 선호  {1} 기피</b>\n<size=75%><b>예민한 손님\n옆방 손님이 겁먹으면 싫어해요</b></size>"
+      "Text": "<b>{0} 선호  {1} 기피</b>\n<size=80%><b>예민한 손님</b></size>\n<size=70%>옆방 손님이 겁먹으면 싫어해요</size>"
     },
     {
       "Key": "guest.collector",
-      "Text": "<b>수집가</b>\n<size=75%>같은 숫자가 반복되는\n번호판을 좋아해요</size>"
+      "Text": "<size=80%><b>수집가</b></size>\n<size=70%>같은 숫자가 반복되는\n번호판을 좋아해요</size>"
     },
     {
       "Key": "guest.skeptic",
-      "Text": "<b>회의론자</b>\n<size=75%>번호판에 4가 있으면\n별점을 하나 더 받아요</size>"
+      "Text": "<size=80%><b>회의론자</b></size>\n<size=70%>미신을 안 믿어요\n4가 많을수록 좋아해요</size>"
     },
     {
       "Key": "desk.now",
@@ -285,8 +289,36 @@
       "Text": "손님이 아직 깨어 있어요. 방의 불이 꺼질 때까지 기다리세요."
     },
     {
-      "Key": "message.ascending",
-      "Text": "방 번호는 왼쪽에서 오른쪽으로 오름차순이어야 해요."
+      "Key": "message.duplicate",
+      "Text": "같은 번호의 방이 이미 있어요. 호텔에 같은 방 번호는 둘일 수 없어요."
+    },
+    {
+      "Key": "hud.tomorrow",
+      "Text": "(내일 +{0})"
+    },
+    {
+      "Key": "result.tomorrow",
+      "Text": "겁먹은 손님 {0}명 → 내일 민원 {0}건"
+    },
+    {
+      "Key": "hint.scared",
+      "Text": "기피 숫자 방에 묵은 손님은 겁먹어요."
+    },
+    {
+      "Key": "hint.scared_detail",
+      "Text": "겁먹은 손님은 내일 아침 민원을 넣어요. 번호판을 바꿔 달래 보세요."
+    },
+    {
+      "Key": "story.complaints",
+      "Text": "어젯밤 겁먹은 손님 {0}명이 민원을 넣었어요.\n오늘은 민원 {0}건으로 시작해요."
+    },
+    {
+      "Key": "plate.hold",
+      "Text": "꾹 눌러서 풀기"
+    },
+    {
+      "Key": "message.close_call",
+      "Text": "휴!"
     },
     {
       "Key": "message.no_screws",

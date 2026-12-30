@@ -66,11 +66,11 @@
     },
     {
       "Key": "hint.dark",
-      "Text": "Guests sleep with one eye open. Work in the dark."
+      "Text": "Sleeping guests still peek out."
     },
     {
       "Key": "hint.dark_detail",
-      "Text": "Lit rooms are awake. Change plates only when the light is out."
+      "Text": "Lit rooms are awake. Wait for the light to go out."
     },
     {
       "Key": "hint.plate",
@@ -78,11 +78,15 @@
     },
     {
       "Key": "hint.plate_detail",
-      "Text": "Click a digit on an empty room's plate to change it."
+      "Text": "Click a digit on an empty plate. (1 screwdriver each)"
     },
     {
       "Key": "hint.close",
-      "Text": "Everyone is in. Close for the night when the stars look right."
+      "Text": "Everyone is in."
+    },
+    {
+      "Key": "hint.close_detail",
+      "Text": "Check the stars, then ring the desk bell."
     },
     {
       "Key": "night.start.2",
@@ -94,7 +98,7 @@
     },
     {
       "Key": "night.start.4",
-      "Text": "We are out of rooms. Nana's key opens F. If one guest sleeps well up there, people will start talking."
+      "Text": "Nana's key finally opens F. If guests sleep well up there, word will spread."
     },
     {
       "Key": "night.start.5",
@@ -174,7 +178,7 @@
     },
     {
       "Key": "hud.screwdrivers",
-      "Text": "Screwdrivers"
+      "Text": "Changes left"
     },
     {
       "Key": "hud.gift",
@@ -222,7 +226,7 @@
     },
     {
       "Key": "result.fail_line",
-      "Text": "Bad night. The numbers go back at dawn. Try again."
+      "Text": "Bad night. The numbers go back at dawn.\nTry again."
     },
     {
       "Key": "result.next",
@@ -238,19 +242,19 @@
     },
     {
       "Key": "guest.believer",
-      "Text": "<b>Loves {0}</b>\n<b>Fears {1}</b>"
+      "Text": "<size=90%><b>Loves {0}</b>\n<b>Fears {1}</b></size>"
     },
     {
       "Key": "guest.sleeper",
-      "Text": "<b>Loves {0}  Fears {1}</b>\n<size=75%>Light sleeper\nno scared neighbors</size>"
+      "Text": "<size=90%><b>Loves {0}  Fears {1}</b></size>\n<size=80%><b>Light sleeper</b></size>\n<size=70%>no scared neighbors</size>"
     },
     {
       "Key": "guest.collector",
-      "Text": "<b>Collector</b>\n<size=75%>Likes repeated\ndigits</size>"
+      "Text": "<size=80%><b>Collector</b></size>\n<size=70%>Likes repeated\ndigits</size>"
     },
     {
       "Key": "guest.skeptic",
-      "Text": "<b>Skeptic</b>\n<size=75%>Extra star if\nthe plate has a 4</size>"
+      "Text": "<size=80%><b>Skeptic</b></size>\n<size=70%>No superstitions\nthe more 4s, the better</size>"
     },
     {
       "Key": "desk.now",
@@ -285,8 +289,36 @@
       "Text": "The guest is awake. Wait until the light goes out."
     },
     {
-      "Key": "message.ascending",
-      "Text": "Room numbers must go up from left to right."
+      "Key": "message.duplicate",
+      "Text": "That room number is taken. No two rooms can share a number."
+    },
+    {
+      "Key": "hud.tomorrow",
+      "Text": "(+{0} tomorrow)"
+    },
+    {
+      "Key": "result.tomorrow",
+      "Text": "{0} scared guest(s) → {0} complaint(s) tomorrow"
+    },
+    {
+      "Key": "hint.scared",
+      "Text": "A guest in a feared room gets scared."
+    },
+    {
+      "Key": "hint.scared_detail",
+      "Text": "Scared guests complain tomorrow. Fix the plate."
+    },
+    {
+      "Key": "story.complaints",
+      "Text": "{0} scared guest(s) complained last night.\nTonight starts with {0} complaint(s)."
+    },
+    {
+      "Key": "plate.hold",
+      "Text": "Hold to unscrew"
+    },
+    {
+      "Key": "message.close_call",
+      "Text": "Phew!"
     },
     {
       "Key": "message.no_screws",

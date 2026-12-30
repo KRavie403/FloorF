@@ -13,8 +13,9 @@ public class GameFlow : MonoBehaviourSingleton<GameFlow>
     public Action<int> OnCheckedIn;
     public Action<int> OnUnscrewStarted;
     public Action<int, int, char> OnDigitChanged;
+    public Action<int> OnNearMiss;
+    public Action<bool> OnUnscrewHeldChanged;
 
-    private const int FOURTH_FLOOR_NIGHT = 4;
     private const int NO_ROOM = -1;
 
     [Header("Project")]
@@ -26,6 +27,9 @@ public class GameFlow : MonoBehaviourSingleton<GameFlow>
     private int _unscrewPosition;
     private char _unscrewDigit;
     private float _unscrewElapsed;
+    // Scared guests from the last finished night complain when the next night starts.
+    private int _startingComplaints;
+    private bool _isUnscrewHeld;
 
     public HotelState State { get; private set; }
     public GuestWatch Watch { get; private set; }
@@ -37,8 +41,9 @@ public class GameFlow : MonoBehaviourSingleton<GameFlow>
     public NightResult LastResult { get; private set; }
     public bool IsLastNight => _nightIndex >= _nights.Count - 1;
     public bool IsPlanning => CurrentState == EGameState.Planning;
-    public string NightLabel => Night.Id == FOURTH_FLOOR_NIGHT ? "F" : Night.Id.ToString();
+    public string NightLabel => Night.Id.ToString();
     public int UnscrewRoom { get; private set; } = NO_ROOM;
+    public bool IsUnscrewHeld => _isUnscrewHeld;
     public float UnscrewProgress => UnscrewRoom == NO_ROOM ? 0f : _unscrewElapsed / Night.UnscrewSeconds;
 
     protected override void Awake()
@@ -144,9 +149,9 @@ public class GameFlow : MonoBehaviourSingleton<GameFlow>
             return;
         }
 
-        if (!State.IsInOrder(roomIndex, position, digit))
+        if (State.IsTaken(roomIndex, position, digit))
         {
-            OnMessage?.Invoke(Localization.Get("message.ascending"));
+            OnMessage?.Invoke(Localization.Get("message.duplicate"));
             return;
         }
 
@@ -157,11 +162,26 @@ public class GameFlow : MonoBehaviourSingleton<GameFlow>
         }
 
         UnscrewRoom = roomIndex;
-        OnUnscrewStarted?.Invoke(roomIndex);
         _unscrewPosition = position;
         _unscrewDigit = digit;
         _unscrewElapsed = 0f;
+        SetHeld(false);
         OnHotelChanged?.Invoke();
+    }
+
+    // The screw only turns while the player holds the plate being changed.
+    public void SetUnscrewHeld(int roomIndex, bool isHeld)
+    {
+        if (!IsPlanning || roomIndex != UnscrewRoom || isHeld == _isUnscrewHeld)
+        {
+            return;
+        }
+
+        SetHeld(isHeld);
+        if (isHeld)
+        {
+            OnUnscrewStarted?.Invoke(roomIndex);
+        }
     }
 
     public int GetPreviewStars(int guestIndex, int roomIndex)
@@ -215,11 +235,13 @@ public class GameFlow : MonoBehaviourSingleton<GameFlow>
             return;
         }
 
+        _startingComplaints = LastResult.ScaredCount;
         StartNight(_nightIndex + 1, EGameState.Planning);
     }
 
     public void ReturnToTitle()
     {
+        _startingComplaints = 0;
         Belief = 0;
         Suspensions = 0;
         StartNight(0, EGameState.Title);
@@ -227,6 +249,7 @@ public class GameFlow : MonoBehaviourSingleton<GameFlow>
 
     public void Restart()
     {
+        _startingComplaints = 0;
         Belief = 0;
         Suspensions = 0;
         StartNight(0, EGameState.Planning);
@@ -237,6 +260,7 @@ public class GameFlow : MonoBehaviourSingleton<GameFlow>
 
     public void DebugJumpToNight(int index, int belief)
     {
+        _startingComplaints = 0;
         Belief = belief;
         Suspensions = 0;
         StartNight(Mathf.Clamp(index, 0, _nights.Count - 1), EGameState.Planning);
@@ -258,7 +282,9 @@ public class GameFlow : MonoBehaviourSingleton<GameFlow>
     {
         _nightIndex = index;
         IsReopening = isReopening;
-        State = new HotelState(_nights[index]);
+        // Never start a night already at its limit, even if the data check missed a case.
+        int complaints = Mathf.Min(_startingComplaints, Mathf.Max(0, _nights[index].StrikeLimit - 1));
+        State = new HotelState(_nights[index], complaints);
         Watch = new GuestWatch(State, UnityEngine.Random.Range(0, int.MaxValue));
         UnscrewRoom = NO_ROOM;
         LastResult = null;
@@ -269,6 +295,11 @@ public class GameFlow : MonoBehaviourSingleton<GameFlow>
 
     private void TickUnscrew(float seconds)
     {
+        if (!_isUnscrewHeld)
+        {
+            return;
+        }
+
         int roomIndex = UnscrewRoom;
         if (Watch.IsCatching(roomIndex))
         {
@@ -293,10 +324,15 @@ public class GameFlow : MonoBehaviourSingleton<GameFlow>
             return;
         }
 
+        bool isNearMiss = Watch.IsWarning(roomIndex);
         CancelUnscrew();
         if (State.TrySetDigit(roomIndex, _unscrewPosition, _unscrewDigit))
         {
             OnDigitChanged?.Invoke(roomIndex, _unscrewPosition, _unscrewDigit);
+            if (isNearMiss)
+            {
+                OnNearMiss?.Invoke(roomIndex);
+            }
         }
 
         OnHotelChanged?.Invoke();
@@ -306,6 +342,18 @@ public class GameFlow : MonoBehaviourSingleton<GameFlow>
     {
         UnscrewRoom = NO_ROOM;
         _unscrewElapsed = 0f;
+        SetHeld(false);
+    }
+
+    private void SetHeld(bool isHeld)
+    {
+        if (isHeld == _isUnscrewHeld)
+        {
+            return;
+        }
+
+        _isUnscrewHeld = isHeld;
+        OnUnscrewHeldChanged?.Invoke(isHeld);
     }
 
     private void SetState(EGameState state)

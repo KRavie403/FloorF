@@ -14,7 +14,7 @@
       "PeekSeconds": 2,
       "PeekWarningSeconds": 1.6,
       "UnscrewSeconds": 1.2,
-      "StrikeLimit": 3,
+      "StrikeLimit": 2,
       "Guests": [
         {
           "Type": "believer",
@@ -48,7 +48,7 @@
       "PeekSeconds": 2,
       "PeekWarningSeconds": 1.6,
       "UnscrewSeconds": 1.2,
-      "StrikeLimit": 3,
+      "StrikeLimit": 2,
       "Guests": [
         {
           "Type": "believer",
@@ -93,7 +93,7 @@
       "PeekSeconds": 2,
       "PeekWarningSeconds": 1.6,
       "UnscrewSeconds": 1.2,
-      "StrikeLimit": 3,
+      "StrikeLimit": 2,
       "Guests": [
         {
           "Type": "believer",
@@ -147,7 +147,7 @@
       "PeekSeconds": 2,
       "PeekWarningSeconds": 1.6,
       "UnscrewSeconds": 1.2,
-      "StrikeLimit": 3,
+      "StrikeLimit": 2,
       "Guests": [
         {
           "Type": "believer",
@@ -216,7 +216,7 @@
       "PeekSeconds": 2,
       "PeekWarningSeconds": 1.6,
       "UnscrewSeconds": 1.2,
-      "StrikeLimit": 3,
+      "StrikeLimit": 2,
       "Guests": [
         {
           "Type": "believer",
