@@ -108,7 +108,7 @@ Nov 6, 2026 · @jump
 - 번호판은 세 칸입니다. 첫 칸은 층, 둘째와 셋째 칸은 문 번호입니다.
 - 1\~3층 초기 번호판은 101\~104, 201\~204, 301\~304입니다.
 - 4층 초기 번호판은 F01\~F04입니다. 7일차에는 401\~404로 시작합니다.
-- 같은 층에서는 왼쪽 방의 문 번호(둘째와 셋째 칸)가 오른쪽 방보다 항상 작아야 합니다. 이 순서를 깨는 교체는 할 수 없습니다. 첫 칸(층)은 이 규칙과 상관없습니다.
+- 호텔 안에 같은 방 번호가 두 개 있을 수 없습니다. 이미 있는 번호를 만들려고 하면 교체가 막히고 그 순간 이 규칙을 안내합니다. 방 번호의 순서는 따지지 않습니다. 점수에서 F는 4가 아니므로, 4를 기피하는 손님도 F01에 문제없이 묵습니다. F 칸도 다른 숫자처럼 0\~9로 바꿀 수 있습니다.
 - 번호판은 매일 밤 초기값으로 돌아갑니다. 손님이 떠나면 들키지 않게 되돌린다는 설정입니다.
 
 ### 손님 점수
@@ -138,7 +138,8 @@ F는 숫자가 아니므로 행운이나 공포로 세지 않고, 자릿수 합�
 - 같은 칸을 여러 번 고쳐도 초기값과 다른 칸 수만 셉니다. 원래 값으로 되돌리면 드라이버가 돌아옵니다.
 - 교체 가능 값은 0\~9입니다. F는 초기 상태로만 존재합니다.
 - 손님이 묵고 있는 방의 번호판도 바꿀 수 있지만, 체크인 직후 손님이 잠들기 전에는 안내가 나오며 바꿀 수 없습니다. 손님이 내다보는 중에는 막지 않으며, 바꾸려 하면 그대로 들킵니다. 바꾸면 그 손님의 점수가 바로 다시 계산됩니다.
-- 한 칸을 바꾸는 데 1.2초가 걸리며, 그동안 그 방 손님이 내다보면 들킵니다. 그동안 번호판 아래에 호두색 홈을 따라 황동 막대가 차오르고, 막대 끝의 나사 머리가 세 바퀴 돌아갑니다.
+- 숫자를 고른 뒤 그 번호판을 누르고 있는 동안만 나사가 풀리며, 모두 1.2초를 채우면 숫자가 바뀝니다. 손을 떼면 진행이 멈춘 채 남고, 다시 누르면 이어서 풉니다. 누르고 있는 동안 그 방 손님이 내다보면 들킵니다. 손을 뗀 동안에는 들키지 않습니다. 한 번에 한 번호판만 풀 수 있습니다. 푸는 동안 번호판 아래에 호두색 홈을 따라 황동 막대가 차오르고, 막대 끝의 나사 머리가 세 바퀴 돌아갑니다.
+- 그 방 손님이 내다보기 직전 경고(불빛 깜빡임) 중에 교체를 마치면 "아슬아슬" 연출이 나옵니다. 점수에는 영향이 없습니다.
 - 7일차의 4층 첫 칸은 잠겨 있어 4를 바꿀 수 없습니다.
 
 ### 불빛과 내다보기
@@ -158,9 +159,15 @@ F는 숫자가 아니므로 행운이나 공포로 세지 않고, 자릿수 합�
 
 Jackpot을 받은 손님은 감사의 뜻으로 행운의 드라이버를 하나 줍니다. 그 밤의 드라이버가 1개 늘어나므로 3별을 노릴 이유가 생깁니다. 선물은 체크인할 때 한 번만 받고, 돈이나 팁은 쓰지 않습니다.
 
+### 겁먹은 손님 민원
+
+밤 결과가 Scared인 손님은 다음 날 아침 한 명당 민원 1건을 넣습니다. 그래서 다음 밤은 그 수만큼 민원이 쌓인 상태로 시작하고, 시작할 때 "어젯밤 겁먹은 손님 N명이 민원을 넣었어요"를 안내합니다. 번호판을 바꾸다 들킨 민원은 그 밤에만 적용되고 다음 날로 넘어가지 않습니다. 같은 밤을 다시 할 때는 그 밤을 처음 시작한 민원으로 다시 시작합니다. 1일차에는 첫 손님이 Scared가 되는 순간 이 규칙을 안내합니다.
+
+밤마다 민원 한도는 시작부터 꽉 차지 않도록 계산합니다. 전날 밤을 통과하는 해답 중 Scared 손님이 가장 많은 경우를 해답 검색기로 구해 maxScared라 하면, 다음 밤 민원 한도는 max(maxScared + 1, 2)입니다. 1일차 한도는 2입니다. 2026-11-14에 잰 maxScared는 1\~7일차 순서로 0, 1, 1, 1, 2, 2, 2이고, 그래서 민원 한도는 2, 2, 2, 2, 2, 3, 3입니다. 검색기가 놓친 경우를 대비해 넘어오는 민원은 한도보다 1 작은 값을 넘지 않게 자릅니다.
+
 ### 영업 정지
 
-불만이 3건 쌓이면 영업 정지 컷신이 나옵니다. 프런트 전화가 울리고 불만 쪽지가 쌓인 뒤, 호텔 정면에 CLOSED 도장이 찍힙니다. 1일차부터가 아니라 그 밤만 다시 합니다. 엔딩을 보지 못하고 떠나는 플레이어를 줄이기 위해서입니다. 대신 다음 날 신문에 영업 정지 기사가 실리고, 엔딩에 영업 정지 횟수를 보여줍니다.
+불만이 그 밤의 민원 한도만큼 쌓이면 영업 정지 컷신이 나옵니다. 프런트 전화가 울리고 불만 쪽지가 쌓인 뒤, 호텔 정면에 CLOSED 도장이 찍힙니다. 1일차부터가 아니라 그 밤만 다시 합니다. 엔딩을 보지 못하고 떠나는 플레이어를 줄이기 위해서입니다. 대신 다음 날 신문에 영업 정지 기사가 실리고, 엔딩에 영업 정지 횟수를 보여줍니다.
 
 ### 믿음 게이지
 
@@ -177,7 +184,7 @@ Jackpot을 받은 손님은 감사의 뜻으로 행운의 드라이버를 하나
 
 ### 결과 판정 순서
 
-1. 불만이 3건 쌓이면 그 자리에서 영업 정지되고 그 밤을 다시 합니다.
+1. 불만이 그 밤의 민원 한도만큼 쌓이면 그 자리에서 영업 정지되고 그 밤을 다시 합니다.
 2. 모든 손님이 체크인한 뒤 마감 버튼을 누르면 소등합니다.
 3. 소등 순간의 번호판으로 손님별 별을 합산합니다.
 4. 예민한 손님은 바로 옆방(같은 층, 문 번호 1 차이) 손님이 Scared이면 그 수만큼 결과가 한 단계씩 내려갑니다. 한 층의 네 방이 모두 Lucky 이상이면 그 층마다 별 +2를 더합니다. 그다음 실제 4층의 Lucky와 Jackpot 손님 수를 셉니다.
@@ -193,7 +200,7 @@ Jackpot을 받은 손님은 감사의 뜻으로 행운의 드라이버를 하나
 | --- | --- | --- | --- |
 | 믿는 손님 (Believer) | 1일차 | 행운 숫자와 공포 숫자를 하나씩 가짐 | 어느 방의 어느 칸을 고칠까 |
 | 수집가 (Collector) | 3일차 | 어떤 숫자든 2칸이 같으면 +4, 3칸이 같으면 +6 | 같은 숫자가 겹치는 방을 누구에게 줄까 |
-| 회의론자 (Skeptic) | 5일차 | 항상 +1. 번호판에 4가 있으면 +2 | 4가 보이는 방에서 행운을 증명 |
+| 회의론자 (Skeptic) | 5일차 | 기본 +1, 번호판의 4 한 칸마다 +2 (104는 3점 별 2개, 444는 7점 별 3개). 기피 숫자 없음 | 4가 많은 방에서 미신이 틀렸음을 증명 |
 | 예민한 손님 (Light sleeper) | 3일차 | 믿는 손님과 같은 점수. 바로 옆방 손님이 Scared이면 결과가 한 단계 내려감 | 옆방에 누구를 넣고, 누구를 겁주지 말까 |
 
 행운의 의미는 사람의 믿음으로만 표현합니다. 국적이나 인종을 손님 시각에 연결하지 않아 고정관념과 차별 표현을 피합니다.
@@ -228,7 +235,7 @@ Jackpot을 받은 손님은 감사의 뜻으로 행운의 드라이버를 하나
 
 ### 밤별 손님 데이터
 
-화면의 밤 표시는 Night 1, 2, 3, F, 5, 6, 7입니다. 4일차를 F로 표시하고, 엔딩에서 4로 바뀝니다. 표기는 행운/공포입니다. 8/4는 8을 믿고 4를 피하는 손님입니다. C는 수집가, S는 회의론자, z가 붙은 손님은 예민한 손님입니다. 손님은 표의 순서대로 도착합니다.
+화면의 밤 표시는 Night 1\~7입니다. 4일차도 그대로 4일차로 표시합니다. 표기는 행운/공포입니다. 8/4는 8을 믿고 4를 피하는 손님입니다. C는 수집가, S는 회의론자, z가 붙은 손님은 예민한 손님입니다. 손님은 표의 순서대로 도착합니다.
 
 | 밤 | 손님 목록 (도착 순서) |
 | --- | --- |
@@ -266,9 +273,9 @@ Jackpot을 받은 손님은 감사의 뜻으로 행운의 드라이버를 하나
 | 지침서 | "Love and fear live in numbers." / "A plate is only a plate." / "Numbers climb the hall." / "Mind the lit rooms." / "Be kind to F." (규칙을 직접 설명하지 않고 힌트만 줌) |
 | F층 목표 표기 | "Good nights on F" (F층의 Lucky와 Jackpot 손님 수. 할머니의 소원으로 연결) |
 | 1일차 힌트 | "Guests don't read rooms. They read numbers." 보조 문장: "Drag the guest card onto a room." |
-| 번호판 힌트 | "Same room. New number." 보조 문장: "Click a digit on an empty room's plate to change it." 맞는 빈 방이 없을 때 나옴 |
-| 1일차 불빛 | "Guests sleep with one eye open. Work in the dark." 보조 문장: "Lit rooms are awake. Change plates only when the light is out." |
-| 1일차 마감 | "Everyone is in. Close for the night when the stars look right." |
+| 번호판 힌트 | "Same room. New number." 보조 문장: "Click a digit on an empty plate. (1 screwdriver each)" 맞는 빈 방이 없을 때 나옴 |
+| 1일차 불빛 | "Sleeping guests still peek out." 보조 문장: "Lit rooms are awake. Wait for the light to go out." |
+| 1일차 마감 | "Everyone is in." 보조 문장: "Check the stars, then ring the desk bell." |
 | 2일차 시작 | "Nana's clover keeps watch from the desk. Four leaves, still green." |
 | 3일차 시작 | "F is still boarded up. Nobody has slept there in forty years." |
 | 4일차 시작 | "We are out of rooms. Nana's key opens F. If one guest sleeps well up there, people will start talking." |
@@ -293,7 +300,7 @@ Jackpot을 받은 손님은 감사의 뜻으로 행운의 드라이버를 하나
 | 중앙 | 호텔 단면 | 화면의 약 70%. 4층 위에 지붕, 왼쪽에 엘리베이터 |
 | 왼쪽 위 | 신문 | 밤 번호, 헤드라인 |
 | 오른쪽 위 | 목표 표시 | 별 수치, F층 목표, 불만 건수 |
-| 오른쪽 중앙 | 드라이버 | 남은 드라이버 |
+| 오른쪽 중앙 | 드라이버 | 드라이버 아이콘(I24)과 "Changes left"(남은 교체) 라벨, 남은 드라이버 수 |
 | 하단 | 프런트 | 지금 손님 카드와 다음 손님 카드 |
 | 왼쪽 아래 | 다시 하기 | 밤 초기화 |
 | 오른쪽 아래 | 마감 | 모든 손님이 체크인하면 나타나는 버튼 |
@@ -304,13 +311,14 @@ Jackpot을 받은 손님은 감사의 뜻으로 행운의 드라이버를 하나
 | --- | --- |
 | 손님 카드를 빈 방으로 드래그 | 체크인. 방 위에 올리면 별 미리보기 |
 | 번호판 칸 클릭 | 숫자 선택판 열기 |
-| 선택판의 0\~9 클릭 | 나사 풀기 시작. 1.2초 뒤 숫자 변경 |
+| 선택판의 0\~9 클릭 | 나사 풀기 준비 |
+| 그 번호판을 누르고 있기 | 누르는 동안 나사가 풀림. 합계 1.2초가 되면 숫자 변경, 떼면 멈춤 |
 | 방 위에 마우스 올리기 | 번호판 확대 표시 |
 | 마감 버튼 클릭 | 소등하고 결과 보기 |
 
 ### 번호판 가독성
 
-숫자는 게임의 전부이므로 3D 위에 작게 두지 않습니다. 번호판은 각 방 앞쪽에 크게 붙이고, 글자는 TextMeshPro로 그립니다. 1280×720에서 숫자 높이 최소 22픽셀을 유지합니다. 손님 머리 위에는 \`7!\`처럼 믿는 숫자의 말풍선을 띄워, 작은 화면에서도 바로 읽히게 합니다.
+숫자는 게임의 전부이므로 3D 위에 작게 두지 않습니다. 번호판은 각 방 앞쪽에 크게 붙이고, 글자는 TextMeshPro로 그립니다. 1280×720에서 숫자 높이 최소 22픽셀을 유지합니다. 손님이 든 방 문 옆 벽에는 객실 태그를 겁니다. 크림색 태그에 금색 동그라미로 좋아하는 숫자, 빨간 동그라미로 싫어하는 숫자를 보여 줍니다. 번호판의 행운(금색)과 공포(빨강) 색을 그대로 써서 글자 없이 읽히게 합니다. 예민한 손님은 남색 태그, 수집가는 금색 동그라미에 ==, 회의론자는 금색 동그라미에 4를 표시합니다. 회의론자는 4가 있어도 별 2개가 최대이므로, 회의론자 방의 별 칸은 2개만 보여 줍니다. 배정 중 손님의 지금 결과가 Scared이면 태그 테두리가 빨갛게 바뀌고 비스듬히 기울어, 겁먹은 방을 바로 알 수 있습니다.
 
 ### 피드백
 
@@ -320,6 +328,9 @@ Jackpot을 받은 손님은 감사의 뜻으로 행운의 드라이버를 하나
 | 공포 숫자 일치 | 해당 칸 빨간 강조 | 낮은 둥 소리 |
 | 체크인 | 손님이 방 안에서 Idle 동작 | 톡 놓이는 소리 |
 | 번호판 교체 | 번호판이 한 바퀴 돌고 드라이버가 빠짐. 손님이 든 방이면 별 줄이 튀고 옆에 +1, -1이 떠오름 | 나사 소리, 별이 오르면 밝은 차임, 내리면 낮은 둥 |
+| 나사 풀기 대기 | 숫자를 고른 뒤 누르기 전까지 번호판 위에 "꾹 눌러서 풀기"가 깜빡이며 남음 | 없음 |
+| 나사 풀기 중 | 누르고 있는 동안 번호판이 떨리고 나사 머리가 커지며 진행 막대가 참. 손을 떼면 멈춘 채 남음 | 누르는 동안 나사 소리 반복 |
+| 아슬아슬 | 경고 중에 교체를 마치면 번호판이 튀고 그 위로 "휴!"가 떠오름 | 숨 돌리는 소리 |
 | 들킴 | 문을 연 손님 머리 위에 @#$%! 말풍선, 교체 취소, 불만 1건 | 작은 헛기침 |
 | 3번 들킴 | 영업 정지 컷신: 전화 벨, 불만 쪽지, CLOSED 도장 | 경고 벨 |
 | 밤 결과 | Scared, Calm, Lucky, Jackpot 순으로 같은 결과의 방이 한 번에 켜지고 손님이 동작 | 결과 종류마다 한 번, 음계 상승 |
@@ -377,9 +388,9 @@ Stylized cartoon 3D prop, chunky exaggerated shapes, soft rounded edges, flat bo
 | M01 | 믿는 손님 | Model\_M01\_Guest.fbx | 완료. 올리브 트위드 스리피스 정장을 입은 통통한 카툰 신사. 다른 손님 생성 때 스타일 참조로 사용 | P0 |
 | M02 | 수집가 | Model\_M02\_Collector.fbx | cute chubby cartoon woman collector, bright patterned coat, short hair, small round glasses, full body, T-pose, arms straight out, legs apart | P0 |
 | M03 | 믿는 손님 변형 (구 수비학자) | Model\_M03\_Numerologist.fbx | chubby cartoon old scholar, long plain robe, round glasses, white beard, full body, T-pose, arms straight out | P0 |
-| M04 | 예비 손님 외형 (구 감사관) | Model\_M04\_Auditor.fbx | tall thin cartoon auditor, gray suit, square glasses, full body, T-pose, arms straight out, legs apart | P0 |
+| M04 | 믿는 손님 변형 (구 감사관) | Model\_M04\_Auditor.fbx | tall thin cartoon auditor, gray suit, square glasses, full body, T-pose, arms straight out, legs apart | P0 |
 | M05 | 회의론자 | Model\_M05\_Skeptic.fbx | cartoon young skeptic, plain hoodie, sneakers, messy hair, full body, T-pose, arms straight out, legs apart | P0 |
-| M06 | 믿는 손님 색 변형 | Texture\_M06\_Guest\_Navy.png, Texture\_M06\_Guest\_Black.png, Texture\_M06\_Guest\_Brown.png | 모델 생성 없음. M01 텍스처의 옷과 머리 색 변형 3종 | P1 |
+| M06 | 믿는 손님 색 변형 | Model\_M06\_GuestNavy.fbx, Model\_M06\_GuestBrown.fbx, Model\_M06\_GuestBlack.fbx (텍스처 Texture\_M06\_Guest\_Navy, Black, Brown) | M01 신사의 옷과 머리 색 변형 3종. 텍스처의 UV가 M01과 달라 각각 별도 모델로 쓰고 Mixamo로 리깅. 믿는 손님과 예민한 손님은 도착 순서대로 M01, M03, M04, M06 남색, M06 갈색, M06 검정의 6가지 외형을 돌아가며 쓰고, 손님 카드 초상화도 같은 순서로 맞춤 | P1 |
 | M07 | 침대 | Model\_M07\_Bed.fbx | small luxury hotel bed with velvet headboard and silk pillows | P0 |
 | M08 | 협탁 | Model\_M08\_Nightstand.fbx | small polished bedside table with brass drawer handle | P1 |
 | M09 | 스탠드 램프 | Model\_M09\_Lamp.fbx | small brass table lamp with silk shade | P0 |
@@ -508,6 +519,7 @@ Lora를 TMP 기본 글꼴로 지정하고(굵게는 Lora Bold), Limelight, Oswal
 | I02 | 신문 | Sprite\_I02\_Newspaper.png | 2D 손그림 | 1:1 → 512×512 | Detailed hand-drawn 2D cartoon illustration of a folded vintage broadsheet newspaper lying flat, front page facing the viewer, warm cream paper with sepia aged edges, subtle paper fibers and a faint coffee stain, slightly torn and curled corners, ink outlines with varied line weight, soft painterly shading, bold dark brown empty masthead band at the top, empty wide headline area below the masthead, three columns of thin gray placeholder lines like printed text, one empty photo box with a thin border, soft fold crease across the middle, playful luxurious grand hotel style, isolated on a plain solid dark navy background, the whole newspaper fully visible with margin around it, no readable text, no letters, no numbers, no logo | P1 |
 | I03 | 손님 카드 배경 | Sprite\_I03\_GuestCard.png | 2D UI | 3:4 → 256×384 | High quality 2D cartoon game UI card, vintage hotel guest registration card, warm cream paper with subtle grain, thin polished brass frame with rounded corners and small art deco corner ornaments, soft inner border line, wide empty center area, clean soft shading, crisp edges, front view, centered, isolated on a plain solid dark navy background, the whole card fully visible with margin around it, no text, no letters, no numbers, no logo | P0 |
 | I04 | 유형 아이콘 3종 | Sprite\_I04\_Believer.png, Sprite\_I04\_Collector.png, Sprite\_I04\_Skeptic.png | 2D 아이콘 | 1:1 → 128×128 | 공통: High quality 2D cartoon game icon, bold dark brown outline, soft gradient shading, small glossy white highlight, chunky rounded shape, centered, isolated on a plain solid dark navy background, no text. 믿는 손님: a glowing red heart with a tiny golden four-leaf clover charm. 수집가: two matching sparkling purple gems side by side. 회의론자: a brass magnifying glass over a curious question mark | P1 |
+| I04 | 믿는 손님 초상 추가 5종 | Sprite\_I04\_Numerologist.png, Sprite\_I04\_Auditor.png, Sprite\_I04\_BelieverNavy.png, Sprite\_I04\_BelieverBrown.png, Sprite\_I04\_BelieverBlack.png | 2D 초상, ChatGPT로 생성 | 투명 배경 740×857 | 기존 믿는 손님 초상을 스타일 참고로, M03, M04 모델과 M06 색 변형에 맞춘 얼굴과 옷 색 | P1 |
 | I05 | 별 아이콘 | Sprite\_I05\_Star.png | 2D 아이콘 | 1:1 → 128×128 | High quality 2D cartoon game icon of a plump golden star with soft rounded points, warm yellow to orange gradient, bold dark brown outline, small white glossy highlight, tiny sparkle, centered, isolated on a plain solid dark navy background, no text | P0 |
 | I06 | 할머니의 쪽지 | Sprite\_I06\_Note.png | 2D 손그림 | 16:9 → 512×256 | Detailed hand-drawn 2D cartoon illustration of an old folded letter from a grandmother, landscape orientation, warm cream paper with sepia aged edges, soft fold creases, a small pressed four-leaf clover tucked in one corner, empty lined writing area, ink outlines with varied line weight, soft painterly shading, isolated on a plain solid dark navy background, the whole note fully visible with margin around it, no readable text, no letters, no numbers, no logo | P2 |
 | I07 | 타이틀 배경 | Sprite\_I07\_Title.png | 선택. 권장은 그림 없이 게임 속 3D 호텔 사용 | 16:9 → 1280×720 | 만들 경우: High quality stylized cartoon 3D render of a grand four-story luxury hotel at dusk, cream walls, walnut brown trim, red pitched roof with gold trim, warm glowing windows on the first three floors, fourth floor windows dark and dusty, deep navy evening sky fading to warm orange at the horizon, soft cinematic rim light, chunky exaggerated rounded shapes, bold clean colors, matte finish, hotel on the right two thirds, empty sky on the upper left for a title, no people, no text, no numbers, no logo | P1 |
@@ -525,6 +537,9 @@ Lora를 TMP 기본 글꼴로 지정하고(굵게는 Lora Bold), Limelight, Oswal
 | I19 | 프런트 데스크 띠 | Sprite\_I19\_DeskCounter.png | 2D UI | 4:1 → 1024×256 | High quality 2D cartoon game UI element, playful luxurious grand hotel style, polished brass and warm cream paper, soft shading, bold dark brown outline, front view, centered, isolated on a plain solid dark navy background, the whole element fully visible with margin, no text, no letters, no numbers, long polished walnut hotel reception counter top seen from the front, thin brass trim along the top edge and small brass corner caps, empty surface, seamless horizontal middle | P2 |
 | I20 | 숫자 고르기 나무판 | Sprite\_I20\_Board.png | 2D UI | 4:3 → 512×384 | High quality 2D cartoon game UI element, playful luxurious grand hotel style, polished brass, soft shading, bold dark brown outline, front view, centered, isolated on a plain solid dark navy background, the whole element fully visible with margin, no text, no letters, no numbers, same style as the walnut panel with a thin brass frame and four small corner screws, but the inside is one clean smooth dark walnut wood board with soft grain, no paper, no ornaments, empty surface | P1 |
 | I21 | 마감 데스크 벨 | Sprite\_I21\_DeskBell.png | 2D UI | 1:1 → 256×256 | High quality 2D cartoon game UI element, playful luxurious grand hotel style, a classic polished brass hotel reception service bell with a round dome and a small plunger button on top, sitting on a small dark walnut wooden base, soft shading, bold dark brown outline, front three-quarter view, centered, isolated on a plain solid dark navy background, fully visible with margin, no text | P1 |
+| I22 | 기본 커서 | Sprite\_I22\_CursorArrow.png | 2D 커서, ChatGPT로 생성 | 3:2 → 64×64, 배경 제거 | High quality 2D cartoon game cursor icon, playful luxurious grand hotel style, a classic mouse pointer arrow tilted to the upper left, polished brass with a cream enamel inlay, small art deco filigree curl at the tail, sharp tip at the top left, bold dark brown outline, soft shading, small glossy white highlight, isolated on a plain solid dark navy background, fully visible with margin, no text, no letters, no numbers, no logo | P2 |
+| I23 | 손님 카드 위, 끄는 동안 커서 | Sprite\_I23\_CursorPoint.png | 2D 커서, ChatGPT로 생성 | 3:2 → 64×64, 배경 제거 | High quality 2D cartoon game cursor icon, playful luxurious grand hotel style, a cartoon hand in a white bellhop glove with a polished brass cuff, exactly four fingers including the thumb, the index finger pointing to the upper left, the other fingers curled, bold dark brown outline, soft shading, small glossy white highlight, isolated on a plain solid dark navy background, fully visible with margin, no text, no letters, no numbers, no logo | P2 |
+| I24 | 번호판 칸 위 커서 | Sprite\_I24\_CursorScrewdriver.png | 2D 커서, ChatGPT로 생성 | 3:2 → 64×64, 배경 제거 | High quality 2D cartoon game cursor icon, playful luxurious grand hotel style, a small vintage screwdriver with a polished brass shaft and a rounded dark walnut handle, the flat tip pointing to the upper left corner, bold dark brown outline, soft shading, small glossy white highlight, isolated on a plain solid dark navy background, fully visible with margin, no text, no letters, no numbers, no logo | P2 |
 
 ### 제작 규격
 
@@ -870,7 +885,7 @@ This game used generative AI tools.
 - VARCO 3D: 3D props, 2D textures and images.
 - VARCO Sound: sound effects, music and ambience.
 - Claude (Anthropic): game design support, C# code and documentation.
-- ChatGPT (OpenAI): the itch.io page banner image. It is not used in the game.
+- ChatGPT (OpenAI): in-game mouse cursors and some guest portraits, and the itch.io page art (banner, embed background and page background).
 All generated work was selected, edited and integrated by the team.
 ```
 
